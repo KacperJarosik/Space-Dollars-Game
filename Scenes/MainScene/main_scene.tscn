@@ -1,0 +1,93 @@
+[gd_scene load_steps=3 format=3 uid="uid://mby6og8vfgch"]
+
+[ext_resource type="Script" uid="uid://dgmdw80sbwrve" path="res://Scripts/MainScene/main_scene.gd" id="1_5uucd"]
+[ext_resource type="Texture2D" uid="uid://6iq0bp6huvek" path="res://Assets/moons/moon 1.png" id="2_vgqhn"]
+
+[node name="MainSceneV2" type="Node2D"]
+script = ExtResource("1_5uucd")
+
+[node name="Background" type="Sprite2D" parent="."]
+
+[node name="UserInterface" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="HBoxContainer" parent="UserInterface"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 117.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="CurrentCurrencyLabel" type="Label" parent="UserInterface/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PerSecoundCurrencyLabel" type="Label" parent="UserInterface/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="Button" parent="UserInterface/TopBar"]
+custom_minimum_size = Vector2(117, 117)
+layout_mode = 2
+size_flags_stretch_ratio = 0.2
+text = "Menu"
+
+[node name="ClickArea" type="Control" parent="UserInterface"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ClickableObject" type="TextureButton" parent="UserInterface/ClickArea"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("2_vgqhn")
+
+[node name="BottomBar" type="HBoxContainer" parent="UserInterface"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -117.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="ShopButton" type="Button" parent="UserInterface/BottomBar"]
+custom_minimum_size = Vector2(117, 117)
+layout_mode = 2
+text = "Shop"
+
+[node name="NotificationLabel" type="Label" parent="UserInterface"]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="."]
+
+[connection signal="pressed" from="UserInterface/TopBar/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="UserInterface/ClickArea/ClickableObject" to="." method="_on_clickable_object_pressed"]

@@ -1,0 +1,58 @@
+[gd_scene load_steps=2 format=3 uid="uid://drs1nmka7qmc0"]
+
+[ext_resource type="Script" uid="uid://vewjpf2vaoin" path="res://Scripts/MainMenu/main_menu.gd" id="1_uqdog"]
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_uqdog")
+
+[node name="Background" type="Sprite2D" parent="."]
+
+[node name="Logo" type="Sprite2D" parent="."]
+
+[node name="UserInterface" type="CanvasLayer" parent="."]
+
+[node name="ButtonContainer" type="VBoxContainer" parent="UserInterface"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -585.0
+offset_right = 270.0
+offset_bottom = 585.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="StartButton" type="Button" parent="UserInterface/ButtonContainer"]
+visible = false
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="UserInterface/ButtonContainer"]
+layout_mode = 2
+text = "Continue"
+
+[node name="SettingsButton" type="Button" parent="UserInterface/ButtonContainer"]
+visible = false
+layout_mode = 2
+text = "Settings"
+
+[node name="CreditsButton" type="Button" parent="UserInterface/ButtonContainer"]
+visible = false
+layout_mode = 2
+text = "Credits"
+
+[node name="QuitButton" type="Button" parent="UserInterface/ButtonContainer"]
+layout_mode = 2
+text = "Quit"
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
+
+[connection signal="pressed" from="UserInterface/ButtonContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="UserInterface/ButtonContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="UserInterface/ButtonContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="UserInterface/ButtonContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="UserInterface/ButtonContainer/QuitButton" to="." method="_on_quit_button_pressed"]

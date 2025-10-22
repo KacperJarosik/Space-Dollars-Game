@@ -1,0 +1,43 @@
+extends Node2D
+
+@export var MainScene: String = "res://Scenes/MainScene/main_scene.tscn"
+@export var SettingsScene: String = "res://Scenes/SettingsScene/settings_scene.tscn"
+
+@onready var GameManager = get_node("/root/GameManager")
+
+func _ready() -> void:
+	if GameManager:
+		GameManager._load()
+		GameManager._apply_offline_income()
+	pass
+
+
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_start_button_pressed() -> void:
+	var next_scene = load(MainScene)
+	get_tree().change_scene_to_packed(next_scene)
+	pass
+
+
+func _on_continue_button_pressed() -> void:
+	var next_scene = load(MainScene)
+	get_tree().change_scene_to_packed(next_scene)
+	pass
+
+
+func _on_settings_button_pressed() -> void:
+	var next_scene = load(SettingsScene)
+	get_tree().change_scene_to_packed(next_scene)
+	pass
+
+
+func _on_credits_button_pressed() -> void:
+	pass
+
+
+func _on_quit_button_pressed() -> void:
+	get_tree().quit()
+	pass

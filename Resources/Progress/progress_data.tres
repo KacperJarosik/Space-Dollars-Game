@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ProgressData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Resources/Progress/progress_data.gd" id="1_o2dq1"]
+
+[resource]
+script = ExtResource("1_o2dq1")
+coins = 3795.999120713121
+coins_per_click = 1.0
+coins_per_second = 1.0
+last_running_time = 1761020579
+metadata/_custom_type_script = "uid://dyoj1wey7w23w"

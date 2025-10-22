@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://4o6vtdwp7svy"]
+
+[ext_resource type="Texture2D" uid="uid://cyv1do4se54cv" path="res://Assets/moons/moon 7.png" id="1_dlbte"]
+[ext_resource type="Script" uid="uid://bb1ww2dy7wcjr" path="res://Scripts/moon.gd" id="2_1mq21"]
+
+[sub_resource type="GDScript" id="GDScript_tjife"]
+script/source = "xtends Node2D
+
+@onready var area_2d: Area2D = $Area2D
+@onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
+
+func _ready() -> void:
+	# Podłączamy sygnał input_event z Area2D do lokalnej funkcji
+	area_2d.input_event.connect(_on_area_2d_input_event)
+
+func _on_area_2d_input_event(viewport, event, shape_idx):
+	# Sprawdzamy kliknięcie lewym przyciskiem myszy
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		print(\"Kliknięto CollisionShape2D!\")
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1mq21"]
+atlas = ExtResource("1_dlbte")
+region = Rect2(0, 1140, 1080, 780)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tjife"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1mq21")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1y26t"]
+size = Vector2(1080, 780)
+
+[node name="moon" type="Node2D"]
+script = SubResource("GDScript_tjife")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_tjife")
+
+[node name="Area2D" type="Area2D" parent="."]
+script = ExtResource("2_1mq21")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_1y26t")
