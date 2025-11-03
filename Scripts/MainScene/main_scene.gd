@@ -3,37 +3,75 @@ extends Node2D
 @export var MainMenu: String = "res://Scenes/MainMenu/main_menu.tscn"
 
 @onready var GameManager = get_node("/root/GameManager")
-
+@onready var MoonArea2D: Area2D = $UserInterface/Moon/AnimatedSprite2D2/Area2D
 @onready var CurrentCurrencyLabel = $UserInterface/TopBar/CurrentCurrencyLabel
-@onready var PerSecoundCurrencyLabel = $UserInterface/TopBar/PerSecoundCurrencyLabel
+@onready var per_secound_currency_label: Label = $UserInterface/TopBar/PerSecoundCurrencyLabel
+@onready var click_timer: Timer = $UserInterface/ClickTimer
+@onready var game_timer: Timer = $UserInterface/GameTimer
+@onready var menu_button: Button = $UserInterface/TopBar/MenuButton
 
-@onready var ClickableObject = $UserInterface/ClickArea/ClickableObject
+var can_click: bool = true
 
 func _ready() -> void:
+	print("✅ MoonArea2D:", MoonArea2D)
+	print("✅ ClickTimer:", click_timer)
+	print("✅ MenuButton:", menu_button)
+
+	# 🟢 sygnał z GameManagera
+	if GameManager:
+		GameManager.coins_changed.connect(_on_coins_changed)
+
+	# 🟢 sygnały interakcji
+	MoonArea2D.input_event.connect(_on_moon_input_event)
+	click_timer.one_shot = true
+	click_timer.wait_time = 0.15
+	click_timer.timeout.connect(_on_click_cooldown_timeout)
+
+	# 🟢 połączenie przycisku menu
+	if menu_button:
+		menu_button.pressed.connect(_on_menu_button_pressed)
+
 	_update_user_interface()
-	pass
-	
+
+# --- Pasywny przyrost ---
 func _process(delta: float) -> void:
 	if GameManager:
-		GameManager._add_coins(GameManager.coins_per_second * delta)
-		_update_user_interface()
-	pass
+		GameManager._add_coins(GameManager.coins_per_second * delta / 2)
+		per_secound_currency_label.text = "💰/sec " + str(snapped(GameManager.coins_per_second, 0.01))
+
+# --- Kliknięcie księżyca ---
+func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
+	if not can_click:
+		return
+
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		print("🌕 Moon clicked!")
+
+		if GameManager:
+			GameManager._add_coins(GameManager.coins_per_click)
+			print(GameManager.coins_per_click)
+		can_click = false
+		click_timer.start()
+
+# --- Koniec cooldownu ---
+func _on_click_cooldown_timeout() -> void:
+	can_click = true
+	print("🕐 Cooldown over!")
+
+# --- Aktualizacja UI po zmianie monet ---
+func _on_coins_changed(new_value: float) -> void:
+	_update_user_interface()
 
 func _update_user_interface() -> void:
-	if CurrentCurrencyLabel:
-		CurrentCurrencyLabel.text = str(round(GameManager.coins))
-	
-	if PerSecoundCurrencyLabel:
-		PerSecoundCurrencyLabel.text = str(round(GameManager.coins_per_second)) + " / sec"
-	pass
+	if not GameManager:
+		return
+	CurrentCurrencyLabel.text = "💰 " + str(snapped(GameManager.coins, 0.01))
 
+# --- Obsługa przycisku menu ---
 func _on_menu_button_pressed() -> void:
 	var next_scene = load(MainMenu)
-	get_tree().change_scene_to_packed(next_scene)
-	pass
-
-func _on_clickable_object_pressed() -> void:
-	if GameManager:
-		GameManager._add_coins(GameManager.coins_per_click)
-		_update_user_interface()
-	pass
+	if next_scene:
+		get_tree().change_scene_to_packed(next_scene)
+		print("📜 Przejście do menu głównego.")
+	else:
+		push_error("❌ Nie udało się wczytać sceny: " + MainMenu)

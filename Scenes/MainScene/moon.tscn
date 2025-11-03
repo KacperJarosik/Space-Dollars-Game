@@ -1,0 +1,68 @@
+[gd_scene load_steps=8 format=3 uid="uid://bosbiqhcqwmsl"]
+
+[ext_resource type="Texture2D" uid="uid://di3diitqjycj3" path="res://Assets/moons/moon 8 animated.png" id="1_35qxn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2jfw"]
+atlas = ExtResource("1_35qxn")
+region = Rect2(0, 0, 1090, 1060)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmy72"]
+atlas = ExtResource("1_35qxn")
+region = Rect2(1090, 0, 1090, 1060)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjupe"]
+atlas = ExtResource("1_35qxn")
+region = Rect2(2180, 0, 1090, 1060)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_270tk"]
+atlas = ExtResource("1_35qxn")
+region = Rect2(3270, 0, 1090, 1060)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rnek2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2jfw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmy72")
+}],
+"loop": true,
+"name": &"step1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjupe")
+}],
+"loop": true,
+"name": &"step2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_270tk")
+}],
+"loop": true,
+"name": &"step3",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_35qxn"]
+radius = 548.015
+
+[node name="Moon" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_rnek2")
+
+[node name="Area2D" type="Area2D" parent="AnimatedSprite2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/Area2D"]
+position = Vector2(10, 0)
+shape = SubResource("CircleShape2D_35qxn")
