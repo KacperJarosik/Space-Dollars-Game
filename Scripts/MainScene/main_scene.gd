@@ -1,21 +1,26 @@
 extends Node2D
 
 @export var MainMenu: String = "res://Scenes/MainMenu/main_menu.tscn"
+@export var ShopScene: String = "res://Scenes/ShopScene/shop_scene.tscn" # 🛒
 
 @onready var GameManager = get_node("/root/GameManager")
 @onready var MoonArea2D: Area2D = $UserInterface/Moon/AnimatedSprite2D2/Area2D
+@onready var MoonSprite: AnimatedSprite2D = $UserInterface/Moon/AnimatedSprite2D2
 @onready var CurrentCurrencyLabel = $UserInterface/TopBar/CurrentCurrencyLabel
 @onready var per_secound_currency_label: Label = $UserInterface/TopBar/PerSecoundCurrencyLabel
 @onready var click_timer: Timer = $UserInterface/ClickTimer
 @onready var game_timer: Timer = $UserInterface/GameTimer
 @onready var menu_button: Button = $UserInterface/TopBar/MenuButton
+@onready var shop_button: Button = $UserInterface/BottomBar/ShopButton # 🛒
 
 var can_click: bool = true
+var default_animation: String = "default"
 
 func _ready() -> void:
 	print("✅ MoonArea2D:", MoonArea2D)
 	print("✅ ClickTimer:", click_timer)
 	print("✅ MenuButton:", menu_button)
+	print("✅ ShopButton:", shop_button) # 🛒
 
 	# 🟢 sygnał z GameManagera
 	if GameManager:
@@ -27,9 +32,11 @@ func _ready() -> void:
 	click_timer.wait_time = 0.15
 	click_timer.timeout.connect(_on_click_cooldown_timeout)
 
-	# 🟢 połączenie przycisku menu
+	# 🟢 połączenie przycisków
 	if menu_button:
 		menu_button.pressed.connect(_on_menu_button_pressed)
+	if shop_button: # 🛒
+		shop_button.pressed.connect(_on_shop_button_pressed)
 
 	_update_user_interface()
 
@@ -46,19 +53,24 @@ func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
 
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		print("🌕 Moon clicked!")
-
+		
+		var animations = ["step1", "step2", "step3"]
+		var chosen_animation = animations[randi() % animations.size()]
+		MoonSprite.play(chosen_animation)
+		
 		if GameManager:
 			GameManager._add_coins(GameManager.coins_per_click)
-			print(GameManager.coins_per_click)
+		
 		can_click = false
 		click_timer.start()
 
 # --- Koniec cooldownu ---
 func _on_click_cooldown_timeout() -> void:
 	can_click = true
-	print("🕐 Cooldown over!")
+	if MoonSprite.animation != default_animation:
+		MoonSprite.play(default_animation)
 
-# --- Aktualizacja UI po zmianie monet ---
+# --- Aktualizacja UI ---
 func _on_coins_changed(new_value: float) -> void:
 	_update_user_interface()
 
@@ -75,3 +87,12 @@ func _on_menu_button_pressed() -> void:
 		print("📜 Przejście do menu głównego.")
 	else:
 		push_error("❌ Nie udało się wczytać sceny: " + MainMenu)
+
+# --- Obsługa przycisku sklepu --- 🛒
+func _on_shop_button_pressed() -> void:
+	var shop_scene = load(ShopScene)
+	if shop_scene:
+		get_tree().change_scene_to_packed(shop_scene)
+		print("🛍️ Przejście do sklepu.")
+	else:
+		push_error("❌ Nie udało się wczytać sceny sklepu: " + ShopScene)

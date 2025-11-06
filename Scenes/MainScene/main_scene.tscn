@@ -173,6 +173,10 @@ sprite_frames = SubResource("SpriteFrames_8i8k4")
 position = Vector2(10, 0)
 shape = SubResource("CircleShape2D_45hee")
 
+[node name="ClickedPriceAnimation" type="Label" parent="UserInterface"]
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="Audio" type="AudioStreamPlayer2D" parent="."]
 
 [connection signal="pressed" from="UserInterface/TopBar/MenuButton" to="." method="_on_menu_button_pressed"]

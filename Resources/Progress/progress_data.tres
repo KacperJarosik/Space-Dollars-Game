@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_o2dq1")
-coins = 521.913
-coins_per_click = 1.0
-coins_per_second = 0.01
-last_running_time = 1762210056
+coins = 620.346
+coins_per_click = 3.0
+coins_per_second = 0.02
+last_running_time = 1762471236
 metadata/_custom_type_script = "uid://dyoj1wey7w23w"

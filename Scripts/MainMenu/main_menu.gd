@@ -17,9 +17,21 @@ func _process(delta: float) -> void:
 
 
 func _on_start_button_pressed() -> void:
+	if GameManager:
+		# 🔄 Ustawienie domyślnych wartości — nowa gra
+		GameManager.coins = 0.0
+		GameManager.coins_per_click = 1.0
+		GameManager.coins_per_second = 0.01
+		GameManager.last_running_time = Time.get_unix_time_from_system()
+		GameManager._save()
+		print("🆕 Nowa gra rozpoczęta — wartości zresetowane.")
+
+	# 🔁 Przejście do sceny głównej
 	var next_scene = load(MainScene)
-	get_tree().change_scene_to_packed(next_scene)
-	pass
+	if next_scene:
+		get_tree().change_scene_to_packed(next_scene)
+	else:
+		push_error("❌ Nie udało się wczytać sceny: " + MainScene)
 
 
 func _on_continue_button_pressed() -> void:

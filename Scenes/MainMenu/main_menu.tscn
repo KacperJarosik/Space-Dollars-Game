@@ -1,11 +1,14 @@
-[gd_scene load_steps=2 format=3 uid="uid://drs1nmka7qmc0"]
+[gd_scene load_steps=3 format=3 uid="uid://drs1nmka7qmc0"]
 
 [ext_resource type="Script" uid="uid://vewjpf2vaoin" path="res://Scripts/MainMenu/main_menu.gd" id="1_uqdog"]
+[ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_v763k"]
 
 [node name="MainMenu" type="Node2D"]
 script = ExtResource("1_uqdog")
 
 [node name="Background" type="Sprite2D" parent="."]
+position = Vector2(540, 1170)
+texture = ExtResource("2_v763k")
 
 [node name="Logo" type="Sprite2D" parent="."]
 
