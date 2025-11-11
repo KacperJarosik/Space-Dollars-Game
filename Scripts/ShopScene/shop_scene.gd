@@ -1,5 +1,9 @@
 extends Node2D
 
+@onready var passive_income_price: Label = $"UserInterface/Labels/Passicve Income Price"
+@onready var money_x2_price: Label = $"UserInterface/Labels/2x money Price"
+@onready var moon_upgrade_price: Label = $"UserInterface/Labels/Moon upgrade Price"
+
 @export var MainMenu: String = "res://Scenes/MainMenu/main_menu.tscn"
 @export var MainScene: String = "res://Scenes/MainScene/main_scene.tscn"
 
@@ -14,20 +18,22 @@ extends Node2D
 @onready var money_x_2: HBoxContainer = $"UserInterface/Money x2"
 @onready var moon_upgrade: HBoxContainer = $"UserInterface/Moon Upgrade"
 
+# Ceny ulepszeń
+#var passive_income_cost: int = 1
+#var money_x2_cost: int = 1
+#var moon_upgrade_cost: int = 100
+
 func _ready() -> void:
 	print("✅ Shop scene initialized.")
-	print("✅ MenuButton:", menu_button)
-	print("✅ BackButton:", back)
-
+	
 	# 🟢 Połączenia przycisków
-	if menu_button:
-		menu_button.pressed.connect(_on_menu_button_pressed)
-	if back:
-		back.pressed.connect(_on_back_button_pressed)
+	menu_button.pressed.connect(_on_menu_button_pressed)
+	back.pressed.connect(_on_back_button_pressed)
 
 	# 🟢 Połączenie z GameManagerem
 	if GameManager:
 		GameManager.coins_changed.connect(_on_coins_changed)
+		GameManager.diamonds_changed.connect(_on_coins_changed) # żeby UI aktualizowało się po diamencikach
 
 	# 🟢 Obsługa przycisków ulepszeń
 	if passive_money_upgrade.has_node("Button"):
@@ -39,68 +45,61 @@ func _ready() -> void:
 
 	_update_user_interface()
 
+
 # --- Aktualizacja UI ---
-func _process(delta: float) -> void:
-	if GameManager:
-		var effective_per_second = GameManager.coins_per_second
-		if GameManager.is_money_x2_active:
-			effective_per_second *= 2
-		per_secound_currency_label.text = "💰/sec " + str(snapped(effective_per_second, 0.01))
-
-func _on_coins_changed(_new_value: float) -> void:
-	_update_user_interface()
-
 func _update_user_interface() -> void:
 	if not GameManager:
 		return
-	current_currency_label.text = "💰 " + str(snapped(GameManager.coins, 0.01))
 
-# --- Obsługa przycisku menu ---
+	current_currency_label.text = "💰 " + str(snapped(GameManager.coins, 0.01))
+	per_secound_currency_label.text = "💎 " + str(snapped(GameManager.diamonds, 1))
+
+	passive_income_price.text = str(GameManager.passive_income_cost) + " 💎"
+	money_x2_price.text = str(GameManager.money_x2_cost) + " 💎"
+	moon_upgrade_price.text = str(GameManager.moon_upgrade_cost) + "💰"
+
+
+# --- Obsługa przycisków ---
 func _on_menu_button_pressed() -> void:
 	AudioManager.play_menu_open()
 	var next_scene = load(MainMenu)
 	if next_scene:
 		get_tree().change_scene_to_packed(next_scene)
-		print("📜 Powrót do menu głównego.")
-	else:
-		push_error("❌ Nie udało się wczytać sceny: " + MainMenu)
 
-# --- Obsługa przycisku powrotu ---
 func _on_back_button_pressed() -> void:
 	AudioManager.play_menu_close()
 	var main_scene = load(MainScene)
 	if main_scene:
 		get_tree().change_scene_to_packed(main_scene)
-		print("⬅️ Powrót do głównej sceny.")
-	else:
-		push_error("❌ Nie udało się wczytać sceny: " + MainScene)
 
-# --- 🟢 Ulepszenie: Passive Money Upgrade ---
+
+# --- Passive Money Upgrade ---
 func _on_passive_money_upgrade_pressed() -> void:
 	AudioManager.play_button_click()
 	if not GameManager:
 		return
-	GameManager.coins_per_second += 0.01
-	print("💸 Passive income increased! Now:", GameManager.coins_per_second)
+	GameManager.upgrade_passive_income()
 	_update_user_interface()
 
-# --- 🟢 Ulepszenie: Money x2 (30s) ---
+
+# --- Money x2 ---
 func _on_money_x2_pressed() -> void:
 	AudioManager.play_button_click()
-	if GameManager:
-		GameManager.activate_money_x2(30.0)
+	if not GameManager:
+		return
+	GameManager.activate_money_x2()
 	_update_user_interface()
 
-# --- 🟢 Ulepszenie: Moon Upgrade ---
+
+# --- Moon Upgrade ---
 func _on_moon_upgrade_pressed() -> void:
 	AudioManager.play_button_click()
 	if not GameManager:
 		return
-	if GameManager.coins < 100:
-		print("❌ Not enough coins for Moon Upgrade (cost: 100$)")
-		return
+	GameManager.upgrade_moon_click()
+	_update_user_interface()
 
-	GameManager._subtract_coins(100)
-	GameManager.coins_per_click += 1
-	print("🌕 Moon upgrade purchased! +1$ per click. Cost: 100$")
+
+# --- Obsługa zmian monet i diamentów ---
+func _on_coins_changed(_value: float) -> void:
 	_update_user_interface()

@@ -1,13 +1,15 @@
 extends Node
 
 signal coins_changed(new_value: float)
+signal diamonds_changed(new_value: float)  # nowy signal
 
 const SPACE_DOLARS_OST___MAIN_THEME = preload("res://Assets/Space Dolars OST - Main Theme.ogg")
 
 @export var coins: float = 0.0
+@export var diamonds: float = 100.0
 @export var coins_per_click: float = 1.0
 @export var coins_per_second: float = 0.01
-@export var last_running_time: int
+@export var last_running_time: int = 0
 @export var progress_data: String = "res://Resources/Progress/progress_data.tres"
 
 @onready var game_timer: Timer = $UserInterface/GameTimer if has_node("UserInterface/GameTimer") else null
@@ -17,37 +19,42 @@ var is_money_x2_active: bool = false
 var money_x2_timer: Timer
 var music_player: AudioStreamPlayer
 
+# --- Koszty ulepszeń ---
+var passive_income_cost: int = 1
+var money_x2_cost: int = 1
+var moon_upgrade_cost: int = 100
+
 func _ready() -> void:
 	_load()
 	_apply_offline_income()
 
-	# --- Uruchom muzykę w tle ---
+	# --- Muzyka ---
 	music_player = AudioStreamPlayer.new()
 	add_child(music_player)
 	music_player.stream = SPACE_DOLARS_OST___MAIN_THEME
-	music_player.volume_db = -6  # lekko przyciszona, możesz dostosować
+	music_player.volume_db = -6
 	music_player.autoplay = false
 	music_player.play()
-	music_player.finished.connect(_on_music_finished)  # zapętlenie muzyki
+	music_player.connect("finished", Callable(self, "_on_music_finished"))
 
-	# --- Timer pasywnego przyrostu ---
+	# --- Timer pasywny ---
 	if not game_timer:
 		game_timer = Timer.new()
 		add_child(game_timer)
 	game_timer.wait_time = 1.0
 	game_timer.autostart = true
 	game_timer.one_shot = false
-	game_timer.timeout.connect(_on_game_timer_timeout)
+	game_timer.connect("timeout", Callable(self, "_on_game_timer_timeout"))
 	game_timer.start()
 
-	# --- Timer efektu Money x2 ---
+	# --- Timer Money x2 ---
 	money_x2_timer = Timer.new()
 	money_x2_timer.one_shot = true
 	add_child(money_x2_timer)
-	money_x2_timer.timeout.connect(_on_money_x2_timeout)
+	money_x2_timer.connect("timeout", Callable(self, "_on_money_x2_timeout"))
 
 
-# --- Zapętlenie muzyki ---
+# --- Muzyka w pętli ---
 func _on_music_finished() -> void:
 	music_player.play()
 
@@ -57,27 +64,59 @@ func _on_game_timer_timeout() -> void:
 	_add_coins(coins_per_second)
 
 
-# --- Dodawanie monet ---
+# --- Dodawanie/odejmowanie monet ---
 func _add_coins(amount: float) -> void:
 	if is_money_x2_active:
 		amount *= 2
 	coins += amount
 	emit_signal("coins_changed", coins)
 
-
-# --- Odejmowanie monet ---
 func _subtract_coins(amount: float) -> void:
 	coins -= amount
 	emit_signal("coins_changed", coins)
 
 
-# --- Efekt Money x2 ---
+# --- Dodawanie/odejmowanie diamentów ---
+func _add_diamonds(amount: float) -> void:
+	diamonds += amount
+	emit_signal("diamonds_changed", diamonds)
+
+func _subtract_diamonds(amount: float) -> void:
+	diamonds -= amount
+	emit_signal("diamonds_changed", diamonds)
+
+
+# --- Upgrade Moon Click ---
+func upgrade_moon_click() -> void:
+	if coins < moon_upgrade_cost:
+		print("No enough coins")
+		return
+	_subtract_coins(moon_upgrade_cost)
+	coins_per_click += 1
+	moon_upgrade_cost += 100
+
+
+# --- Upgrade Passive Income ---
+func upgrade_passive_income() -> void:
+	if diamonds < passive_income_cost:
+		print("No enough diamonds")
+		return
+	_subtract_diamonds(passive_income_cost)
+	coins_per_second += 0.01
+	passive_income_cost += 1
+
+
+# --- Money x2 ---
 func activate_money_x2(duration: float = 30.0) -> void:
 	if is_money_x2_active:
 		print("⚠️ Money x2 already active.")
 		return
+	if diamonds < money_x2_cost:
+		print("No enough diamonds")
+		return
 	is_money_x2_active = true
 	money_x2_timer.start(duration)
+	_subtract_diamonds(money_x2_cost)
 	print("🚀 Money x2 activated for " + str(duration) + "s")
 
 
@@ -97,12 +136,17 @@ func _apply_offline_income() -> void:
 
 # --- Zapis gry ---
 func _save() -> void:
-	var progress_res = load(progress_data) as ProgressData
+	var progress_res = load(progress_data) as Resource
 	if progress_res:
-		progress_res.coins = coins
-		progress_res.coins_per_click = coins_per_click
-		progress_res.coins_per_second = coins_per_second
-		progress_res.last_running_time = last_running_time
+		progress_res.set("coins", coins)
+		progress_res.set("diamonds", diamonds)
+		progress_res.set("coins_per_click", coins_per_click)
+		progress_res.set("coins_per_second", coins_per_second)
+		progress_res.set("last_running_time", last_running_time)
+		# zapis kosztów ulepszeń
+		progress_res.set("passive_income_cost", passive_income_cost)
+		progress_res.set("money_x2_cost", money_x2_cost)
+		progress_res.set("moon_upgrade_cost", moon_upgrade_cost)
 		ResourceSaver.save(progress_res, progress_data)
 
 
@@ -110,19 +154,39 @@ func _save() -> void:
 func _load() -> void:
 	var progress_res = load(progress_data) as Resource
 	if progress_res:
-		coins = progress_res.get("coins")
-		coins_per_click = progress_res.get("coins_per_click")
-		coins_per_second = progress_res.get("coins_per_second")
-		last_running_time = progress_res.get("last_running_time")
+		var c = progress_res.get("coins")
+		coins = c if c != null else 0.0
+
+		var d = progress_res.get("diamonds")
+		diamonds = d if d != null else 100.0
+
+		var cpc = progress_res.get("coins_per_click")
+		coins_per_click = cpc if cpc != null else 1.0
+
+		var cps = progress_res.get("coins_per_second")
+		coins_per_second = cps if cps != null else 0.01
+
+		var lrt = progress_res.get("last_running_time")
+		last_running_time = lrt if lrt != null else 0
+
+		# wczytywanie kosztów ulepszeń
+		var pic = progress_res.get("passive_income_cost")
+		passive_income_cost = pic if pic != null else 1
+
+		var mx2c = progress_res.get("money_x2_cost")
+		money_x2_cost = mx2c if mx2c != null else 1
+
+		var muc = progress_res.get("moon_upgrade_cost")
+		moon_upgrade_cost = muc if muc != null else 100
 
 
-# --- Reakcje na utratę / odzyskanie fokusu ---
+# --- Reakcje na fokus ---
 func _notification(what: int) -> void:
 	match what:
 		MainLoop.NOTIFICATION_APPLICATION_FOCUS_OUT:
 			last_running_time = Time.get_unix_time_from_system()
 			_save()
-		Node.NOTIFICATION_APPLICATION_FOCUS_IN:
+		MainLoop.NOTIFICATION_APPLICATION_FOCUS_IN:
 			_load()
 			_apply_offline_income()
 

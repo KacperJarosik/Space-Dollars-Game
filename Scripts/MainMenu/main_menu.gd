@@ -24,6 +24,7 @@ func _on_start_button_pressed() -> void:
 		GameManager.coins_per_click = 1.0
 		GameManager.coins_per_second = 0.01
 		GameManager.last_running_time = Time.get_unix_time_from_system()
+		GameManager.diamonds = 100
 		GameManager._save()
 		print("🆕 Nowa gra rozpoczęta — wartości zresetowane.")
 

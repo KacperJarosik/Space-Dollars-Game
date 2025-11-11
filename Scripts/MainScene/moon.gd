@@ -6,8 +6,8 @@ extends Node2D
 @onready var GameManager = get_node("/root/GameManager")
 
 # --- UI ---
-@onready var CurrentCurrencyLabel: Label = $UserInterface/TopBar/CurrentCurrencyLabel
-@onready var PerSecoundCurrencyLabel: Label = $UserInterface/TopBar/PerSecoundCurrencyLabel
+#@onready var CurrentCurrencyLabel: Label = $UserInterface/TopBar/CurrentCurrencyLabel
+#@onready var PerSecoundCurrencyLabel: Label = $UserInterface/TopBar/PerSecoundCurrencyLabel
 
 # --- MOON ---
 @onready var moon: Node2D = $moon
@@ -55,8 +55,8 @@ func _update_user_interface() -> void:
 	if not GameManager:
 		return
 
-	CurrentCurrencyLabel.text = "Space Dollars: " + str(round(GameManager.coins))
-	PerSecoundCurrencyLabel.text = str(round(GameManager.coins_per_second)) + " / sec"
+	#CurrentCurrencyLabel.text = "Space Dollars: " + str(round(GameManager.coins))
+	#PerSecoundCurrencyLabel.text = str(round(GameManager.coins_per_second)) + " / sec"
 
 
 # --- MOON KLIKANIE ---

@@ -183,25 +183,25 @@ offset_top = 260.0
 offset_right = 271.5
 offset_bottom = 415.0
 
-[node name="Price 1" type="Label" parent="UserInterface/Labels"]
+[node name="Passicve Income Price" type="Label" parent="UserInterface/Labels"]
 layout_mode = 0
 offset_left = 34.5
 offset_top = 37.0
 offset_right = 280.5
 offset_bottom = 130.0
 theme_override_font_sizes/font_size = 45
-text = "1 Rubin"
+text = "1 💎"
 
-[node name="Price 2" type="Label" parent="UserInterface/Labels"]
+[node name="2x money Price" type="Label" parent="UserInterface/Labels"]
 layout_mode = 0
 offset_left = 24.5
 offset_top = 237.0
 offset_right = 277.5
 offset_bottom = 330.0
 theme_override_font_sizes/font_size = 45
-text = "10 Rubinów"
+text = "10 💎"
 
-[node name="Price 3" type="Label" parent="UserInterface/Labels"]
+[node name="Moon upgrade Price" type="Label" parent="UserInterface/Labels"]
 layout_mode = 0
 offset_left = 36.5
 offset_top = 433.0
