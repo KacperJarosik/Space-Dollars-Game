@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c6fmmor8cf4bs"
+path="res://.godot/imported/Space Dolars OST - Main Theme.ogg-0deff846b217c725ed2e10a3213d374e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Space Dolars OST - Main Theme.ogg"
+dest_files=["res://.godot/imported/Space Dolars OST - Main Theme.ogg-0deff846b217c725ed2e10a3213d374e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

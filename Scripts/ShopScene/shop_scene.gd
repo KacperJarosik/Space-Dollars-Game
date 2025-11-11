@@ -57,6 +57,7 @@ func _update_user_interface() -> void:
 
 # --- Obsługa przycisku menu ---
 func _on_menu_button_pressed() -> void:
+	AudioManager.play_menu_open()
 	var next_scene = load(MainMenu)
 	if next_scene:
 		get_tree().change_scene_to_packed(next_scene)
@@ -66,6 +67,7 @@ func _on_menu_button_pressed() -> void:
 
 # --- Obsługa przycisku powrotu ---
 func _on_back_button_pressed() -> void:
+	AudioManager.play_menu_close()
 	var main_scene = load(MainScene)
 	if main_scene:
 		get_tree().change_scene_to_packed(main_scene)
@@ -75,6 +77,7 @@ func _on_back_button_pressed() -> void:
 
 # --- 🟢 Ulepszenie: Passive Money Upgrade ---
 func _on_passive_money_upgrade_pressed() -> void:
+	AudioManager.play_button_click()
 	if not GameManager:
 		return
 	GameManager.coins_per_second += 0.01
@@ -83,12 +86,14 @@ func _on_passive_money_upgrade_pressed() -> void:
 
 # --- 🟢 Ulepszenie: Money x2 (30s) ---
 func _on_money_x2_pressed() -> void:
+	AudioManager.play_button_click()
 	if GameManager:
 		GameManager.activate_money_x2(30.0)
 	_update_user_interface()
 
 # --- 🟢 Ulepszenie: Moon Upgrade ---
 func _on_moon_upgrade_pressed() -> void:
+	AudioManager.play_button_click()
 	if not GameManager:
 		return
 	if GameManager.coins < 100:

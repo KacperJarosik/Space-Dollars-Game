@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://mby6og8vfgch"]
+[gd_scene load_steps=13 format=3 uid="uid://mby6og8vfgch"]
 
 [ext_resource type="Script" uid="uid://dgmdw80sbwrve" path="res://Scripts/MainScene/main_scene.gd" id="1_5uucd"]
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_cl5dl"]
 [ext_resource type="Texture2D" uid="uid://6iq0bp6huvek" path="res://Assets/moons/moon 1.png" id="2_vgqhn"]
 [ext_resource type="Texture2D" uid="uid://di3diitqjycj3" path="res://Assets/moons/moon 8 animated.png" id="4_cl5dl"]
+[ext_resource type="AudioStream" uid="uid://c7ppdgyt1ycw7" path="res://Assets/sfx/planet_click.ogg" id="6_nrq7t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x2jfw"]
 atlas = ExtResource("4_cl5dl")
@@ -58,6 +59,11 @@ animations = [{
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_45hee"]
 radius = 548.015
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1nixv"]
+random_pitch = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("6_nrq7t")
 
 [node name="MainSceneV2" type="Node2D"]
 script = ExtResource("1_5uucd")
@@ -178,6 +184,9 @@ offset_right = 40.0
 offset_bottom = 23.0
 
 [node name="Audio" type="AudioStreamPlayer2D" parent="."]
+
+[node name="PlanetClickedSound" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_1nixv")
 
 [connection signal="pressed" from="UserInterface/TopBar/MenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="UserInterface/ClickArea/ClickableObject" to="." method="_on_clickable_object_pressed"]

@@ -17,6 +17,7 @@ func _process(delta: float) -> void:
 
 
 func _on_start_button_pressed() -> void:
+	AudioManager.play_button_click()
 	if GameManager:
 		# 🔄 Ustawienie domyślnych wartości — nowa gra
 		GameManager.coins = 0.0
@@ -35,21 +36,25 @@ func _on_start_button_pressed() -> void:
 
 
 func _on_continue_button_pressed() -> void:
+	AudioManager.play_button_click()
 	var next_scene = load(MainScene)
 	get_tree().change_scene_to_packed(next_scene)
 	pass
 
 
 func _on_settings_button_pressed() -> void:
+	AudioManager.play_button_click()
 	var next_scene = load(SettingsScene)
 	get_tree().change_scene_to_packed(next_scene)
 	pass
 
 
 func _on_credits_button_pressed() -> void:
+	AudioManager.play_button_click()
 	pass
 
 
 func _on_quit_button_pressed() -> void:
+	AudioManager.play_button_click()
 	get_tree().quit()
 	pass

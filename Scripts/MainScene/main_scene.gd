@@ -1,9 +1,12 @@
 extends Node2D
 
+@onready var planet_clicked_sound: AudioStreamPlayer = $PlanetClickedSound
+
 @export var MainMenu: String = "res://Scenes/MainMenu/main_menu.tscn"
 @export var ShopScene: String = "res://Scenes/ShopScene/shop_scene.tscn" # 🛒
 
 @onready var GameManager = get_node("/root/GameManager")
+
 @onready var MoonArea2D: Area2D = $UserInterface/Moon/AnimatedSprite2D2/Area2D
 @onready var MoonSprite: AnimatedSprite2D = $UserInterface/Moon/AnimatedSprite2D2
 @onready var CurrentCurrencyLabel = $UserInterface/TopBar/CurrentCurrencyLabel
@@ -53,7 +56,12 @@ func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
 
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		print("🌕 Moon clicked!")
-		
+
+		# 🔊 Dźwięk kliknięcia planety – restart od początku
+		if planet_clicked_sound:
+			planet_clicked_sound.stop()
+			planet_clicked_sound.play(0)
+
 		var animations = ["step1", "step2", "step3"]
 		var chosen_animation = animations[randi() % animations.size()]
 		MoonSprite.play(chosen_animation)
@@ -81,6 +89,7 @@ func _update_user_interface() -> void:
 
 # --- Obsługa przycisku menu ---
 func _on_menu_button_pressed() -> void:
+	AudioManager.play_menu_open()
 	var next_scene = load(MainMenu)
 	if next_scene:
 		get_tree().change_scene_to_packed(next_scene)
@@ -90,6 +99,7 @@ func _on_menu_button_pressed() -> void:
 
 # --- Obsługa przycisku sklepu --- 🛒
 func _on_shop_button_pressed() -> void:
+	AudioManager.play_menu_open()
 	var shop_scene = load(ShopScene)
 	if shop_scene:
 		get_tree().change_scene_to_packed(shop_scene)
