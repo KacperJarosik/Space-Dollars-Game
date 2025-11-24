@@ -1,11 +1,11 @@
-[gd_resource type="Resource" script_class="ProgressData" load_steps=2 format=3 uid="uid://cj80diqrklynw"]
+[gd_resource type="Resource" script_class="ProgressData" load_steps=2 format=3]
 
-[ext_resource type="Script" uid="uid://dyoj1wey7w23w" path="res://Resources/Progress/progress_data.gd" id="1_o2dq1"]
+[ext_resource type="Script" path="res://Resources/Progress/progress_data.gd" id="1_o2dq1"]
 
 [resource]
 script = ExtResource("1_o2dq1")
-coins = 295.014
-coins_per_click = 2.0
-coins_per_second = 0.27
-last_running_time = 1762888742
+coins = 117.852
+coins_per_click = 1.0
+coins_per_second = 0.01
+last_running_time = 1764017961
 metadata/_custom_type_script = "uid://dyoj1wey7w23w"

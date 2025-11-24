@@ -3,7 +3,7 @@ extends Node2D
 @onready var planet_clicked_sound: AudioStreamPlayer = $PlanetClickedSound
 
 @export var MainMenu: String = "res://Scenes/MainMenu/main_menu.tscn"
-@export var ShopScene: String = "res://Scenes/ShopScene/shop_scene.tscn" # 🛒
+@export var ShopClickScene: String = "res://Scenes/ShopScene/click_scene.tscn" # 🛒
 
 @onready var GameManager = get_node("/root/GameManager")
 
@@ -100,9 +100,9 @@ func _on_menu_button_pressed() -> void:
 # --- Obsługa przycisku sklepu --- 🛒
 func _on_shop_button_pressed() -> void:
 	AudioManager.play_menu_open()
-	var shop_scene = load(ShopScene)
+	var shop_scene = load(ShopClickScene)
 	if shop_scene:
 		get_tree().change_scene_to_packed(shop_scene)
 		print("🛍️ Przejście do sklepu.")
 	else:
-		push_error("❌ Nie udało się wczytać sceny sklepu: " + ShopScene)
+		push_error("❌ Nie udało się wczytać sceny sklepu: " + ShopClickScene)

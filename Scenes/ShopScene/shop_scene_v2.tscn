@@ -1,25 +1,25 @@
-[gd_scene load_steps=10 format=3 uid="uid://bvrahx3hpij1l"]
+[gd_scene load_steps=10 format=3 uid="uid://wn2xm43g6cq5"]
 
-[ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="1_usp23"]
-[ext_resource type="Script" uid="uid://bano644namho2" path="res://Scripts/ShopScene/shop_scene.gd" id="1_w7lrw"]
-[ext_resource type="Texture2D" uid="uid://di3diitqjycj3" path="res://Assets/moons/moon 8 animated.png" id="3_r1641"]
+[ext_resource type="Script" uid="uid://bano644namho2" path="res://Scripts/ShopScene/shop_scene_v2.gd" id="1_2hrj7"]
+[ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_cf3pe"]
+[ext_resource type="Texture2D" uid="uid://di3diitqjycj3" path="res://Assets/moons/moon 8 animated.png" id="3_au30m"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cwbm6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x2jfw"]
-atlas = ExtResource("3_r1641")
+atlas = ExtResource("3_au30m")
 region = Rect2(0, 0, 1090, 1060)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pmy72"]
-atlas = ExtResource("3_r1641")
+atlas = ExtResource("3_au30m")
 region = Rect2(1090, 0, 1090, 1060)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rjupe"]
-atlas = ExtResource("3_r1641")
+atlas = ExtResource("3_au30m")
 region = Rect2(2180, 0, 1090, 1060)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_270tk"]
-atlas = ExtResource("3_r1641")
+atlas = ExtResource("3_au30m")
 region = Rect2(3270, 0, 1090, 1060)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nohne"]
@@ -58,11 +58,11 @@ animations = [{
 }]
 
 [node name="ShopScene" type="Node2D"]
-script = ExtResource("1_w7lrw")
+script = ExtResource("1_2hrj7")
 
 [node name="Background" type="Sprite2D" parent="."]
 position = Vector2(540, 1170)
-texture = ExtResource("1_usp23")
+texture = ExtResource("2_cf3pe")
 
 [node name="Background2" type="Sprite2D" parent="."]
 modulate = Color(0.305882, 0.156863, 0.305882, 0.568627)
