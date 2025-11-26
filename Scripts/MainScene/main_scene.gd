@@ -49,6 +49,47 @@ func _process(delta: float) -> void:
 		GameManager._add_coins(GameManager.coins_per_second * delta / 2)
 		per_secound_currency_label.text = str(snapped(GameManager.coins_per_second, 0.1)) + " DPS"
 
+func _start_circle_anim():
+	var mat := MoonSprite.material as ShaderMaterial
+	if mat == null:
+		return
+	mat.set_shader_parameter("radius", 0.5)
+
+func _emit_click_circle(screen_pos: Vector2) -> void:
+	var mat := MoonSprite.material as ShaderMaterial
+	if mat == null:
+		return
+	var local = MoonSprite.to_local(screen_pos)
+	var tex := MoonSprite.sprite_frames.get_frame_texture(
+		MoonSprite.animation,
+		MoonSprite.frame
+	)
+	
+	if tex == null:
+		return
+		
+	var size = tex.get_size()
+	if MoonSprite.centered:
+		local += size / 2.0
+		
+	local.x = clamp(local.x, 0, size.x)
+	local.y = clamp(local.y, 0, size.y)
+	
+	var uv = local / size
+	mat.set_shader_parameter("click_pos", uv)
+	mat.set_shader_parameter("click_active", true)
+	mat.set_shader_parameter("radius", 0.5)
+
+	var t = create_tween()
+	t.tween_property(mat, "shader_parameter/radius", 0.5, 0.25)
+	t.tween_property(mat, "shader_parameter/radius", 0.0, 0.5)
+	t.tween_callback(_hide_click_circle)
+
+func _hide_click_circle():
+	var mat := MoonSprite.material as ShaderMaterial
+	if mat:
+		mat.set_shader_parameter("click_active", false)
+
 # --- Kliknięcie księżyca ---
 func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
@@ -59,8 +100,9 @@ func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
 			planet_clicked_sound.stop()
 			planet_clicked_sound.play(0)
 		
-		moon_click_pop()
-		
+		#moon_click_pop()
+		_emit_click_circle(event.position)
+
 		if GameManager:
 			GameManager._add_coins(GameManager.coins_per_click)
 		
@@ -100,9 +142,9 @@ func _on_shop_button_pressed() -> void:
 		get_tree().change_scene_to_packed(shop_scene)
 		print("🛍️ Przejście do sklepu.")
 	else:
-		push_error("❌ Nie udało się wczytać sceny sklepu: " + ShopScene)
+		push_error("❌ Nie udało się wczytać sceny sklepu: " + ShopClickScene)
 		
 func moon_click_pop():
 	var tween = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(MoonSprite, "scale", Vector2(1.15, 1.15), 0.05)
+	tween.tween_property(MoonSprite, "scale", Vector2(1.05, 1.05), 0.05)
 	tween.tween_property(MoonSprite, "scale", Vector2(1.0, 1.0), 0.07)

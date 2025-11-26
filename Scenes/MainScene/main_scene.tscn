@@ -20,38 +20,28 @@
 [sub_resource type="Shader" id="Shader_8i8k4"]
 code = "shader_type canvas_item;
 
-uniform float crack_strength : hint_range(0.0, 1.0) = 0.8;   // siła efektu
-uniform float sample_radius : hint_range(1.0, 50.0) = 200.0; // promień efektu w pikselach
-uniform vec2 click_pos = vec2(-1.0, -1.0);                   // -1,-1 = brak kliknięcia
-
-const float MIN_ALPHA = 0.01;
+uniform bool click_active = false;
+uniform vec2 click_pos = vec2(0.0);
+uniform float radius = 0.001;
+uniform vec4 circle_color = vec4(1.0, 0.0, 0.0, 1.0);
 
 void fragment() {
-    vec2 uv = UV;
-    vec4 col = texture(TEXTURE, uv);
-
-    vec3 final_color = col.rgb;
-    float final_alpha = col.a;
-
-    // efekt tylko jeśli kliknięto i pixel nieprzezroczysty
-    if (col.a >= MIN_ALPHA && click_pos.x >= 0.0) {
-        float tex_width = float(textureSize(TEXTURE, 0).x);
-        float dist = distance(uv, click_pos);
-        if (dist <= sample_radius / tex_width) { 
-            float crack = smoothstep(0.0, 1.0, crack_strength * (1.0 - dist/(sample_radius/tex_width)));
-            final_color = mix(col.rgb, vec3(0.0), crack); // zawsze czarne pęknięcia
-        }
+    vec4 tex = texture(TEXTURE, UV);
+    if (!click_active) {
+        COLOR = tex;
     }
-
-    COLOR = vec4(final_color, final_alpha);
+    float dist = distance(UV, click_pos);
+    float mask = smoothstep(radius, radius - 0.02, dist);
+    COLOR = mix(tex, circle_color, mask);
 }
 "
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nrq7t"]
 shader = SubResource("Shader_8i8k4")
-shader_parameter/crack_strength = 0.8
-shader_parameter/sample_radius = 10.0
+shader_parameter/click_active = false
 shader_parameter/click_pos = Vector2(-1, -1)
+shader_parameter/radius = 0.0
+shader_parameter/circle_color = Vector4(1, 0, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ur5xe"]
 atlas = ExtResource("8_o5mbl")

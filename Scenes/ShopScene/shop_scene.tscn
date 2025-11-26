@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://cya7guk26llip"]
 
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="1_usp23"]
-[ext_resource type="Script" path="res://Scripts/ShopScene/shop_scene.gd" id="1_w7lrw"]
+[ext_resource type="Script" uid="uid://bano644namho2" path="res://Scripts/ShopScene/shop_scene_v2.gd" id="1_w7lrw"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cwbm6"]
 
