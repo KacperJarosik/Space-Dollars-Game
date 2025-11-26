@@ -6,15 +6,15 @@ extends Node2D
 @export var ShopScene: String = "res://Scenes/ShopScene/shop_scene.tscn" # 🛒
 
 @onready var GameManager = get_node("/root/GameManager")
-
+ 
 @onready var MoonArea2D: Area2D = $UserInterface/Moon/AnimatedSprite2D2/Area2D
 @onready var MoonSprite: AnimatedSprite2D = $UserInterface/Moon/AnimatedSprite2D2
-@onready var CurrentCurrencyLabel = $UserInterface/TopBar/CurrentCurrencyLabel
-@onready var per_secound_currency_label: Label = $UserInterface/TopBar/PerSecoundCurrencyLabel
+@onready var CurrentCurrencyLabel = $UserInterface/CurrentCurrencyLabel
+@onready var per_secound_currency_label: Label = $UserInterface/PerSecoundCurrencyLabel
 @onready var click_timer: Timer = $UserInterface/ClickTimer
 @onready var game_timer: Timer = $UserInterface/GameTimer
-@onready var menu_button: Button = $UserInterface/TopBar/MenuButton
-@onready var shop_button: Button = $UserInterface/BottomBar/ShopButton # 🛒
+@onready var menu_button: Button = $UserInterface/BottomBox/MenuButton
+@onready var shop_button: Button = $UserInterface/BottomBox/ShopButton # 🛒
 
 var can_click: bool = true
 var default_animation: String = "default"
@@ -24,7 +24,7 @@ func _ready() -> void:
 	print("✅ ClickTimer:", click_timer)
 	print("✅ MenuButton:", menu_button)
 	print("✅ ShopButton:", shop_button) # 🛒
-
+	
 	# 🟢 sygnał z GameManagera
 	if GameManager:
 		GameManager.coins_changed.connect(_on_coins_changed)
@@ -47,13 +47,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if GameManager:
 		GameManager._add_coins(GameManager.coins_per_second * delta / 2)
-		per_secound_currency_label.text = "💰/sec " + str(snapped(GameManager.coins_per_second, 0.01))
+		per_secound_currency_label.text = str(snapped(GameManager.coins_per_second, 0.1)) + " DPS"
 
 # --- Kliknięcie księżyca ---
 func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
-	if not can_click:
-		return
-
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		print("🌕 Moon clicked!")
 
@@ -61,10 +58,8 @@ func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
 		if planet_clicked_sound:
 			planet_clicked_sound.stop()
 			planet_clicked_sound.play(0)
-
-		var animations = ["step1", "step2", "step3"]
-		var chosen_animation = animations[randi() % animations.size()]
-		MoonSprite.play(chosen_animation)
+		
+		moon_click_pop()
 		
 		if GameManager:
 			GameManager._add_coins(GameManager.coins_per_click)
@@ -85,7 +80,7 @@ func _on_coins_changed(new_value: float) -> void:
 func _update_user_interface() -> void:
 	if not GameManager:
 		return
-	CurrentCurrencyLabel.text = "💰 " + str(snapped(GameManager.coins, 0.01))
+	CurrentCurrencyLabel.text = str(snapped(GameManager.coins, 0.1)) + " $"
 
 # --- Obsługa przycisku menu ---
 func _on_menu_button_pressed() -> void:
@@ -106,3 +101,8 @@ func _on_shop_button_pressed() -> void:
 		print("🛍️ Przejście do sklepu.")
 	else:
 		push_error("❌ Nie udało się wczytać sceny sklepu: " + ShopScene)
+		
+func moon_click_pop():
+	var tween = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(MoonSprite, "scale", Vector2(1.15, 1.15), 0.05)
+	tween.tween_property(MoonSprite, "scale", Vector2(1.0, 1.0), 0.07)

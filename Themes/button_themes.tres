@@ -1,0 +1,52 @@
+[gd_resource type="Theme" load_steps=7 format=3 uid="uid://cnpcpon0nlqcq"]
+
+[ext_resource type="FontFile" uid="uid://uqtd7ojqrqxg" path="res://Assets/Font/OpenSans-Bold.ttf" id="1_5ii1s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ii1s"]
+bg_color = Color(0.45098, 0.45098, 0.45098, 1)
+corner_radius_top_left = 51
+corner_radius_top_right = 51
+corner_radius_bottom_right = 51
+corner_radius_bottom_left = 51
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4opnm"]
+bg_color = Color(0.627451, 0.333333, 0, 1)
+corner_radius_top_left = 51
+corner_radius_top_right = 51
+corner_radius_bottom_right = 51
+corner_radius_bottom_left = 51
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sl1hv"]
+bg_color = Color(0.901961, 0.490196, 0, 1)
+corner_radius_top_left = 51
+corner_radius_top_right = 51
+corner_radius_bottom_right = 51
+corner_radius_bottom_left = 51
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ec0m8"]
+bg_color = Color(0.901961, 0.490196, 0, 1)
+corner_radius_top_left = 51
+corner_radius_top_right = 51
+corner_radius_bottom_right = 51
+corner_radius_bottom_left = 51
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p15sd"]
+bg_color = Color(0.626048, 0.333005, 0, 1)
+corner_radius_top_left = 51
+corner_radius_top_right = 51
+corner_radius_bottom_right = 51
+corner_radius_bottom_left = 51
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/font_sizes/font_size = 75
+Button/fonts/font = ExtResource("1_5ii1s")
+Button/styles/disabled = SubResource("StyleBoxFlat_5ii1s")
+Button/styles/focus = SubResource("StyleBoxFlat_4opnm")
+Button/styles/hover = SubResource("StyleBoxFlat_sl1hv")
+Button/styles/normal = SubResource("StyleBoxFlat_ec0m8")
+Button/styles/pressed = SubResource("StyleBoxFlat_p15sd")
