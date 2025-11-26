@@ -8,11 +8,30 @@ const SPACE_DOLARS_OST___MAIN_THEME = preload("res://Assets/Space Dolars OST - M
 @export var coins: float = 0.0
 @export var diamonds: float = 100.0
 @export var coins_per_click: float = 1.0
-@export var coins_per_second: float = 0.01
+@export var coins_per_second: float = 0.0
 @export var last_running_time: int = 0
 @export var progress_data: String = "res://Resources/Progress/progress_data.tres"
 
 @onready var game_timer: Timer = $UserInterface/GameTimer if has_node("UserInterface/GameTimer") else null
+
+# --- Passive income buildings ---
+var BUILDINGS := [
+	{name = "Satellite",      base_cost = 15,       base_dps = 0.10},
+	{name = "Comet",          base_cost = 100,      base_dps = 1.0},
+	{name = "Spaceship",      base_cost = 1100,     base_dps = 8.0},
+	{name = "Space Station",  base_cost = 12000,    base_dps = 47.0},
+	{name = "Moon",           base_cost = 130000,   base_dps = 260.0},
+	{name = "Alien",          base_cost = 1400000,  base_dps = 1400.0},
+	{name = "Planet",         base_cost = 20000000, base_dps = 7800.0},
+	{name = "Star",           base_cost = 330000000,base_dps = 44000.0},
+	{name = "Galaxy",         base_cost = 5100000000, base_dps = 260000.0},
+	{name = "Universe",       base_cost = 75000000000, base_dps = 16000000.0}
+]
+
+const BUILDING_COST_MULTIPLIER := 1.07
+
+# How many of each building the player owns
+var buildings_owned: Array[int] = []
 
 # --- Efekt Money x2 ---
 var is_money_x2_active: bool = false
@@ -52,6 +71,39 @@ func _ready() -> void:
 	money_x2_timer.one_shot = true
 	add_child(money_x2_timer)
 	money_x2_timer.connect("timeout", Callable(self, "_on_money_x2_timeout"))
+	
+	buildings_owned.resize(BUILDINGS.size())
+	for i in range(buildings_owned.size()):
+		buildings_owned[i] = 0
+
+	_update_total_dps()
+
+func get_building_cost(index: int) -> float:
+	var base = BUILDINGS[index].base_cost
+	var owned = buildings_owned[index]
+	return ceil(base * pow(BUILDING_COST_MULTIPLIER, owned))
+
+func buy_building(index: int) -> void:
+	var cost = get_building_cost(index)
+	
+	if coins < cost:
+		print("Not enough coins.")
+		return
+	
+	_subtract_coins(cost)
+	buildings_owned[index] += 1
+	_update_total_dps()
+	
+	print("Bought: ", BUILDINGS[index].name, " | Total owned: ", buildings_owned[index])
+
+func _update_total_dps() -> void:
+	var total := 0.0
+	
+	for i in range(BUILDINGS.size()):
+		total += buildings_owned[i] * BUILDINGS[i].base_dps
+	
+	coins_per_second = total
+	emit_signal("coins_changed", coins)  # UI refresh hack
 
 
 # --- Muzyka w pętli ---
@@ -74,7 +126,6 @@ func _add_coins(amount: float) -> void:
 func _subtract_coins(amount: float) -> void:
 	coins -= amount
 	emit_signal("coins_changed", coins)
-
 
 # --- Dodawanie/odejmowanie diamentów ---
 func _add_diamonds(amount: float) -> void:
@@ -104,7 +155,6 @@ func upgrade_passive_income() -> void:
 	_subtract_diamonds(passive_income_cost)
 	coins_per_second += 0.01
 	passive_income_cost += 1
-
 
 # --- Money x2 ---
 func activate_money_x2(duration: float = 30.0) -> void:
@@ -141,12 +191,12 @@ func _save() -> void:
 		progress_res.set("coins", coins)
 		progress_res.set("diamonds", diamonds)
 		progress_res.set("coins_per_click", coins_per_click)
-		progress_res.set("coins_per_second", coins_per_second)
 		progress_res.set("last_running_time", last_running_time)
 		# zapis kosztów ulepszeń
 		progress_res.set("passive_income_cost", passive_income_cost)
 		progress_res.set("money_x2_cost", money_x2_cost)
 		progress_res.set("moon_upgrade_cost", moon_upgrade_cost)
+		progress_res.set("buildings_owned", buildings_owned)
 		ResourceSaver.save(progress_res, progress_data)
 
 
@@ -163,9 +213,6 @@ func _load() -> void:
 		var cpc = progress_res.get("coins_per_click")
 		coins_per_click = cpc if cpc != null else 1.0
 
-		var cps = progress_res.get("coins_per_second")
-		coins_per_second = cps if cps != null else 0.01
-
 		var lrt = progress_res.get("last_running_time")
 		last_running_time = lrt if lrt != null else 0
 
@@ -178,6 +225,16 @@ func _load() -> void:
 
 		var muc = progress_res.get("moon_upgrade_cost")
 		moon_upgrade_cost = muc if muc != null else 100
+		
+		var bo = progress_res.get("buildings_owned")
+		if bo != null and bo.size() == BUILDINGS.size():
+			buildings_owned = bo
+		else:
+			buildings_owned.resize(BUILDINGS.size())
+			for i in range(buildings_owned.size()):
+				buildings_owned[i] = 0
+
+		_update_total_dps()
 
 
 # --- Reakcje na fokus ---

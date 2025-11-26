@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://drs1nmka7qmc0"]
+[gd_scene load_steps=5 format=3 uid="uid://drs1nmka7qmc0"]
 
 [ext_resource type="Script" uid="uid://vewjpf2vaoin" path="res://Scripts/MainMenu/main_menu.gd" id="1_uqdog"]
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_v763k"]
+[ext_resource type="Theme" uid="uid://cnpcpon0nlqcq" path="res://Themes/button_themes.tres" id="3_0qgbs"]
+[ext_resource type="Texture2D" uid="uid://ipymrtsotj85" path="res://Assets/logo.png" id="3_qgdf6"]
 
 [node name="MainMenu" type="Node2D"]
 script = ExtResource("1_uqdog")
@@ -20,52 +22,54 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -405.0
-offset_top = -585.0
+offset_left = -388.0
+offset_top = -223.0
 offset_right = 405.0
-offset_bottom = 585.0
+offset_bottom = 1004.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_stretch_ratio = 0.0
-theme_override_constants/separation = 20
+theme = ExtResource("3_0qgbs")
+theme_override_constants/separation = 50
 alignment = 1
 
 [node name="StartButton" type="Button" parent="UserInterface/ButtonContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
-theme_override_font_sizes/font_size = 50
+theme = ExtResource("3_0qgbs")
 text = "New"
 
 [node name="ContinueButton" type="Button" parent="UserInterface/ButtonContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
-theme_override_font_sizes/font_size = 50
 text = "Continue"
 
 [node name="SettingsButton" type="Button" parent="UserInterface/ButtonContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
-theme_override_font_sizes/font_size = 50
 text = "Settings"
 
 [node name="CreditsButton" type="Button" parent="UserInterface/ButtonContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
-theme_override_font_sizes/font_size = 50
 text = "Credits"
 
 [node name="QuitButton" type="Button" parent="UserInterface/ButtonContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
-theme_override_font_sizes/font_size = 50
 text = "Quit"
 
 [node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
+
+[node name="Logo2" type="Sprite2D" parent="."]
+position = Vector2(552, 472)
+scale = Vector2(1.58678, 1.58678)
+texture = ExtResource("3_qgdf6")
 
 [connection signal="pressed" from="UserInterface/ButtonContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="UserInterface/ButtonContainer/ContinueButton" to="." method="_on_continue_button_pressed"]

@@ -1,64 +1,13 @@
-[gd_scene load_steps=10 format=3 uid="uid://wn2xm43g6cq5"]
+[gd_scene load_steps=4 format=3 uid="uid://bvrahx3hpij1l"]
 
-[ext_resource type="Script" uid="uid://bano644namho2" path="res://Scripts/ShopScene/shop_scene_v2.gd" id="1_2hrj7"]
-[ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_cf3pe"]
-[ext_resource type="Texture2D" uid="uid://di3diitqjycj3" path="res://Assets/moons/moon 8 animated.png" id="3_au30m"]
+[ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="1_usp23"]
+[ext_resource type="Script" uid="uid://bano644namho2" path="res://Scripts/ShopScene/shop_scene.gd" id="1_w7lrw"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cwbm6"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_x2jfw"]
-atlas = ExtResource("3_au30m")
-region = Rect2(0, 0, 1090, 1060)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pmy72"]
-atlas = ExtResource("3_au30m")
-region = Rect2(1090, 0, 1090, 1060)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rjupe"]
-atlas = ExtResource("3_au30m")
-region = Rect2(2180, 0, 1090, 1060)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_270tk"]
-atlas = ExtResource("3_au30m")
-region = Rect2(3270, 0, 1090, 1060)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_nohne"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x2jfw")
-}],
-"loop": true,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pmy72")
-}],
-"loop": true,
-"name": &"step1",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rjupe")
-}],
-"loop": true,
-"name": &"step2",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_270tk")
-}],
-"loop": true,
-"name": &"step3",
-"speed": 5.0
-}]
-
 [node name="ShopScene" type="Node2D"]
-script = ExtResource("1_2hrj7")
+script = ExtResource("1_w7lrw")
+metadata/_edit_vertical_guides_ = [-360.0]
 
 [node name="Background" type="Sprite2D" parent="."]
 position = Vector2(540, 1170)
@@ -67,11 +16,23 @@ texture = ExtResource("2_cf3pe")
 [node name="Background2" type="Sprite2D" parent="."]
 modulate = Color(0.305882, 0.156863, 0.305882, 0.568627)
 self_modulate = Color(0.273873, 0.273873, 0.273873, 1)
-position = Vector2(540.5, 540)
-scale = Vector2(1003, 668)
+position = Vector2(540.5, 646.5)
+scale = Vector2(1003, 881)
 texture = SubResource("PlaceholderTexture2D_cwbm6")
 
 [node name="UserInterface" type="CanvasLayer" parent="."]
+
+[node name="Satelite" type="HBoxContainer" parent="UserInterface"]
+offset_left = 69.0
+offset_top = 850.0
+offset_right = 269.0
+offset_bottom = 1036.0
+alignment = 2
+
+[node name="Button" type="Button" parent="UserInterface/Satelite"]
+custom_minimum_size = Vector2(200, 117)
+layout_mode = 2
+text = "Satelite"
 
 [node name="TopBar" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 10
@@ -141,6 +102,9 @@ alignment = 2
 custom_minimum_size = Vector2(200, 117)
 layout_mode = 2
 text = "x2 Money / 30s"
+
+[node name="temp_coin value" type="Label" parent="UserInterface/Money x2"]
+layout_mode = 2
 
 [node name="Moon Upgrade" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 12
@@ -217,15 +181,14 @@ offset_top = -260.0
 offset_right = -231.5
 offset_bottom = -237.0
 
-[node name="temp_coin value" type="Label" parent="UserInterface/Labels"]
+[node name="Satelite Price" type="Label" parent="UserInterface/Labels"]
 layout_mode = 0
-offset_left = 73.5
-offset_top = 298.0
-offset_right = 113.5
-offset_bottom = 321.0
+offset_left = 37.5
+offset_top = 639.0
+offset_right = 290.5
+offset_bottom = 732.0
+theme_override_font_sizes/font_size = 45
+text = "10 💰 "
 
 [node name="Moon" type="Node2D" parent="UserInterface"]
 position = Vector2(516, 1806)
-
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="UserInterface/Moon"]
-sprite_frames = SubResource("SpriteFrames_nohne")

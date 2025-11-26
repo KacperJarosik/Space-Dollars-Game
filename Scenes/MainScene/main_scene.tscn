@@ -1,10 +1,21 @@
-[gd_scene load_steps=15 format=3 uid="uid://mby6og8vfgch"]
+[gd_scene load_steps=23 format=3 uid="uid://mby6og8vfgch"]
 
 [ext_resource type="Script" uid="uid://dgmdw80sbwrve" path="res://Scripts/MainScene/main_scene.gd" id="1_5uucd"]
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_cl5dl"]
 [ext_resource type="Texture2D" uid="uid://6iq0bp6huvek" path="res://Assets/moons/moon 1.png" id="2_vgqhn"]
-[ext_resource type="Texture2D" uid="uid://di3diitqjycj3" path="res://Assets/moons/moon 8 animated.png" id="4_cl5dl"]
+[ext_resource type="Theme" uid="uid://cnpcpon0nlqcq" path="res://Themes/button_themes.tres" id="3_45hee"]
+[ext_resource type="Texture2D" uid="uid://cplo4103lk317" path="res://Assets/Icons/shop.png" id="4_nrq7t"]
+[ext_resource type="Texture2D" uid="uid://b0rxndtrqyn1p" path="res://Assets/Icons/menu.png" id="5_1nixv"]
 [ext_resource type="AudioStream" uid="uid://c7ppdgyt1ycw7" path="res://Assets/sfx/planet_click.ogg" id="6_nrq7t"]
+[ext_resource type="FontFile" uid="uid://uqtd7ojqrqxg" path="res://Assets/Font/OpenSans-Bold.ttf" id="6_o5mbl"]
+[ext_resource type="Texture2D" uid="uid://gqjfxeluai7g" path="res://Assets/moons/earth_ani.png" id="8_o5mbl"]
+[ext_resource type="Texture2D" uid="uid://c7pxfqmoty8fh" path="res://Assets/Other/chmura1.png" id="10_lfe86"]
+[ext_resource type="Texture2D" uid="uid://bcxj7p6ngqwnk" path="res://Assets/Icons/diamond_add.png" id="10_ur5xe"]
+[ext_resource type="Texture2D" uid="uid://bjo8i6v4kbuwj" path="res://Assets/event/money-bag.png" id="11_g0qex"]
+[ext_resource type="Texture2D" uid="uid://oolcucvw8xvd" path="res://Assets/Other/chmura2.png" id="11_wva8g"]
+[ext_resource type="Texture2D" uid="uid://dtqyf3rsj6xl5" path="res://Assets/event/creatura_cropped.png" id="12_ffvks"]
+[ext_resource type="Texture2D" uid="uid://b46c5cwkt8xw2" path="res://Assets/Other/chmura3.png" id="12_wiaoj"]
+[ext_resource type="Texture2D" uid="uid://dv08d5da3wwa4" path="res://Assets/Icons/watch_ad.png" id="16_wva8g"]
 
 [sub_resource type="Shader" id="Shader_8i8k4"]
 code = "shader_type canvas_item;
@@ -42,59 +53,23 @@ shader_parameter/crack_strength = 0.8
 shader_parameter/sample_radius = 10.0
 shader_parameter/click_pos = Vector2(-1, -1)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_x2jfw"]
-atlas = ExtResource("4_cl5dl")
-region = Rect2(0, 0, 1090, 1060)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pmy72"]
-atlas = ExtResource("4_cl5dl")
-region = Rect2(1090, 0, 1090, 1060)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rjupe"]
-atlas = ExtResource("4_cl5dl")
-region = Rect2(2180, 0, 1090, 1060)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_270tk"]
-atlas = ExtResource("4_cl5dl")
-region = Rect2(3270, 0, 1090, 1060)
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur5xe"]
+atlas = ExtResource("8_o5mbl")
+region = Rect2(0, 0, 1006, 1006)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8i8k4"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_x2jfw")
+"texture": SubResource("AtlasTexture_ur5xe")
 }],
 "loop": true,
 "name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pmy72")
-}],
-"loop": true,
-"name": &"step1",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rjupe")
-}],
-"loop": true,
-"name": &"step2",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_270tk")
-}],
-"loop": true,
-"name": &"step3",
-"speed": 5.0
+"speed": 8.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_45hee"]
-radius = 548.015
+radius = 534.008
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1nixv"]
 random_pitch = 2.0
@@ -111,37 +86,77 @@ texture = ExtResource("2_cl5dl")
 
 [node name="UserInterface" type="CanvasLayer" parent="."]
 
-[node name="TopBar" type="HBoxContainer" parent="UserInterface"]
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 40.0
-offset_top = 40.0
-offset_right = -40.0
-offset_bottom = 157.0
-grow_horizontal = 2
-theme_override_constants/separation = 20
-alignment = 1
+[node name="DiamondAdd" type="Sprite2D" parent="UserInterface"]
+position = Vector2(759, 2203)
+texture = ExtResource("10_ur5xe")
 
-[node name="CurrentCurrencyLabel" type="Label" parent="UserInterface/TopBar"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.4
-theme_override_font_sizes/font_size = 64
+[node name="Diamonds Status" type="Label" parent="UserInterface"]
+offset_left = 851.0
+offset_top = 2152.0
+offset_right = 1030.0
+offset_bottom = 2248.0
+theme_override_font_sizes/font_size = 70
+text = "100"
 vertical_alignment = 1
 
-[node name="PerSecoundCurrencyLabel" type="Label" parent="UserInterface/TopBar"]
+[node name="BottomBox" type="HBoxContainer" parent="UserInterface"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -238.0
+offset_right = 690.0
+offset_bottom = -50.0
+grow_vertical = 0
+theme = ExtResource("3_45hee")
+theme_override_constants/separation = 40
+
+[node name="MenuButton" type="Button" parent="UserInterface/BottomBox"]
+custom_minimum_size = Vector2(150, 117)
 layout_mode = 2
+size_flags_stretch_ratio = 0.2
+theme = ExtResource("3_45hee")
+
+[node name="Menu" type="Sprite2D" parent="UserInterface/BottomBox/MenuButton"]
+position = Vector2(75, 96)
+texture = ExtResource("5_1nixv")
+
+[node name="ShopButton" type="Button" parent="UserInterface/BottomBox"]
+custom_minimum_size = Vector2(400, 117)
+layout_mode = 2
+theme = ExtResource("3_45hee")
+theme_override_font_sizes/font_size = 60
+text = "SHOP   "
+alignment = 2
+
+[node name="Shop" type="Sprite2D" parent="UserInterface/BottomBox/ShopButton"]
+position = Vector2(95, 97)
+texture = ExtResource("4_nrq7t")
+
+[node name="CurrentCurrencyLabel" type="Label" parent="UserInterface"]
+offset_left = 154.0
+offset_top = 443.0
+offset_right = 943.0
+offset_bottom = 648.0
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
-theme_override_font_sizes/font_size = 64
+theme_override_fonts/font = ExtResource("6_o5mbl")
+theme_override_font_sizes/font_size = 130
+text = "102.5mln $"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MenuButton" type="Button" parent="UserInterface/TopBar"]
-custom_minimum_size = Vector2(117, 117)
-layout_mode = 2
-size_flags_stretch_ratio = 0.2
-text = "Menu"
+[node name="PerSecoundCurrencyLabel" type="Label" parent="UserInterface"]
+offset_left = 117.0
+offset_top = 643.0
+offset_right = 980.0
+offset_bottom = 731.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_font_sizes/font_size = 64
+text = "102.5k DPS"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ClickArea" type="Control" parent="UserInterface"]
 visible = false
@@ -173,21 +188,6 @@ grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("2_vgqhn")
 
-[node name="BottomBar" type="HBoxContainer" parent="UserInterface"]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -117.0
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
-
-[node name="ShopButton" type="Button" parent="UserInterface/BottomBar"]
-custom_minimum_size = Vector2(117, 117)
-layout_mode = 2
-text = "Shop"
-
 [node name="NotificationLabel" type="Label" parent="UserInterface"]
 offset_right = 40.0
 offset_bottom = 23.0
@@ -203,17 +203,34 @@ offset_bottom = 581.0
 [node name="GameTimer" type="Timer" parent="UserInterface"]
 
 [node name="Moon" type="Node2D" parent="UserInterface"]
-position = Vector2(516, 1806)
+position = Vector2(516, 1935)
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="UserInterface/Moon"]
 material = SubResource("ShaderMaterial_nrq7t")
+position = Vector2(24, -433)
 sprite_frames = SubResource("SpriteFrames_8i8k4")
+frame_progress = 0.420724
 
 [node name="Area2D" type="Area2D" parent="UserInterface/Moon/AnimatedSprite2D2"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/Moon/AnimatedSprite2D2/Area2D"]
-position = Vector2(10, 0)
+position = Vector2(2, 0)
 shape = SubResource("CircleShape2D_45hee")
+
+[node name="Chmura1" type="Sprite2D" parent="UserInterface/Moon/AnimatedSprite2D2"]
+position = Vector2(234, 369)
+scale = Vector2(3.69915, 3.69916)
+texture = ExtResource("10_lfe86")
+
+[node name="Chmura2" type="Sprite2D" parent="UserInterface/Moon/AnimatedSprite2D2"]
+position = Vector2(-260, 283)
+scale = Vector2(2.52326, 2.52326)
+texture = ExtResource("11_wva8g")
+
+[node name="Chmura3" type="Sprite2D" parent="UserInterface/Moon/AnimatedSprite2D2"]
+position = Vector2(350, -372)
+scale = Vector2(5.71739, 5.71739)
+texture = ExtResource("12_wiaoj")
 
 [node name="ClickedPriceAnimation" type="Label" parent="UserInterface"]
 offset_right = 40.0
@@ -224,5 +241,21 @@ offset_bottom = 23.0
 [node name="PlanetClickedSound" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamRandomizer_1nixv")
 
-[connection signal="pressed" from="UserInterface/TopBar/MenuButton" to="." method="_on_menu_button_pressed"]
+[node name="Money-bag" type="Sprite2D" parent="."]
+position = Vector2(553, 301)
+scale = Vector2(0.312583, 0.321756)
+texture = ExtResource("11_g0qex")
+
+[node name="CreaturaCropped" type="Sprite2D" parent="."]
+position = Vector2(204, 851)
+rotation = 0.198968
+scale = Vector2(0.36702, 0.36702)
+texture = ExtResource("12_ffvks")
+
+[node name="WatchAd" type="Sprite2D" parent="."]
+position = Vector2(936, 149)
+scale = Vector2(0.8875, 0.8875)
+texture = ExtResource("16_wva8g")
+
+[connection signal="pressed" from="UserInterface/BottomBox/MenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="UserInterface/ClickArea/ClickableObject" to="." method="_on_clickable_object_pressed"]
