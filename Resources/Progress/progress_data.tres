@@ -4,8 +4,14 @@
 
 [resource]
 script = ExtResource("1_o2dq1")
+<<<<<<< Updated upstream
 coins = 0.0
 coins_per_click = 1.0
 coins_per_second = 0.01
 last_running_time = 1764705779
+=======
+coins_per_click = 1.0
+coins_per_second = 0.5
+last_running_time = 1764704653
+>>>>>>> Stashed changes
 metadata/_custom_type_script = "uid://dyoj1wey7w23w"
