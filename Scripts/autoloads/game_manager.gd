@@ -1,16 +1,21 @@
 extends Node
 
 signal coins_changed(new_value: float)
-signal diamonds_changed(new_value: float)  # nowy signal
+signal diamonds_changed(new_value: float)
 
 const SPACE_DOLARS_OST___MAIN_THEME = preload("res://Assets/Space Dolars OST - Main Theme.ogg")
 
 @export var coins: float = 0.0
-@export var diamonds: float = 100.0
+@export var diamonds: float = 0.0
+
 @export var coins_per_click: float = 1.0
-@export var coins_per_second: float = 0.0
+@export var coins_per_second: float = 0.1
+
 @export var last_running_time: int = 0
-@export var progress_data: String = "res://Resources/Progress/progress_data.tres"
+
+#@export var progress_data: String = "res://Resources/Progress/progress_data.tres"
+@export var progress_data: String = "user://Progress/progress_data.tres"
+
 
 @onready var game_timer: Timer = $UserInterface/GameTimer if has_node("UserInterface/GameTimer") else null
 
@@ -44,8 +49,8 @@ var money_x2_cost: int = 1
 var moon_upgrade_cost: int = 100
 
 func _ready() -> void:
-	_load()
-	_apply_offline_income()
+#	_load()
+#	_apply_offline_income()
 
 	# --- Muzyka ---
 	music_player = AudioStreamPlayer.new()
@@ -183,6 +188,17 @@ func _apply_offline_income() -> void:
 		coins += delta * coins_per_second
 		emit_signal("coins_changed", coins)
 
+#func _ensure_save_dir():
+	#var dir = DirAccess.open("user://")
+	#if dir:
+		#if not dir.dir_exists("Progress"):
+			#dir.make_dir("Progress")
+#
+#func _init_progress_file():
+	#_ensure_save_dir()
+	#if not FileAccess.file_exists(progress_data):
+		#var progress_res = Resource.new()
+		#ResourceSaver.save(progress_res, progress_data)
 
 # --- Zapis gry ---
 func _save() -> void:
@@ -191,12 +207,12 @@ func _save() -> void:
 		progress_res.set("coins", coins)
 		progress_res.set("diamonds", diamonds)
 		progress_res.set("coins_per_click", coins_per_click)
+		progress_res.set("coins_per_second", coins_per_second)
 		progress_res.set("last_running_time", last_running_time)
 		# zapis kosztów ulepszeń
-		progress_res.set("passive_income_cost", passive_income_cost)
-		progress_res.set("money_x2_cost", money_x2_cost)
-		progress_res.set("moon_upgrade_cost", moon_upgrade_cost)
-		progress_res.set("buildings_owned", buildings_owned)
+#		progress_res.set("money_x2_cost", money_x2_cost)
+#		progress_res.set("moon_upgrade_cost", moon_upgrade_cost)
+#		progress_res.set("buildings_owned", buildings_owned)
 		ResourceSaver.save(progress_res, progress_data)
 
 
@@ -208,46 +224,47 @@ func _load() -> void:
 		coins = c if c != null else 0.0
 
 		var d = progress_res.get("diamonds")
-		diamonds = d if d != null else 100.0
+		diamonds = d if d != null else 0.0
 
 		var cpc = progress_res.get("coins_per_click")
 		coins_per_click = cpc if cpc != null else 1.0
 
+		var pic = progress_res.get("coins_per_second")
+		coins_per_second = pic if pic != null else 0.1
+
 		var lrt = progress_res.get("last_running_time")
 		last_running_time = lrt if lrt != null else 0
 
-		# wczytywanie kosztów ulepszeń
-		var pic = progress_res.get("passive_income_cost")
-		passive_income_cost = pic if pic != null else 1
+#		var mx2c = progress_res.get("money_x2_cost")
+#		money_x2_cost = mx2c if mx2c != null else 1
 
-		var mx2c = progress_res.get("money_x2_cost")
-		money_x2_cost = mx2c if mx2c != null else 1
-
-		var muc = progress_res.get("moon_upgrade_cost")
-		moon_upgrade_cost = muc if muc != null else 100
+#		var muc = progress_res.get("moon_upgrade_cost")
+#		moon_upgrade_cost = muc if muc != null else 100
 		
-		var bo = progress_res.get("buildings_owned")
-		if bo != null and bo.size() == BUILDINGS.size():
-			buildings_owned = bo
-		else:
-			buildings_owned.resize(BUILDINGS.size())
-			for i in range(buildings_owned.size()):
-				buildings_owned[i] = 0
-
-		_update_total_dps()
+#		var bo = progress_res.get("buildings_owned")
+#		if bo != null and bo.size() == BUILDINGS.size():
+#			buildings_owned = bo
+#		else:
+#			buildings_owned.resize(BUILDINGS.size())
+#			for i in range(buildings_owned.size()):
+#				buildings_owned[i] = 0
+#
+#		_update_total_dps()
 
 
 # --- Reakcje na fokus ---
 func _notification(what: int) -> void:
-	match what:
+	match what:			
 		MainLoop.NOTIFICATION_APPLICATION_FOCUS_OUT:
-			last_running_time = Time.get_unix_time_from_system()
-			_save()
+			#last_running_time = Time.get_unix_time_from_system()
+			#_save()
+			pass
 		MainLoop.NOTIFICATION_APPLICATION_FOCUS_IN:
-			_load()
-			_apply_offline_income()
-
+			#_load()
+			#_apply_offline_income()
+			pass
 
 func _exit_tree() -> void:
-	last_running_time = Time.get_unix_time_from_system()
-	_save()
+	#last_running_time = Time.get_unix_time_from_system()
+	#_save()
+	pass

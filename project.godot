@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameManager="*res://Scripts/autoloads/game_manager.gd"
 AudioManager="*res://Scripts/autoloads/audio_manager.gd"
+AdManager="*res://Scenes/AdManager/ad_manager.tscn"
 
 [display]
 
@@ -29,7 +30,7 @@ window/handheld/orientation=1
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/AdmobPlugin/addons/AdmobPlugin/plugin.cfg", "res://addons/GodotGooglePlayBilling/plugin.cfg")
+enabled=PackedStringArray("res://addons/AdmobPlugin/plugin.cfg", "res://addons/GodotGooglePlayBilling/plugin.cfg")
 
 [internationalization]
 

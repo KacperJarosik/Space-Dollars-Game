@@ -6,9 +6,6 @@ extends Node2D
 @onready var GameManager = get_node("/root/GameManager")
 
 func _ready() -> void:
-	if GameManager:
-		GameManager._load()
-		GameManager._apply_offline_income()
 	pass
 
 
@@ -24,7 +21,7 @@ func _on_start_button_pressed() -> void:
 		GameManager.coins_per_click = 1.0
 		GameManager.coins_per_second = 0.0
 		GameManager.last_running_time = Time.get_unix_time_from_system()
-		GameManager.diamonds = 100
+		GameManager.diamonds = 0
 		GameManager._save()
 		print("🆕 Nowa gra rozpoczęta — wartości zresetowane.")
 
@@ -37,6 +34,10 @@ func _on_start_button_pressed() -> void:
 
 
 func _on_continue_button_pressed() -> void:
+	if GameManager:
+		GameManager._load()
+		GameManager._apply_offline_income()
+	
 	AudioManager.play_button_click()
 	var next_scene = load(MainScene)
 	get_tree().change_scene_to_packed(next_scene)

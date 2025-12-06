@@ -1,12 +1,25 @@
 [gd_scene load_steps=3 format=3 uid="uid://cgo0ral8ryhqt"]
 
 [ext_resource type="Script" uid="uid://6mdri34johdd" path="res://Scripts/autoloads/ad_manager.gd" id="1_iwesn"]
-[ext_resource type="Script" uid="uid://ch1dnt80v3s3b" path="res://addons/AdmobPlugin/addons/AdmobPlugin/Admob.gd" id="2_d2kf8"]
+[ext_resource type="Script" uid="uid://i6fg4e2c1fp0" path="res://addons/AdmobPlugin/Admob.gd" id="2_iwesn"]
 
 [node name="AdManager" type="Node2D"]
 script = ExtResource("1_iwesn")
 
-[node name="Admob" type="Node" parent="."]
-script = ExtResource("2_d2kf8")
+[node name="AdMobNode" type="Node" parent="."]
+script = ExtResource("2_iwesn")
 is_real = true
-metadata/_custom_type_script = "uid://ch1dnt80v3s3b"
+android_debug_application_id = "ca-app-pub-3940256099942544~3347511713"
+android_real_application_id = "ca-app-pub-1719015432120895~4290192238"
+android_debug_banner_id = ""
+android_debug_rewarded_interstitial_id = ""
+android_debug_app_open_id = ""
+android_real_interstitial_id = "ca-app-pub-3940256099942544/1033173712"
+android_real_rewarded_id = "ca-app-pub-3940256099942544/5224354917"
+
+[connection signal="initialization_completed" from="AdMobNode" to="." method="_on_admob_initialization_completed"]
+[connection signal="interstitial_ad_failed_to_load" from="AdMobNode" to="." method="_on_admob_interstitial_ad_failed_to_load"]
+[connection signal="interstitial_ad_loaded" from="AdMobNode" to="." method="_on_admob_interstitial_ad_loaded"]
+[connection signal="rewarded_ad_failed_to_load" from="AdMobNode" to="." method="_on_admob_rewarded_ad_failed_to_load"]
+[connection signal="rewarded_ad_loaded" from="AdMobNode" to="." method="_on_admob_rewarded_ad_loaded"]
+[connection signal="rewarded_ad_user_earned_reward" from="AdMobNode" to="." method="_on_ad_mob_node_rewarded_ad_user_earned_reward"]

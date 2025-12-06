@@ -1,10 +1,15 @@
 extends Node
 
 # --- 🎵 Preload dźwięków ---
-@onready var menu_shop_open_sound: AudioStream = preload("res://Assets/sfx/window_open.ogg")
+@onready var menu_shop_open_sound : AudioStream = preload("res://Assets/sfx/window_open.ogg")
 @onready var menu_shop_close_sound: AudioStream = preload("res://Assets/sfx/window_close.ogg")
-@onready var button_click: AudioStream = preload("res://Assets/sfx/button_click.ogg")
+@onready var button_click : AudioStream = preload("res://Assets/sfx/button_click.ogg")
+
 @onready var popup: AudioStream = preload("res://Assets/sfx/popup.ogg")
+
+@onready var planet_clicked : AudioStream = preload("res://Assets/sfx/planet_click.ogg")
+#@onready var     ad_clicked : AudioStream = preload("res://Assets/sfx/")
+
 # --- 🔊 Odtwarzacze ---
 @onready var ui_player: AudioStreamPlayer = AudioStreamPlayer.new()
 @onready var sfx_player: AudioStreamPlayer = AudioStreamPlayer.new()
@@ -53,6 +58,16 @@ func play_button_click() -> void:
 
 func play_popup() -> void:
 	play_ui_sound(popup)
+
+# =========================================================
+# --- 🧩 Specyficzne funkcje dźwięków ---
+# =========================================================
+
+func play_planet_clicked() -> void:
+	play_sfx(planet_clicked)
+	
+#func play_ad_clicked() -> void:
+	#play_sfx(ad_clicked)
 
 # =========================================================
 # --- 🎵 Muzyka tła (opcjonalna) ---

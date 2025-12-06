@@ -1,8 +1,7 @@
-[gd_scene load_steps=23 format=3 uid="uid://mby6og8vfgch"]
+[gd_scene load_steps=24 format=3 uid="uid://mby6og8vfgch"]
 
 [ext_resource type="Script" uid="uid://dgmdw80sbwrve" path="res://Scripts/MainScene/main_scene.gd" id="1_5uucd"]
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_cl5dl"]
-[ext_resource type="Texture2D" uid="uid://6iq0bp6huvek" path="res://Assets/moons/moon 1.png" id="2_vgqhn"]
 [ext_resource type="Theme" uid="uid://cnpcpon0nlqcq" path="res://Themes/button_themes.tres" id="3_45hee"]
 [ext_resource type="Texture2D" uid="uid://cplo4103lk317" path="res://Assets/Icons/shop.png" id="4_nrq7t"]
 [ext_resource type="Texture2D" uid="uid://b0rxndtrqyn1p" path="res://Assets/Icons/menu.png" id="5_1nixv"]
@@ -17,7 +16,10 @@
 [ext_resource type="Texture2D" uid="uid://b46c5cwkt8xw2" path="res://Assets/Other/chmura3.png" id="12_wiaoj"]
 [ext_resource type="Texture2D" uid="uid://dv08d5da3wwa4" path="res://Assets/Icons/watch_ad.png" id="16_wva8g"]
 
-[sub_resource type="Shader" id="Shader_8i8k4"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lfe86"]
+size = Vector2(116.5, 105)
+
+[sub_resource type="Shader" id="Shader_wva8g"]
 code = "shader_type canvas_item;
 
 uniform bool click_active = false;
@@ -37,7 +39,7 @@ void fragment() {
 "
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nrq7t"]
-shader = SubResource("Shader_8i8k4")
+shader = SubResource("Shader_wva8g")
 shader_parameter/click_active = false
 shader_parameter/click_pos = Vector2(-1, -1)
 shader_parameter/radius = 0.0
@@ -61,6 +63,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_45hee"]
 radius = 534.008
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wva8g"]
+size = Vector2(226, 168)
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1nixv"]
 random_pitch = 2.0
 streams_count = 1
@@ -76,44 +81,35 @@ texture = ExtResource("2_cl5dl")
 
 [node name="UserInterface" type="CanvasLayer" parent="."]
 
-[node name="DiamondAdd" type="Sprite2D" parent="UserInterface"]
-position = Vector2(759, 2203)
-texture = ExtResource("10_ur5xe")
-
-[node name="Diamonds Status" type="Label" parent="UserInterface"]
-offset_left = 851.0
-offset_top = 2152.0
-offset_right = 1030.0
-offset_bottom = 2248.0
-theme_override_font_sizes/font_size = 70
-text = "100"
-vertical_alignment = 1
-
 [node name="BottomBox" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 50.0
 offset_top = -238.0
-offset_right = 690.0
+offset_right = 1028.0
 offset_bottom = -50.0
 grow_vertical = 0
+size_flags_horizontal = 3
 theme = ExtResource("3_45hee")
 theme_override_constants/separation = 40
 
-[node name="MenuButton" type="Button" parent="UserInterface/BottomBox"]
+[node name="MainMenuButton" type="Button" parent="UserInterface/BottomBox"]
 custom_minimum_size = Vector2(150, 117)
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
 theme = ExtResource("3_45hee")
 
-[node name="Menu" type="Sprite2D" parent="UserInterface/BottomBox/MenuButton"]
+[node name="Menu" type="Sprite2D" parent="UserInterface/BottomBox/MainMenuButton"]
 position = Vector2(75, 96)
 texture = ExtResource("5_1nixv")
 
 [node name="ShopButton" type="Button" parent="UserInterface/BottomBox"]
 custom_minimum_size = Vector2(400, 117)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
 theme = ExtResource("3_45hee")
 theme_override_font_sizes/font_size = 60
 text = "SHOP   "
@@ -122,6 +118,36 @@ alignment = 2
 [node name="Shop" type="Sprite2D" parent="UserInterface/BottomBox/ShopButton"]
 position = Vector2(95, 97)
 texture = ExtResource("4_nrq7t")
+
+[node name="PremiumCurrencyBox" type="HBoxContainer" parent="UserInterface/BottomBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/BottomBox/PremiumCurrencyBox"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.5
+texture = ExtResource("10_ur5xe")
+
+[node name="CurrentPremiumCurrencyLabel" type="Label" parent="UserInterface/BottomBox/PremiumCurrencyBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+theme_override_font_sizes/font_size = 64
+text = "1000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="UserInterface/BottomBox/PremiumCurrencyBox"]
+position = Vector2(85, 93)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/BottomBox/PremiumCurrencyBox/Area2D"]
+position = Vector2(-2.25, 1.5)
+shape = SubResource("RectangleShape2D_lfe86")
 
 [node name="CurrentCurrencyLabel" type="Label" parent="UserInterface"]
 offset_left = 154.0
@@ -148,46 +174,6 @@ text = "102.5k DPS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ClickArea" type="Control" parent="UserInterface"]
-visible = false
-layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 67.0
-offset_bottom = 79.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ClickableObject" type="TextureButton" parent="UserInterface/ClickArea"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -50.0
-offset_top = -50.0
-offset_right = 50.0
-offset_bottom = 50.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("2_vgqhn")
-
-[node name="NotificationLabel" type="Label" parent="UserInterface"]
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="temp_coin value" type="Label" parent="UserInterface"]
-offset_left = 345.0
-offset_top = 558.0
-offset_right = 385.0
-offset_bottom = 581.0
-
 [node name="ClickTimer" type="Timer" parent="UserInterface"]
 
 [node name="GameTimer" type="Timer" parent="UserInterface"]
@@ -195,36 +181,76 @@ offset_bottom = 581.0
 [node name="Moon" type="Node2D" parent="UserInterface"]
 position = Vector2(516, 1935)
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="UserInterface/Moon"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UserInterface/Moon"]
 material = SubResource("ShaderMaterial_nrq7t")
 position = Vector2(24, -433)
 sprite_frames = SubResource("SpriteFrames_8i8k4")
 frame_progress = 0.420724
 
-[node name="Area2D" type="Area2D" parent="UserInterface/Moon/AnimatedSprite2D2"]
+[node name="Area2D" type="Area2D" parent="UserInterface/Moon/AnimatedSprite2D"]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/Moon/AnimatedSprite2D2/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/Moon/AnimatedSprite2D/Area2D"]
 position = Vector2(2, 0)
 shape = SubResource("CircleShape2D_45hee")
 
-[node name="Chmura1" type="Sprite2D" parent="UserInterface/Moon/AnimatedSprite2D2"]
+[node name="Chmura1" type="Sprite2D" parent="UserInterface/Moon/AnimatedSprite2D"]
 position = Vector2(234, 369)
 scale = Vector2(3.69915, 3.69916)
 texture = ExtResource("10_lfe86")
 
-[node name="Chmura2" type="Sprite2D" parent="UserInterface/Moon/AnimatedSprite2D2"]
+[node name="Chmura2" type="Sprite2D" parent="UserInterface/Moon/AnimatedSprite2D"]
 position = Vector2(-260, 283)
 scale = Vector2(2.52326, 2.52326)
 texture = ExtResource("11_wva8g")
 
-[node name="Chmura3" type="Sprite2D" parent="UserInterface/Moon/AnimatedSprite2D2"]
+[node name="Chmura3" type="Sprite2D" parent="UserInterface/Moon/AnimatedSprite2D"]
 position = Vector2(350, -372)
 scale = Vector2(5.71739, 5.71739)
 texture = ExtResource("12_wiaoj")
 
-[node name="ClickedPriceAnimation" type="Label" parent="UserInterface"]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Moon" type="Node2D" parent="UserInterface/Moon"]
+position = Vector2(516, 1935)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UserInterface/Moon/Moon"]
+material = SubResource("ShaderMaterial_nrq7t")
+position = Vector2(24, -433)
+sprite_frames = SubResource("SpriteFrames_8i8k4")
+frame_progress = 0.420724
+
+[node name="Area2D" type="Area2D" parent="UserInterface/Moon/Moon/AnimatedSprite2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/Moon/Moon/AnimatedSprite2D/Area2D"]
+position = Vector2(2, 0)
+shape = SubResource("CircleShape2D_45hee")
+
+[node name="Chmura1" type="Sprite2D" parent="UserInterface/Moon/Moon/AnimatedSprite2D"]
+position = Vector2(234, 369)
+scale = Vector2(3.69915, 3.69916)
+texture = ExtResource("10_lfe86")
+
+[node name="Chmura2" type="Sprite2D" parent="UserInterface/Moon/Moon/AnimatedSprite2D"]
+position = Vector2(-260, 283)
+scale = Vector2(2.52326, 2.52326)
+texture = ExtResource("11_wva8g")
+
+[node name="Chmura3" type="Sprite2D" parent="UserInterface/Moon/Moon/AnimatedSprite2D"]
+position = Vector2(350, -372)
+scale = Vector2(5.71739, 5.71739)
+texture = ExtResource("12_wiaoj")
+
+[node name="Ad" type="Node2D" parent="UserInterface"]
+position = Vector2(967, 110)
+
+[node name="Sprite2D" type="Sprite2D" parent="UserInterface/Ad"]
+visible = false
+scale = Vector2(0.8875, 0.8875)
+texture = ExtResource("16_wva8g")
+
+[node name="Area2D" type="Area2D" parent="UserInterface/Ad/Sprite2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/Ad/Sprite2D/Area2D"]
+position = Vector2(-28, 0)
+shape = SubResource("RectangleShape2D_wva8g")
 
 [node name="Audio" type="AudioStreamPlayer2D" parent="."]
 
@@ -242,10 +268,4 @@ rotation = 0.198968
 scale = Vector2(0.36702, 0.36702)
 texture = ExtResource("12_ffvks")
 
-[node name="WatchAd" type="Sprite2D" parent="."]
-position = Vector2(936, 149)
-scale = Vector2(0.8875, 0.8875)
-texture = ExtResource("16_wva8g")
-
-[connection signal="pressed" from="UserInterface/BottomBox/MenuButton" to="." method="_on_menu_button_pressed"]
-[connection signal="pressed" from="UserInterface/ClickArea/ClickableObject" to="." method="_on_clickable_object_pressed"]
+[connection signal="pressed" from="UserInterface/BottomBox/MainMenuButton" to="." method="_on_menu_button_pressed"]

@@ -1,68 +1,58 @@
-[gd_scene load_steps=8 format=3 uid="uid://bosbiqhcqwmsl"]
+[gd_scene load_steps=7 format=3 uid="uid://bosbiqhcqwmsl"]
 
-[ext_resource type="Texture2D" uid="uid://di3diitqjycj3" path="res://Assets/moons/moon 8 animated.png" id="1_35qxn"]
+[ext_resource type="Texture2D" uid="uid://gqjfxeluai7g" path="res://Assets/moons/earth_ani.png" id="1_35qxn"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_x2jfw"]
+[sub_resource type="Shader" id="Shader_8i8k4"]
+code = "shader_type canvas_item;
+
+uniform bool click_active = false;
+uniform vec2 click_pos = vec2(0.0);
+uniform float radius = 0.001;
+uniform vec4 circle_color = vec4(1.0, 0.0, 0.0, 1.0);
+
+void fragment() {
+    vec4 tex = texture(TEXTURE, UV);
+    if (!click_active) {
+        COLOR = tex;
+    }
+    float dist = distance(UV, click_pos);
+    float mask = smoothstep(radius, radius - 0.02, dist);
+    COLOR = mix(tex, circle_color, mask);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x2jfw"]
+shader = SubResource("Shader_8i8k4")
+shader_parameter/click_active = false
+shader_parameter/click_pos = Vector2(-1, -1)
+shader_parameter/radius = 0.0
+shader_parameter/circle_color = Vector4(1, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur5xe"]
 atlas = ExtResource("1_35qxn")
-region = Rect2(0, 0, 1090, 1060)
+region = Rect2(0, 0, 1006, 1006)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pmy72"]
-atlas = ExtResource("1_35qxn")
-region = Rect2(1090, 0, 1090, 1060)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rjupe"]
-atlas = ExtResource("1_35qxn")
-region = Rect2(2180, 0, 1090, 1060)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_270tk"]
-atlas = ExtResource("1_35qxn")
-region = Rect2(3270, 0, 1090, 1060)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_rnek2"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_pmy72"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_x2jfw")
+"texture": SubResource("AtlasTexture_ur5xe")
 }],
 "loop": true,
 "name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pmy72")
-}],
-"loop": true,
-"name": &"step1",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rjupe")
-}],
-"loop": true,
-"name": &"step2",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_270tk")
-}],
-"loop": true,
-"name": &"step3",
-"speed": 5.0
+"speed": 8.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_35qxn"]
-radius = 548.015
+[sub_resource type="CircleShape2D" id="CircleShape2D_rjupe"]
+radius = 534.008
 
 [node name="Moon" type="Node2D"]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-sprite_frames = SubResource("SpriteFrames_rnek2")
+material = SubResource("ShaderMaterial_x2jfw")
+sprite_frames = SubResource("SpriteFrames_pmy72")
 
 [node name="Area2D" type="Area2D" parent="AnimatedSprite2D"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/Area2D"]
-position = Vector2(10, 0)
-shape = SubResource("CircleShape2D_35qxn")
+shape = SubResource("CircleShape2D_rjupe")

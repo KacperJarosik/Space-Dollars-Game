@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://csp2ak7ppf2yh"]
+
+[ext_resource type="Texture2D" uid="uid://dv08d5da3wwa4" path="res://Assets/Icons/watch_ad.png" id="1_gsyqc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ajxf"]
+size = Vector2(226, 168)
+
+[node name="Ad" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.8875, 0.8875)
+texture = ExtResource("1_gsyqc")
+
+[node name="Area2D" type="Area2D" parent="AnimatedSprite2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/Area2D"]
+position = Vector2(-28, 0)
+shape = SubResource("RectangleShape2D_6ajxf")
