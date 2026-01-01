@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var MainMenu      : String = "res://Scenes/MainMenu/main_menu.tscn"
-@export var ShopClickScene: String = "res://Scenes/ShopScene/click_scene.tscn" # 🛒
+@export var ShopCommonScene: String = "res://Scenes/ShopScene/common.tscn" # 🛒
  
 @onready var   AdArea2D : Area2D   = $UserInterface/Ad/Sprite2D/Area2D
 @onready var   AdSprite : Sprite2D = $UserInterface/Ad/Sprite2D
@@ -140,13 +140,13 @@ func _on_menu_button_pressed() -> void:
 # shop button
 func _on_shop_button_pressed() -> void:
 	AudioManager.play_menu_open()
-	var shop_scene = load(ShopClickScene)
+	var shop_scene = load(ShopCommonScene)
 	
 	if shop_scene:
 		get_tree().change_scene_to_packed(shop_scene)
 		print("transition to shop")
 	else:
-		push_error("failed to load shop scene: " + ShopClickScene)
+		push_error("failed to load shop scene: " + ShopCommonScene)
 
 # update ui
 func _update_user_interface() -> void:

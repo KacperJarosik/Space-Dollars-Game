@@ -1,74 +1,16 @@
-[gd_scene load_steps=10 format=3 uid="uid://dhdjdijw1f7xt"]
+[gd_scene load_steps=4 format=3 uid="uid://dhdjdijw1f7xt"]
 
-[ext_resource type="Script" uid="uid://guxnfbf8iscu" path="res://Scripts/ShopScene/click_scene.gd" id="1_ase5e"]
-[ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_m2j3l"]
-[ext_resource type="Texture2D" uid="uid://di3diitqjycj3" path="res://Assets/moons/moon 8 animated.png" id="3_h7rwv"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x2jfw"]
-atlas = ExtResource("3_h7rwv")
-region = Rect2(0, 0, 1090, 1060)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pmy72"]
-atlas = ExtResource("3_h7rwv")
-region = Rect2(1090, 0, 1090, 1060)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rjupe"]
-atlas = ExtResource("3_h7rwv")
-region = Rect2(2180, 0, 1090, 1060)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_270tk"]
-atlas = ExtResource("3_h7rwv")
-region = Rect2(3270, 0, 1090, 1060)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_nohne"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x2jfw")
-}],
-"loop": true,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pmy72")
-}],
-"loop": true,
-"name": &"step1",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rjupe")
-}],
-"loop": true,
-"name": &"step2",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_270tk")
-}],
-"loop": true,
-"name": &"step3",
-"speed": 5.0
-}]
+[ext_resource type="Script" uid="uid://guxnfbf8iscu" path="res://Scripts/ShopScene/click_scene.gd" id="1_73h1h"]
+[ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_6on61"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cwbm6"]
 
 [node name="ShopPassiveScene" type="Node2D"]
-script = ExtResource("1_ase5e")
+script = ExtResource("1_73h1h")
 
 [node name="Background" type="Sprite2D" parent="."]
 position = Vector2(540, 1170)
-texture = ExtResource("2_m2j3l")
-
-[node name="Moon" type="Node2D" parent="."]
-position = Vector2(516, 1806)
-
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Moon"]
-sprite_frames = SubResource("SpriteFrames_nohne")
+texture = ExtResource("2_6on61")
 
 [node name="Background2" type="Sprite2D" parent="."]
 modulate = Color(0.305882, 0.156863, 0.305882, 0.568627)
@@ -283,7 +225,7 @@ offset_right = 419.0
 offset_bottom = 439.0
 theme_override_font_sizes/font_size = 45
 text = "Orbital Finger: 
-1💰"
+50000💰"
 
 [node name="Click Price2" type="Label" parent="UserInterface/Upgrades labels"]
 layout_mode = 0
@@ -293,7 +235,7 @@ offset_right = 419.0
 offset_bottom = 663.0
 theme_override_font_sizes/font_size = 45
 text = "Lunar Tap: 
-1💰"
+500000💰"
 
 [node name="Click Price3" type="Label" parent="UserInterface/Upgrades labels"]
 layout_mode = 0
@@ -303,7 +245,7 @@ offset_right = 419.0
 offset_bottom = 893.0
 theme_override_font_sizes/font_size = 45
 text = "Finger of Space: 
-1💰"
+5000000💰"
 
 [node name="Click Price4" type="Label" parent="UserInterface/Upgrades labels"]
 layout_mode = 0
@@ -313,7 +255,7 @@ offset_right = 419.0
 offset_bottom = 1124.0
 theme_override_font_sizes/font_size = 45
 text = "Cosmic Luck Finger: 
-1💰"
+50000000💰"
 
 [node name="Click Price5" type="Label" parent="UserInterface/Upgrades labels"]
 layout_mode = 0
@@ -323,7 +265,7 @@ offset_right = 474.0
 offset_bottom = 1342.0
 theme_override_font_sizes/font_size = 45
 text = "Stellar Riches Finger: 
-1💰"
+500000000💰"
 
 [node name="Click Price6" type="Label" parent="UserInterface/Upgrades labels"]
 layout_mode = 0
@@ -333,7 +275,7 @@ offset_right = 419.0
 offset_bottom = 1566.0
 theme_override_font_sizes/font_size = 45
 text = "Touch of Planetary Fortune: 
-1💰"
+5000000000💰"
 
 [node name="Click Price7" type="Label" parent="UserInterface/Upgrades labels"]
 layout_mode = 0
@@ -343,7 +285,7 @@ offset_right = 419.0
 offset_bottom = 1798.0
 theme_override_font_sizes/font_size = 45
 text = "Touch of Alien Technology: 
-1💰"
+50000000000💰"
 
 [node name="Click Upgrade" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 12
@@ -382,7 +324,7 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
-text = "PASSIVE
+text = "COMMON
 UPGRADES"
 
 [node name="Boosts" type="HBoxContainer" parent="UserInterface"]

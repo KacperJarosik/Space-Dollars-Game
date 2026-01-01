@@ -13,9 +13,9 @@ extends Node2D
 @onready var click_button: Button = $"UserInterface/Click Upgrade/Button"
 
 # 🟩 Ścieżki do scen
-const PASSIVE_SCENE_PATH := "res://Scenes/ShopScene/passive_scene.tscn"
+const PASSIVE_SCENE_PATH := "res://Scenes/ShopScene/common.tscn"
 const BOOSTS_SCENE_PATH  := "res://Scenes/ShopScene/boosts_scene.tscn"
-const CLICK_SCENE_PATH   := "res://Scenes/ShopScene/click_scene.tscn"
+const CLICK_SCENE_PATH   := "res://Scenes/ShopScene/click.tscn"
 
 
 func _ready() -> void:

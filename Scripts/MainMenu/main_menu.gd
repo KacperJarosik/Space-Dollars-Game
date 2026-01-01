@@ -2,7 +2,7 @@ extends Node2D
 
 @export var MainScene: String = "res://Scenes/MainScene/main_scene.tscn"
 @export var SettingsScene: String = "res://Scenes/SettingsScene/settings_scene.tscn"
-
+@export var CreditsScene: String = "res://Scenes/ShopScene/credits.tscn"
 @onready var GameManager = get_node("/root/GameManager")
 
 func _ready() -> void:
@@ -53,6 +53,8 @@ func _on_settings_button_pressed() -> void:
 
 func _on_credits_button_pressed() -> void:
 	AudioManager.play_button_click()
+	var next_scene = load(CreditsScene)
+	get_tree().change_scene_to_packed(next_scene)
 	pass
 
 

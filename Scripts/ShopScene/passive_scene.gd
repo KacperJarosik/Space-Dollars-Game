@@ -1,3 +1,4 @@
+# common.tscn
 extends Node2D
 
 @export var MainMenu: String = "res://Scenes/MainMenu/main_menu.tscn"
@@ -13,9 +14,9 @@ extends Node2D
 @onready var click_button: Button = $"UserInterface/Click Upgrade/Button"
 
 # 🟩 Ścieżki do scen
-const PASSIVE_SCENE_PATH := "res://Scenes/ShopScene/passive_scene.tscn"
+const COMMON_SCENE_PATH := "res://Scenes/ShopScene/common.tscn"
 const BOOSTS_SCENE_PATH  := "res://Scenes/ShopScene/boosts_scene.tscn"
-const CLICK_SCENE_PATH   := "res://Scenes/ShopScene/click_scene.tscn"
+const CLICK_SCENE_PATH   := "res://Scenes/ShopScene/click.tscn"
 
 
 func _ready() -> void:
@@ -48,7 +49,7 @@ func _on_back_button_pressed() -> void:
 # --- Passive Upgrade ---
 func _on_passive_button_pressed() -> void:
 	AudioManager.play_menu_open()
-	var scene := load(PASSIVE_SCENE_PATH)
+	var scene := load(COMMON_SCENE_PATH)
 	if scene:
 		get_tree().change_scene_to_packed(scene)
 

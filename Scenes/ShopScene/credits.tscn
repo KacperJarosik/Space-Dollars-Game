@@ -1,0 +1,289 @@
+[gd_scene load_steps=4 format=3 uid="uid://dhmpch85a6ond"]
+
+[ext_resource type="Script" uid="uid://syaga8sroa02" path="res://Scripts/ShopScene/credits.gd" id="1_2mi5g"]
+[ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_afuqf"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cwbm6"]
+
+[node name="ShopBoostsScene" type="Node2D"]
+script = ExtResource("1_2mi5g")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(540, 1170)
+texture = ExtResource("2_afuqf")
+
+[node name="Background2" type="Sprite2D" parent="."]
+modulate = Color(0.305882, 0.156863, 0.305882, 0.568627)
+self_modulate = Color(0.273873, 0.273873, 0.273873, 1)
+position = Vector2(540.5, 1040)
+scale = Vector2(1003, 949.99994)
+texture = SubResource("PlaceholderTexture2D_cwbm6")
+
+[node name="UserInterface" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="HBoxContainer" parent="UserInterface"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = -40.0
+offset_bottom = 157.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="CurrentCurrencyLabel" type="Label" parent="UserInterface/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PerSecoundCurrencyLabel" type="Label" parent="UserInterface/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="Button" parent="UserInterface/TopBar"]
+custom_minimum_size = Vector2(117, 117)
+layout_mode = 2
+size_flags_stretch_ratio = 0.2
+text = "Menu"
+
+[node name="Upgrades" type="Control" parent="UserInterface"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 372.0
+offset_top = 324.0
+offset_right = 372.0
+offset_bottom = 512.0
+
+[node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -302.0
+offset_top = 86.0
+offset_right = -2.0
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/Click1"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "0.1$"
+
+[node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -302.0
+offset_top = 311.0
+offset_right = -2.0
+offset_bottom = 499.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/Click2"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "0.9$"
+
+[node name="Click3" type="HBoxContainer" parent="UserInterface/Upgrades"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -302.0
+offset_top = 542.0
+offset_right = -2.0
+offset_bottom = 730.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/Click3"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "8$"
+
+[node name="Click4" type="HBoxContainer" parent="UserInterface/Upgrades"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -329.0
+offset_top = 771.0
+offset_right = 466.0
+offset_bottom = 959.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/Click4"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "        1 💎 = 1000 💰        "
+
+[node name="Click5" type="HBoxContainer" parent="UserInterface/Upgrades"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -302.0
+offset_top = 995.0
+offset_right = -2.0
+offset_bottom = 1183.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Click6" type="HBoxContainer" parent="UserInterface/Upgrades"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -302.0
+offset_top = 1221.0
+offset_right = -2.0
+offset_bottom = 1409.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Click7" type="HBoxContainer" parent="UserInterface/Upgrades"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -302.0
+offset_top = 1450.0
+offset_right = -2.0
+offset_bottom = 1638.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Upgrades labels" type="Control" parent="UserInterface"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 372.0
+offset_top = 321.0
+offset_right = 412.0
+offset_bottom = 361.0
+
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades labels"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 305.0
+offset_right = 501.0
+offset_bottom = 434.0
+theme_override_font_sizes/font_size = 45
+text = "10 💎"
+
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades labels"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 529.0
+offset_right = 501.0
+offset_bottom = 658.0
+theme_override_font_sizes/font_size = 45
+text = "100 💎"
+
+[node name="Click Price3" type="Label" parent="UserInterface/Upgrades labels"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 759.0
+offset_right = 501.0
+offset_bottom = 888.0
+theme_override_font_sizes/font_size = 45
+text = "1000 💎"
+
+[node name="Click Upgrade" type="HBoxContainer" parent="UserInterface"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 70.0
+offset_top = -2106.0
+offset_right = -710.0
+offset_bottom = -1918.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Passive Upgrade" type="HBoxContainer" parent="UserInterface"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 391.0
+offset_top = -2106.0
+offset_right = -389.0
+offset_bottom = -1918.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Boosts" type="HBoxContainer" parent="UserInterface"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 713.0
+offset_top = -2106.0
+offset_right = -67.0
+offset_bottom = -1918.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="BottomBar" type="HBoxContainer" parent="UserInterface"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -117.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Back" type="Button" parent="UserInterface/BottomBar"]
+custom_minimum_size = Vector2(117, 117)
+layout_mode = 2
+text = "Back"
+
+[node name="Labels" type="Control" parent="UserInterface"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 271.5
+offset_top = 260.0
+offset_right = 271.5
+offset_bottom = 415.0
+
+[node name="NotificationLabel" type="Label" parent="UserInterface/Labels"]
+layout_mode = 0
+offset_left = -271.5
+offset_top = -260.0
+offset_right = -231.5
+offset_bottom = -237.0
