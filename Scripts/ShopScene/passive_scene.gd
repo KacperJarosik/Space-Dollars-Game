@@ -12,6 +12,7 @@ func _ready() -> void:
 	passive_button.pressed.connect(_on_passive_button_pressed)
 	boosts_button.pressed.connect(_on_boosts_button_pressed)
 	click_button.pressed.connect(_on_click_button_pressed)
+	passive_button.disabled = true
 
 	# połączenie przycisków ulepszeń
 	Satelite_Button.pressed.connect(_upgrade.bind(0))

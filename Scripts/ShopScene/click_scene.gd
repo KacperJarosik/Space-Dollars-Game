@@ -11,7 +11,8 @@ func _ready() -> void:
 	passive_button.pressed.connect(_on_passive_button_pressed)
 	boosts_button.pressed.connect(_on_boosts_button_pressed)
 	click_button.pressed.connect(_on_click_button_pressed)
-
+	click_button.disabled = true
+	
 	# Połączenie przycisków ulepszeń
 	OrbitalFinger_Button.pressed.connect(_upgrade.bind(0))
 	LunarTap_Button.pressed.connect(_upgrade.bind(1))
