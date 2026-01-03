@@ -4,35 +4,45 @@ signal coins_changed(new_value: float)
 signal diamonds_changed(new_value: float)
 
 const SPACE_DOLARS_OST___MAIN_THEME = preload("res://Assets/Space Dolars OST - Main Theme.ogg")
-
-@export var coins: float = 0.0
-@export var diamonds: float = 0.0
-
-@export var coins_per_click: float = 1.0
-@export var coins_per_second: float = 0.1
-
-@export var last_running_time: int = 0
-
 #@export var progress_data: String = "res://Resources/Progress/progress_data.tres"
 @export var progress_data: String = "user://Progress/progress_data.tres"
-
-
 @onready var game_timer: Timer = $UserInterface/GameTimer if has_node("UserInterface/GameTimer") else null
 
+
+# ======================================= SAVE VALUES =======================================
 # --- Passive income buildings ---
 var BUILDINGS := [
-	{name = "Satellite",      base_cost = 15,       base_dps = 0.10},
-	{name = "Comet",          base_cost = 100,      base_dps = 1.0},
-	{name = "Spaceship",      base_cost = 1100,     base_dps = 8.0},
-	{name = "Space Station",  base_cost = 12000,    base_dps = 47.0},
-	{name = "Moon",           base_cost = 130000,   base_dps = 260.0},
-	{name = "Alien",          base_cost = 1400000,  base_dps = 1400.0},
-	{name = "Planet",         base_cost = 20000000, base_dps = 7800.0},
-	{name = "Star",           base_cost = 330000000,base_dps = 44000.0},
-	{name = "Galaxy",         base_cost = 5100000000, base_dps = 260000.0},
-	{name = "Universe",       base_cost = 75000000000, base_dps = 16000000.0}
+	{name = "Satellite",	base_cost = 15,			base_dps = 0.10,		level = 0},
+	{name = "Comet",		base_cost = 100,		base_dps = 1.0,			level = 1},
+	{name = "Spaceship",	base_cost = 1100,		base_dps = 8.0,			level = 0},
+	{name = "Space Station",base_cost = 12000,		base_dps = 47.0,		level = 0},
+	{name = "Moon",			base_cost = 130000,		base_dps = 260.0,		level = 0},
+	{name = "Alien",		base_cost = 1400000,	base_dps = 1400.0,		level = 0},
+	{name = "Planet",		base_cost = 20000000,	base_dps = 7800.0,		level = 0},
+	{name = "Star",			base_cost = 330000000,	base_dps = 44000.0,		level = 0},
+	{name = "Galaxy",		base_cost = 5100000000,	base_dps = 260000.0,	level = 0},
+	{name = "Universe",		base_cost = 75000000000,base_dps = 16000000.0,	level = 0}
+]
+# --- Click upgrades ---
+var CLICK_UPGRADES := [
+	{name = "Orbital Finger",      			base_cost = 50000,       is_bought = false},
+	{name = "Lunar Tap",          			base_cost = 500000,      is_bought = false},
+	{name = "Finger of Space",      		base_cost = 5000000,     is_bought = false},
+	{name = "Cosmic Luck Finger",  			base_cost = 50000000,    is_bought = false},
+	{name = "Stellar Riches Finger",		base_cost = 500000000,   is_bought = false},
+	{name = "Touch of Planetary Fortune",	base_cost = 5000000000,  is_bought = false},
+	{name = "Touch of Alien Technology",	base_cost = 50000000000, is_bought = false},
 ]
 
+# stan gry
+@export var coins: float = 0.0
+@export var diamonds: float = 0.0
+@export var coins_per_click: float = 1.0
+@export var coins_per_second: float = 0.1
+@export var last_running_time: int = 0
+
+
+#
 const BUILDING_COST_MULTIPLIER := 1.07
 
 # How many of each building the player owns
@@ -48,6 +58,7 @@ var passive_income_cost: int = 1
 var money_x2_cost: int = 1
 var moon_upgrade_cost: int = 100
 
+# ================================================================================
 func _ready() -> void:
 #	_load()
 #	_apply_offline_income()
