@@ -97,6 +97,7 @@ func _ready() -> void:
 
 	_update_total_dps()
 
+
 func get_bought_click_upgrades_count() -> int:
 	var count: int = 0
 	for upgrade in CLICK_UPGRADES:
@@ -123,7 +124,7 @@ func buy_building(index: int) -> void:
 	print("Bought: ", BUILDINGS[index].name, " | Total owned: ", buildings_owned[index])
 
 func _update_total_dps() -> void:
-	var total := 0.0
+	var total := coins_per_click / 10 # ZMIANA LOGIKI 1/10 klika to passive coins
 	
 	for i in range(BUILDINGS.size()):
 		total += buildings_owned[i] * BUILDINGS[i].base_dps
