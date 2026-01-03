@@ -68,7 +68,7 @@ func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
 		_emit_click_circle(event.position)
 
 		if GameManager:
-			GameManager._add_coins(GameManager.coins_per_click)
+			GameManager._add_coins(GameManager.coins_per_click*(1 + 0.01*GameManager.get_bought_click_upgrades_count()))
 		
 		can_click = false
 		click_timer.start()

@@ -25,7 +25,7 @@ var BUILDINGS := [
 ]
 # --- Click upgrades ---
 var CLICK_UPGRADES := [
-	{name = "Orbital Finger",      			base_cost = 50000,       	is_bought = true},
+	{name = "Orbital Finger",      			base_cost = 5,       		is_bought = false},
 	{name = "Lunar Tap",          			base_cost = 500000,      	is_bought = false},
 	{name = "Finger of Space",      		base_cost = 5000000,     	is_bought = false},
 	{name = "Cosmic Luck Finger",  			base_cost = 50000000,    	is_bought = false},
@@ -41,7 +41,7 @@ var CLICK_UPGRADES := [
 @export var coins: float = 0.0
 @export var diamonds: float = 0.0
 @export var coins_per_click: float = 1.0
-@export var coins_per_second: float = 0.1
+@export var coins_per_second: float = coins_per_click / 10
 @export var last_running_time: int = 0
 
 
@@ -96,6 +96,13 @@ func _ready() -> void:
 		buildings_owned[i] = 0
 
 	_update_total_dps()
+
+func get_bought_click_upgrades_count() -> int:
+	var count: int = 0
+	for upgrade in CLICK_UPGRADES:
+		if upgrade.is_bought == true:
+			count += 1
+	return count
 
 func get_building_cost(index: int) -> float:
 	var base = BUILDINGS[index].base_cost

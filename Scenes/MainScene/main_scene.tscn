@@ -208,36 +208,6 @@ position = Vector2(350, -372)
 scale = Vector2(5.71739, 5.71739)
 texture = ExtResource("12_wiaoj")
 
-[node name="Moon" type="Node2D" parent="UserInterface/Moon"]
-position = Vector2(516, 1935)
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UserInterface/Moon/Moon"]
-material = SubResource("ShaderMaterial_nrq7t")
-position = Vector2(24, -433)
-sprite_frames = SubResource("SpriteFrames_8i8k4")
-frame_progress = 0.420724
-
-[node name="Area2D" type="Area2D" parent="UserInterface/Moon/Moon/AnimatedSprite2D"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/Moon/Moon/AnimatedSprite2D/Area2D"]
-position = Vector2(2, 0)
-shape = SubResource("CircleShape2D_45hee")
-
-[node name="Chmura1" type="Sprite2D" parent="UserInterface/Moon/Moon/AnimatedSprite2D"]
-position = Vector2(234, 369)
-scale = Vector2(3.69915, 3.69916)
-texture = ExtResource("10_lfe86")
-
-[node name="Chmura2" type="Sprite2D" parent="UserInterface/Moon/Moon/AnimatedSprite2D"]
-position = Vector2(-260, 283)
-scale = Vector2(2.52326, 2.52326)
-texture = ExtResource("11_wva8g")
-
-[node name="Chmura3" type="Sprite2D" parent="UserInterface/Moon/Moon/AnimatedSprite2D"]
-position = Vector2(350, -372)
-scale = Vector2(5.71739, 5.71739)
-texture = ExtResource("12_wiaoj")
-
 [node name="Ad" type="Node2D" parent="UserInterface"]
 position = Vector2(967, 110)
 

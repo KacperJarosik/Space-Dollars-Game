@@ -58,6 +58,7 @@ func _on_boosts_button_pressed() -> void:
 	var scene := load(BOOSTS_SCENE_PATH)
 	if scene:
 		get_tree().change_scene_to_packed(scene)
+	return
 
 # --- Click Upgrade ---
 func _on_click_button_pressed() -> void:

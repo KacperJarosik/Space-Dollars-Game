@@ -1,26 +1,6 @@
 # common.tscn
 extends Node2D
 
-@export var MainMenu: String = "res://Scenes/MainMenu/main_menu.tscn"
-@export var MainScene: String = "res://Scenes/MainScene/main_scene.tscn"
-
-@onready var GameManager = get_node("/root/GameManager")
-
-# 🟦 Przyciski UI
-@onready var menu_button: Button = $UserInterface/TopBar/MenuButton
-@onready var back_button: Button = $UserInterface/BottomBar/Back
-
-# 🟩 Przyciski sklepu
-@onready var passive_button: Button = $"UserInterface/Passive Upgrade/Button"
-@onready var boosts_button: Button = $"UserInterface/Boosts/Button"
-@onready var click_button: Button = $"UserInterface/Click Upgrade/Button"
-
-# 🟩 Ścieżki do scen
-const COMMON_SCENE_PATH := "res://Scenes/ShopScene/common.tscn"
-const BOOSTS_SCENE_PATH  := "res://Scenes/ShopScene/boosts_scene.tscn"
-const CLICK_SCENE_PATH   := "res://Scenes/ShopScene/click.tscn"
-
-
 func _ready() -> void:
 	print("✅ Shop scene initialized.")
 
@@ -32,43 +12,30 @@ func _ready() -> void:
 	passive_button.pressed.connect(_on_passive_button_pressed)
 	boosts_button.pressed.connect(_on_boosts_button_pressed)
 	click_button.pressed.connect(_on_click_button_pressed)
+
+	# połączenie przycisków ulepszeń
+	Satelite_Button.pressed.connect(_upgrade.bind(0))
+	Comet_Button.pressed.connect(_upgrade.bind(1))
+	Spaceship_Button.pressed.connect(_upgrade.bind(2))
+	SpaceStation_Button.pressed.connect(_upgrade.bind(3))
+	Moon_Button.pressed.connect(_upgrade.bind(4))
+	Alien_Button.pressed.connect(_upgrade.bind(5))
+	Planet_Button.pressed.connect(_upgrade.bind(6))
+	Star_Button.pressed.connect(_upgrade.bind(7))
+	Galaxy_Button.pressed.connect(_upgrade.bind(8))
+	Universe_Button.pressed.connect(_upgrade.bind(9))
+
+func _process(_delta: float) -> void:
 	_update_user_interface()
 	
+func _upgrade(value: int) -> void:
+	var cost = GameManager.BUILDINGS[value].base_cost * (1 + GameManager.BUILDINGS[value].level * GameManager.BUILDING_COST_MULTIPLIER)
+	if cost < GameManager.coins:
+		GameManager.coins -= cost
+		GameManager.BUILDINGS[value].level += 1
+		GameManager.coins_per_click += GameManager.BUILDINGS[value].base_dps
+	return
 # ================================== AKTUALIZACJA UI ===============================================
-# Satelite
-@onready var Satelite_Button: Button = $UserInterface/Upgrades/Satelite/Upgrade/Button
-@onready var Satelite_Description: Label = $UserInterface/Upgrades/Satelite/Description
-# Comet
-@onready var Comet_Button: Button = $UserInterface/Upgrades/Comet/Upgrade/Button
-@onready var Comet_Description: Label = $UserInterface/Upgrades/Comet/Description
-# Spaceship
-@onready var Spaceship_Button: Button = $UserInterface/Upgrades/Spaceship/Upgrade/Button
-@onready var Spaceship_Description: Label = $UserInterface/Upgrades/Spaceship/Description
-# Space Station
-@onready var SpaceStation_Button: Button = $"UserInterface/Upgrades/Space Station/Upgrade/Button"
-@onready var SpaceStation_Description: Label = $"UserInterface/Upgrades/Space Station/Description"
-# Moon
-@onready var Moon_Button: Button = $UserInterface/Upgrades/Moon/Upgrade/Button
-@onready var Moon_Description: Label = $UserInterface/Upgrades/Moon/Description
-# Alien
-@onready var Alien_Button: Button = $UserInterface/Upgrades/Alien/Upgrade/Button
-@onready var Alien_Description: Label = $UserInterface/Upgrades/Alien/Description
-# Planet
-@onready var Planet_Button: Button = $UserInterface/Upgrades/Planet/Upgrade/Button
-@onready var Planet_Description: Label = $UserInterface/Upgrades/Planet/Description
-# Star
-@onready var Star_Button: Button = $UserInterface/Upgrades/Star/Upgrade/Button
-@onready var Star_Description: Label = $UserInterface/Upgrades/Star/Description
-# Galaxy
-@onready var Galaxy_Button: Button = $UserInterface/Upgrades/Galaxy/Upgrade/Button
-@onready var Galaxy_Description: Label = $UserInterface/Upgrades/Galaxy/Description
-# Universe
-@onready var Universe_Button: Button = $UserInterface/Upgrades/Universe/Upgrade/Button
-@onready var Universe_Description: Label = $UserInterface/Upgrades/Universe/Description
-#topbar
-@onready var current_currency_label: Label = $UserInterface/TopBar/CurrentCurrencyLabel
-@onready var per_secound_currency_label: Label = $UserInterface/TopBar/PerSecoundCurrencyLabel
-
 func format_number(value: float) -> String:
 	var suffixes = ["", "k", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"]
 	var suffix_index = 0
@@ -161,6 +128,7 @@ func _on_passive_button_pressed() -> void:
 	var scene := load(COMMON_SCENE_PATH)
 	if scene:
 		get_tree().change_scene_to_packed(scene)
+	
 
 # --- Boosts ---
 func _on_boosts_button_pressed() -> void:
@@ -177,3 +145,57 @@ func _on_click_button_pressed() -> void:
 		get_tree().change_scene_to_packed(scene)
 		
 # ==================================================================================================
+
+# ======================================= ZMIENNE ====================================
+@export var MainMenu: String = "res://Scenes/MainMenu/main_menu.tscn"
+@export var MainScene: String = "res://Scenes/MainScene/main_scene.tscn"
+
+@onready var GameManager = get_node("/root/GameManager")
+
+# 🟦 Przyciski UI
+@onready var menu_button: Button = $UserInterface/TopBar/MenuButton
+@onready var back_button: Button = $UserInterface/BottomBar/Back
+
+# 🟩 Przyciski sklepu
+@onready var passive_button: Button = $"UserInterface/Passive Upgrade/Button"
+@onready var boosts_button: Button = $"UserInterface/Boosts/Button"
+@onready var click_button: Button = $"UserInterface/Click Upgrade/Button"
+
+# 🟩 Ścieżki do scen
+const COMMON_SCENE_PATH := "res://Scenes/ShopScene/common.tscn"
+const BOOSTS_SCENE_PATH  := "res://Scenes/ShopScene/boosts_scene.tscn"
+const CLICK_SCENE_PATH   := "res://Scenes/ShopScene/click.tscn"
+
+# Satelite
+@onready var Satelite_Button: Button = $UserInterface/Upgrades/Satelite/Upgrade/Button
+@onready var Satelite_Description: Label = $UserInterface/Upgrades/Satelite/Description
+# Comet
+@onready var Comet_Button: Button = $UserInterface/Upgrades/Comet/Upgrade/Button
+@onready var Comet_Description: Label = $UserInterface/Upgrades/Comet/Description
+# Spaceship
+@onready var Spaceship_Button: Button = $UserInterface/Upgrades/Spaceship/Upgrade/Button
+@onready var Spaceship_Description: Label = $UserInterface/Upgrades/Spaceship/Description
+# Space Station
+@onready var SpaceStation_Button: Button = $"UserInterface/Upgrades/Space Station/Upgrade/Button"
+@onready var SpaceStation_Description: Label = $"UserInterface/Upgrades/Space Station/Description"
+# Moon
+@onready var Moon_Button: Button = $UserInterface/Upgrades/Moon/Upgrade/Button
+@onready var Moon_Description: Label = $UserInterface/Upgrades/Moon/Description
+# Alien
+@onready var Alien_Button: Button = $UserInterface/Upgrades/Alien/Upgrade/Button
+@onready var Alien_Description: Label = $UserInterface/Upgrades/Alien/Description
+# Planet
+@onready var Planet_Button: Button = $UserInterface/Upgrades/Planet/Upgrade/Button
+@onready var Planet_Description: Label = $UserInterface/Upgrades/Planet/Description
+# Star
+@onready var Star_Button: Button = $UserInterface/Upgrades/Star/Upgrade/Button
+@onready var Star_Description: Label = $UserInterface/Upgrades/Star/Description
+# Galaxy
+@onready var Galaxy_Button: Button = $UserInterface/Upgrades/Galaxy/Upgrade/Button
+@onready var Galaxy_Description: Label = $UserInterface/Upgrades/Galaxy/Description
+# Universe
+@onready var Universe_Button: Button = $UserInterface/Upgrades/Universe/Upgrade/Button
+@onready var Universe_Description: Label = $UserInterface/Upgrades/Universe/Description
+#topbar
+@onready var current_currency_label: Label = $UserInterface/TopBar/CurrentCurrencyLabel
+@onready var per_secound_currency_label: Label = $UserInterface/TopBar/PerSecoundCurrencyLabel

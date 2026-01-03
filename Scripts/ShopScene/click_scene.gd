@@ -1,5 +1,4 @@
 extends Node2D
-@onready var GameManager = get_node("/root/GameManager")
 
 func _ready() -> void:
 	print("✅ Shop scene initialized.")
@@ -12,43 +11,29 @@ func _ready() -> void:
 	passive_button.pressed.connect(_on_passive_button_pressed)
 	boosts_button.pressed.connect(_on_boosts_button_pressed)
 	click_button.pressed.connect(_on_click_button_pressed)
+
+	# Połączenie przycisków ulepszeń
+	OrbitalFinger_Button.pressed.connect(_upgrade.bind(0))
+	LunarTap_Button.pressed.connect(_upgrade.bind(1))
+	FingerOfSpace_Button.pressed.connect(_upgrade.bind(2))
+	CosmicLuckFinger_Button.pressed.connect(_upgrade.bind(3))
+	StellarRichesFinger_Button.pressed.connect(_upgrade.bind(4))
+	TouchOfPlanetaryFortune_Button.pressed.connect(_upgrade.bind(5))
+	TouchOfAlienTechnology_Button.pressed.connect(_upgrade.bind(6))
+	GalacticGoldPress_Button.pressed.connect(_upgrade.bind(7))
+	TouchOfUniversalFortune_Button.pressed.connect(_upgrade.bind(8))
+	FingerOfTimeAndSpace_Button.pressed.connect(_upgrade.bind(9))
+
+func _process(_delta: float) -> void:
 	_update_user_interface()
 
+func _upgrade(value: int) -> void:
+	var cost = GameManager.CLICK_UPGRADES[value].base_cost
+	if cost < GameManager.coins and GameManager.CLICK_UPGRADES[value].is_bought == false:
+		GameManager.coins -= cost
+		GameManager.CLICK_UPGRADES[value].is_bought = true
+	return
 # ================================== AKTUALIZACJA UI ===============================================
-# Orbital Finger
-@onready var OrbitalFinger_Button: Button = $"UserInterface/Upgrades/Orbital Finger/Upgrade/Button"
-@onready var OrbitalFinger_Description: Label = $"UserInterface/Upgrades/Orbital Finger/Description"
-# Lunar Tap
-@onready var LunarTap_Button: Button = $"UserInterface/Upgrades/Lunar Tap/Upgrade/Button"
-@onready var LunarTap_Description: Label = $"UserInterface/Upgrades/Lunar Tap/Description"
-# Finger of Space
-@onready var FingerOfSpace_Button: Button = $"UserInterface/Upgrades/Finger of Space/Upgrade/Button"
-@onready var FingerOfSpace_Description: Label = $"UserInterface/Upgrades/Finger of Space/Description"
-# Cosmic Luck Finger
-@onready var CosmicLuckFinger_Button: Button = $"UserInterface/Upgrades/Cosmic Luck Finger/Upgrade/Button"
-@onready var CosmicLuckFinger_Description: Label = $"UserInterface/Upgrades/Cosmic Luck Finger/Description"
-# Stellar Riches Finger
-@onready var StellarRichesFinger_Button: Button = $"UserInterface/Upgrades/Stellar Riches Finger/Upgrade/Button"
-@onready var StellarRichesFinger_Description: Label = $"UserInterface/Upgrades/Stellar Riches Finger/Description"
-# Touch of Planetary Fortune
-@onready var TouchOfPlanetaryFortune_Button: Button = $"UserInterface/Upgrades/Touch of Planetary Fortune/Upgrade/Button"
-@onready var TouchOfPlanetaryFortune_Description: Label = $"UserInterface/Upgrades/Touch of Planetary Fortune/Description"
-# Touch of Alien Technology
-@onready var TouchOfAlienTechnology_Button: Button = $"UserInterface/Upgrades/Touch of Alien Technology/Upgrade/Button"
-@onready var TouchOfAlienTechnology_Description: Label = $"UserInterface/Upgrades/Touch of Alien Technology/Description"
-# Galactic Gold Press
-@onready var GalacticGoldPress_Button: Button = $"UserInterface/Upgrades/Galactic Gold Press/Upgrade/Button"
-@onready var GalacticGoldPress_Description: Label = $"UserInterface/Upgrades/Galactic Gold Press/Description"
-# Touch of Universal Fortune
-@onready var TouchOfUniversalFortune_Button: Button = $"UserInterface/Upgrades/Touch of Universal Fortune/Upgrade/Button"
-@onready var TouchOfUniversalFortune_Description: Label = $"UserInterface/Upgrades/Touch of Universal Fortune/Description"
-# Finger of Time and Space
-@onready var FingerOfTimeAndSpace_Button: Button = $"UserInterface/Upgrades/Finger of Time ond Space/Upgrade/Button"
-@onready var FingerOfTimeAndSpace_Description: Label = $"UserInterface/Upgrades/Finger of Time ond Space/Description"
-#topbar
-@onready var current_currency_label: Label = $UserInterface/TopBar/CurrentCurrencyLabel
-@onready var per_secound_currency_label: Label = $UserInterface/TopBar/PerSecoundCurrencyLabel
-
 func format_number(value: float) -> String:
 	var suffixes = ["", "k", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"]
 	var suffix_index = 0
@@ -191,20 +176,6 @@ func _update_user_interface() -> void:
 # ==================================================================================================
 
 # ======================================= PRZYCISKI NAWIGACYJNE ====================================
-@export var MainMenu: String = "res://Scenes/MainMenu/main_menu.tscn"
-@export var MainScene: String = "res://Scenes/MainScene/main_scene.tscn"
-# 🟦 Przyciski UI
-@onready var menu_button: Button = $UserInterface/TopBar/MenuButton
-@onready var back_button: Button = $UserInterface/BottomBar/Back
-# 🟩 Przyciski sklepu
-@onready var passive_button: Button = $"UserInterface/Passive Upgrade/Button"
-@onready var boosts_button: Button = $"UserInterface/Boosts/Button"
-@onready var click_button: Button = $"UserInterface/Click Upgrade/Button"
-# 🟩 Ścieżki do scen
-const PASSIVE_SCENE_PATH := "res://Scenes/ShopScene/common.tscn"
-const BOOSTS_SCENE_PATH  := "res://Scenes/ShopScene/boosts_scene.tscn"
-const CLICK_SCENE_PATH   := "res://Scenes/ShopScene/click.tscn"
-
 # --- Przejście do Menu ---
 func _on_menu_button_pressed() -> void:
 	AudioManager.play_menu_open()
@@ -240,3 +211,53 @@ func _on_click_button_pressed() -> void:
 	if scene:
 		get_tree().change_scene_to_packed(scene)
 # ==================================================================================================
+
+# ======================================= ZMIENNE ====================================
+@onready var GameManager = get_node("/root/GameManager")
+@export var MainMenu: String = "res://Scenes/MainMenu/main_menu.tscn"
+@export var MainScene: String = "res://Scenes/MainScene/main_scene.tscn"
+# 🟦 Przyciski UI
+@onready var menu_button: Button = $UserInterface/TopBar/MenuButton
+@onready var back_button: Button = $UserInterface/BottomBar/Back
+# 🟩 Przyciski sklepu
+@onready var passive_button: Button = $"UserInterface/Passive Upgrade/Button"
+@onready var boosts_button: Button = $"UserInterface/Boosts/Button"
+@onready var click_button: Button = $"UserInterface/Click Upgrade/Button"
+# 🟩 Ścieżki do scen
+const PASSIVE_SCENE_PATH := "res://Scenes/ShopScene/common.tscn"
+const BOOSTS_SCENE_PATH  := "res://Scenes/ShopScene/boosts_scene.tscn"
+const CLICK_SCENE_PATH   := "res://Scenes/ShopScene/click.tscn"
+
+# Orbital Finger
+@onready var OrbitalFinger_Button: Button = $"UserInterface/Upgrades/Orbital Finger/Upgrade/Button"
+@onready var OrbitalFinger_Description: Label = $"UserInterface/Upgrades/Orbital Finger/Description"
+# Lunar Tap
+@onready var LunarTap_Button: Button = $"UserInterface/Upgrades/Lunar Tap/Upgrade/Button"
+@onready var LunarTap_Description: Label = $"UserInterface/Upgrades/Lunar Tap/Description"
+# Finger of Space
+@onready var FingerOfSpace_Button: Button = $"UserInterface/Upgrades/Finger of Space/Upgrade/Button"
+@onready var FingerOfSpace_Description: Label = $"UserInterface/Upgrades/Finger of Space/Description"
+# Cosmic Luck Finger
+@onready var CosmicLuckFinger_Button: Button = $"UserInterface/Upgrades/Cosmic Luck Finger/Upgrade/Button"
+@onready var CosmicLuckFinger_Description: Label = $"UserInterface/Upgrades/Cosmic Luck Finger/Description"
+# Stellar Riches Finger
+@onready var StellarRichesFinger_Button: Button = $"UserInterface/Upgrades/Stellar Riches Finger/Upgrade/Button"
+@onready var StellarRichesFinger_Description: Label = $"UserInterface/Upgrades/Stellar Riches Finger/Description"
+# Touch of Planetary Fortune
+@onready var TouchOfPlanetaryFortune_Button: Button = $"UserInterface/Upgrades/Touch of Planetary Fortune/Upgrade/Button"
+@onready var TouchOfPlanetaryFortune_Description: Label = $"UserInterface/Upgrades/Touch of Planetary Fortune/Description"
+# Touch of Alien Technology
+@onready var TouchOfAlienTechnology_Button: Button = $"UserInterface/Upgrades/Touch of Alien Technology/Upgrade/Button"
+@onready var TouchOfAlienTechnology_Description: Label = $"UserInterface/Upgrades/Touch of Alien Technology/Description"
+# Galactic Gold Press
+@onready var GalacticGoldPress_Button: Button = $"UserInterface/Upgrades/Galactic Gold Press/Upgrade/Button"
+@onready var GalacticGoldPress_Description: Label = $"UserInterface/Upgrades/Galactic Gold Press/Description"
+# Touch of Universal Fortune
+@onready var TouchOfUniversalFortune_Button: Button = $"UserInterface/Upgrades/Touch of Universal Fortune/Upgrade/Button"
+@onready var TouchOfUniversalFortune_Description: Label = $"UserInterface/Upgrades/Touch of Universal Fortune/Description"
+# Finger of Time and Space
+@onready var FingerOfTimeAndSpace_Button: Button = $"UserInterface/Upgrades/Finger of Time ond Space/Upgrade/Button"
+@onready var FingerOfTimeAndSpace_Description: Label = $"UserInterface/Upgrades/Finger of Time ond Space/Description"
+#topbar
+@onready var current_currency_label: Label = $UserInterface/TopBar/CurrentCurrencyLabel
+@onready var per_secound_currency_label: Label = $UserInterface/TopBar/PerSecoundCurrencyLabel
