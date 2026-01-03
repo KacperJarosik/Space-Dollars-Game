@@ -39,7 +39,7 @@ var CLICK_UPGRADES := [
 
 # stan gry
 @export var coins: float = 0.0
-@export var diamonds: float = 0.0
+@export var diamonds: float = 10000
 @export var coins_per_click: float = 1.0
 @export var coins_per_second: float = coins_per_click / 10
 @export var last_running_time: int = 0
@@ -60,7 +60,7 @@ var music_player: AudioStreamPlayer
 var passive_income_cost: int = 1
 var money_x2_cost: int = 1
 var moon_upgrade_cost: int = 100
-
+var permament_money_x2: int = 1
 # ================================================================================
 func _ready() -> void:
 #	_load()
@@ -124,10 +124,13 @@ func buy_building(index: int) -> void:
 	print("Bought: ", BUILDINGS[index].name, " | Total owned: ", buildings_owned[index])
 
 func _update_total_dps() -> void:
-	var total := coins_per_click / 10 # ZMIANA LOGIKI 1/10 klika to passive coins
-	
-	for i in range(BUILDINGS.size()):
-		total += buildings_owned[i] * BUILDINGS[i].base_dps
+	var total := coins_per_click * permament_money_x2 / 10.0 # ZMIANA LOGIKI 1/10 klika to passive coins
+	if is_money_x2_active:
+		total = coins_per_click * 2.0 / 10.0
+	else:
+		total = coins_per_click * permament_money_x2 / 10.0
+	#for i in range(BUILDINGS.size()):
+		#total += buildings_owned[i] * BUILDINGS[i].base_dps
 	
 	coins_per_second = total
 	emit_signal("coins_changed", coins)  # UI refresh hack
@@ -184,7 +187,7 @@ func upgrade_passive_income() -> void:
 	passive_income_cost += 1
 
 # --- Money x2 ---
-func activate_money_x2(duration: float = 30.0) -> void:
+func activate_money_x2(duration: float = 600.0) -> void:
 	if is_money_x2_active:
 		print("⚠️ Money x2 already active.")
 		return
@@ -195,11 +198,13 @@ func activate_money_x2(duration: float = 30.0) -> void:
 	money_x2_timer.start(duration)
 	_subtract_diamonds(money_x2_cost)
 	print("🚀 Money x2 activated for " + str(duration) + "s")
+	_update_total_dps()
 
 
 func _on_money_x2_timeout() -> void:
 	is_money_x2_active = false
 	print("🕒 Money x2 expired.")
+	_update_total_dps()
 
 
 # --- Dochód offline ---

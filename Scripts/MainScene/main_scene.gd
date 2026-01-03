@@ -68,7 +68,7 @@ func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
 		_emit_click_circle(event.position)
 
 		if GameManager:
-			GameManager._add_coins(GameManager.coins_per_click*(1 +0.01*GameManager.get_bought_click_upgrades_count()))
+			GameManager._add_coins(GameManager.coins_per_click * (1 +0.01*GameManager.get_bought_click_upgrades_count()) * GameManager.permament_money_x2)
 		
 		can_click = false
 		click_timer.start()
@@ -148,15 +148,27 @@ func _on_shop_button_pressed() -> void:
 	else:
 		push_error("failed to load shop scene: " + ShopCommonScene)
 
+
+func format_number(value: float) -> String:
+	var suffixes = ["", "k", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"]
+	var suffix_index = 0
+	while value >= 1000.0 and suffix_index < suffixes.size() - 1:
+		value /= 1000.0
+		suffix_index += 1
+	# Jeśli liczba jest mała (bez suffixu), pokazujemy jedno miejsce po przecinku
+	if suffix_index == 0:
+		return str(snapped(value, 0.1))
+	# Dla dużych liczb (z literkami) pokazujemy dwa miejsca po przecinku (np. 1.25M)
+	return str(snapped(value, 0.01)) + suffixes[suffix_index]
 # update ui
 func _update_user_interface() -> void:
 	if not GameManager:
 		return
 	
-	CurrentCurrencyLabel.text    = str(snapped(GameManager.coins, 0.1)) + " $"
-	PerSecoundCurrencyLabel.text = str(snapped(GameManager.coins_per_second, 0.1)) + " DPS"
+	CurrentCurrencyLabel.text    = format_number(snapped(GameManager.coins, 0.1)) + " $"
+	PerSecoundCurrencyLabel.text = format_number(snapped(GameManager.coins_per_second, 0.1)) + " DPS"
 
-	CurrentPremiumCurrencyLabel.text = str(GameManager.diamonds)
+	CurrentPremiumCurrencyLabel.text = format_number(GameManager.diamonds)
 	
 	if not AdManager:
 		return
