@@ -33,7 +33,8 @@ func _ready() -> void:
 	boosts_button.pressed.connect(_on_boosts_button_pressed)
 	click_button.pressed.connect(_on_click_button_pressed)
 	_update_user_interface()
-# ======================================= PRZYCISKI NAWIGACYJNE ====================================
+	
+# ================================== AKTUALIZACJA UI ===============================================
 # Satelite
 @onready var Satelite_Button: Button = $UserInterface/Upgrades/Satelite/Upgrade/Button
 @onready var Satelite_Description: Label = $UserInterface/Upgrades/Satelite/Description
@@ -85,52 +86,52 @@ func _update_user_interface() -> void:
 		return
 	# 0: Satellite
 	var sat_cost = GameManager.BUILDINGS[0].base_cost * (1 + GameManager.BUILDINGS[0].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var sat_dps = GameManager.BUILDINGS[0].base_dps * (2 ** GameManager.BUILDINGS[0].level)
+	var sat_dps = GameManager.BUILDINGS[0].base_dps
 	Satelite_Button.text = format_number(sat_cost) + " 💰"
 	Satelite_Description.text = format_number(sat_dps) + " 💰/sec"
 	# 1: Comet
 	var comet_cost = GameManager.BUILDINGS[1].base_cost * (1 + GameManager.BUILDINGS[1].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var comet_dps = GameManager.BUILDINGS[1].base_dps * (2 ** GameManager.BUILDINGS[1].level)
+	var comet_dps = GameManager.BUILDINGS[1].base_dps
 	Comet_Button.text = format_number(comet_cost) + " 💰"
 	Comet_Description.text = format_number(comet_dps) + " 💰/sec"
 	# 2: Spaceship
 	var ship_cost = GameManager.BUILDINGS[2].base_cost * (1 + GameManager.BUILDINGS[2].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var ship_dps = GameManager.BUILDINGS[2].base_dps * (2 ** GameManager.BUILDINGS[2].level)
+	var ship_dps = GameManager.BUILDINGS[2].base_dps
 	Spaceship_Button.text = format_number(ship_cost) + " 💰"
 	Spaceship_Description.text = format_number(ship_dps) + " 💰/sec"
 	# 3: Space Station
 	var station_cost = GameManager.BUILDINGS[3].base_cost * (1 + GameManager.BUILDINGS[3].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var station_dps = GameManager.BUILDINGS[3].base_dps * (2 ** GameManager.BUILDINGS[3].level)
+	var station_dps = GameManager.BUILDINGS[3].base_dps
 	SpaceStation_Button.text = format_number(station_cost) + " 💰"
 	SpaceStation_Description.text = format_number(station_dps) + " 💰/sec"
 	# 4: Moon
 	var moon_cost = GameManager.BUILDINGS[4].base_cost * (1 + GameManager.BUILDINGS[4].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var moon_dps = GameManager.BUILDINGS[4].base_dps * (2 ** GameManager.BUILDINGS[4].level)
+	var moon_dps = GameManager.BUILDINGS[4].base_dps
 	Moon_Button.text = format_number(moon_cost) + " 💰"
 	Moon_Description.text = format_number(moon_dps) + " 💰/sec"
 	# 5: Alien
 	var alien_cost = GameManager.BUILDINGS[5].base_cost * (1 + GameManager.BUILDINGS[5].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var alien_dps = GameManager.BUILDINGS[5].base_dps * (2 ** GameManager.BUILDINGS[5].level)
+	var alien_dps = GameManager.BUILDINGS[5].base_dps
 	Alien_Button.text = format_number(alien_cost) + " 💰"
 	Alien_Description.text = format_number(alien_dps) + " 💰/sec"
 	# 6: Planet
 	var planet_cost = GameManager.BUILDINGS[6].base_cost * (1 + GameManager.BUILDINGS[6].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var planet_dps = GameManager.BUILDINGS[6].base_dps * (2 ** GameManager.BUILDINGS[6].level)
+	var planet_dps = GameManager.BUILDINGS[6].base_dps
 	Planet_Button.text = format_number(planet_cost) + " 💰"
 	Planet_Description.text = format_number(planet_dps) + " 💰/sec"
 	# 7: Star
 	var star_cost = GameManager.BUILDINGS[7].base_cost * (1 + GameManager.BUILDINGS[7].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var star_dps = GameManager.BUILDINGS[7].base_dps * (2 ** GameManager.BUILDINGS[7].level)
+	var star_dps = GameManager.BUILDINGS[7].base_dps
 	Star_Button.text = format_number(star_cost) + " 💰"
 	Star_Description.text = format_number(star_dps) + " 💰/sec"
 	# 8: Galaxy
 	var galaxy_cost = GameManager.BUILDINGS[8].base_cost * (1 + GameManager.BUILDINGS[8].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var galaxy_dps = GameManager.BUILDINGS[8].base_dps * (2 ** GameManager.BUILDINGS[8].level)
+	var galaxy_dps = GameManager.BUILDINGS[8].base_dps
 	Galaxy_Button.text = format_number(galaxy_cost) + " 💰"
 	Galaxy_Description.text = format_number(galaxy_dps) + " 💰/sec"
 	# 9: Universe
 	var universe_cost = GameManager.BUILDINGS[9].base_cost * (1 + GameManager.BUILDINGS[9].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var universe_dps = GameManager.BUILDINGS[9].base_dps * (2 ** GameManager.BUILDINGS[9].level)
+	var universe_dps = GameManager.BUILDINGS[9].base_dps
 	Universe_Button.text = format_number(universe_cost) + " 💰"
 	Universe_Description.text = format_number(universe_dps) + " 💰/sec"
 	# --- TopBar ---

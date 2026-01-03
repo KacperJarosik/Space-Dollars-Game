@@ -21,6 +21,463 @@ texture = SubResource("PlaceholderTexture2D_cwbm6")
 
 [node name="UserInterface" type="CanvasLayer" parent="."]
 
+[node name="Upgrades" type="Control" parent="UserInterface"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Orbital Finger" type="Control" parent="UserInterface/Upgrades"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Name" type="Label" parent="UserInterface/Upgrades/Orbital Finger"]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 452.0
+offset_right = 1016.0
+offset_bottom = 510.0
+theme_override_font_sizes/font_size = 35
+text = "Orbital Finger"
+horizontal_alignment = 1
+
+[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Orbital Finger"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 69.0
+offset_top = 476.0
+offset_right = 369.0
+offset_bottom = 553.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/Orbital Finger/Upgrade"]
+custom_minimum_size = Vector2(300, 0)
+layout_direction = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "UPGRADES"
+
+[node name="Description" type="Label" parent="UserInterface/Upgrades/Orbital Finger"]
+layout_mode = 0
+offset_left = 449.0
+offset_top = 518.0
+offset_right = 1048.0
+offset_bottom = 592.0
+theme_override_font_sizes/font_size = 45
+text = "1 $"
+
+[node name="Lunar Tap" type="Control" parent="UserInterface/Upgrades"]
+anchors_preset = 0
+offset_top = 83.0
+offset_right = 40.0
+offset_bottom = 123.0
+
+[node name="Name" type="Label" parent="UserInterface/Upgrades/Lunar Tap"]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 509.0
+offset_right = 1016.0
+offset_bottom = 567.0
+theme_override_font_sizes/font_size = 35
+text = "Lunar Tap"
+horizontal_alignment = 1
+
+[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Lunar Tap"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 69.0
+offset_top = 533.0
+offset_right = 369.0
+offset_bottom = 610.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/Lunar Tap/Upgrade"]
+custom_minimum_size = Vector2(300, 0)
+layout_direction = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "UPGRADES"
+
+[node name="Description" type="Label" parent="UserInterface/Upgrades/Lunar Tap"]
+layout_mode = 0
+offset_left = 449.0
+offset_top = 575.0
+offset_right = 1048.0
+offset_bottom = 649.0
+theme_override_font_sizes/font_size = 45
+text = "1 $"
+
+[node name="Finger of Space" type="Control" parent="UserInterface/Upgrades"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Name" type="Label" parent="UserInterface/Upgrades/Finger of Space"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 734.0
+offset_right = 1013.0
+offset_bottom = 792.0
+theme_override_font_sizes/font_size = 35
+text = "Finger of Space"
+horizontal_alignment = 1
+
+[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Finger of Space"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 66.0
+offset_top = 758.0
+offset_right = 366.0
+offset_bottom = 835.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/Finger of Space/Upgrade"]
+custom_minimum_size = Vector2(300, 0)
+layout_direction = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "UPGRADES"
+
+[node name="Description" type="Label" parent="UserInterface/Upgrades/Finger of Space"]
+layout_mode = 0
+offset_left = 446.0
+offset_top = 800.0
+offset_right = 1045.0
+offset_bottom = 874.0
+theme_override_font_sizes/font_size = 45
+text = "1 $"
+
+[node name="Cosmic Luck Finger" type="Control" parent="UserInterface/Upgrades"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Name" type="Label" parent="UserInterface/Upgrades/Cosmic Luck Finger"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 878.0
+offset_right = 1015.0
+offset_bottom = 936.0
+theme_override_font_sizes/font_size = 35
+text = "Cosmic Luck Finger"
+horizontal_alignment = 1
+
+[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Cosmic Luck Finger"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 68.0
+offset_top = 902.0
+offset_right = 368.0
+offset_bottom = 979.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/Cosmic Luck Finger/Upgrade"]
+custom_minimum_size = Vector2(300, 0)
+layout_direction = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "UPGRADES"
+
+[node name="Description" type="Label" parent="UserInterface/Upgrades/Cosmic Luck Finger"]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 944.0
+offset_right = 1047.0
+offset_bottom = 1018.0
+theme_override_font_sizes/font_size = 45
+text = "1 $"
+
+[node name="Stellar Riches Finger" type="Control" parent="UserInterface/Upgrades"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Name" type="Label" parent="UserInterface/Upgrades/Stellar Riches Finger"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 1023.0
+offset_right = 1013.0
+offset_bottom = 1081.0
+theme_override_font_sizes/font_size = 35
+text = "Stellar Riches Finger"
+horizontal_alignment = 1
+
+[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Stellar Riches Finger"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 66.0
+offset_top = 1047.0
+offset_right = 366.0
+offset_bottom = 1124.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/Stellar Riches Finger/Upgrade"]
+custom_minimum_size = Vector2(300, 0)
+layout_direction = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "UPGRADES"
+
+[node name="Description" type="Label" parent="UserInterface/Upgrades/Stellar Riches Finger"]
+layout_mode = 0
+offset_left = 446.0
+offset_top = 1089.0
+offset_right = 1045.0
+offset_bottom = 1163.0
+theme_override_font_sizes/font_size = 45
+text = "1 $"
+
+[node name="Touch of Planetary Fortune" type="Control" parent="UserInterface/Upgrades"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Name" type="Label" parent="UserInterface/Upgrades/Touch of Planetary Fortune"]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 1168.0
+offset_right = 1016.0
+offset_bottom = 1226.0
+theme_override_font_sizes/font_size = 35
+text = "Touch of Planetary Fortune"
+horizontal_alignment = 1
+
+[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Touch of Planetary Fortune"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 69.0
+offset_top = 1192.0
+offset_right = 369.0
+offset_bottom = 1269.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/Touch of Planetary Fortune/Upgrade"]
+custom_minimum_size = Vector2(300, 0)
+layout_direction = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "UPGRADES"
+
+[node name="Description" type="Label" parent="UserInterface/Upgrades/Touch of Planetary Fortune"]
+layout_mode = 0
+offset_left = 449.0
+offset_top = 1234.0
+offset_right = 1048.0
+offset_bottom = 1308.0
+theme_override_font_sizes/font_size = 45
+text = "1 $"
+
+[node name="Touch of Alien Technology" type="Control" parent="UserInterface/Upgrades"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Name" type="Label" parent="UserInterface/Upgrades/Touch of Alien Technology"]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 1311.0
+offset_right = 1014.0
+offset_bottom = 1369.0
+theme_override_font_sizes/font_size = 35
+text = "Touch of Alien Technology"
+horizontal_alignment = 1
+
+[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Touch of Alien Technology"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 67.0
+offset_top = 1335.0
+offset_right = 367.0
+offset_bottom = 1412.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/Touch of Alien Technology/Upgrade"]
+custom_minimum_size = Vector2(300, 0)
+layout_direction = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "UPGRADES"
+
+[node name="Description" type="Label" parent="UserInterface/Upgrades/Touch of Alien Technology"]
+layout_mode = 0
+offset_left = 447.0
+offset_top = 1377.0
+offset_right = 1046.0
+offset_bottom = 1451.0
+theme_override_font_sizes/font_size = 45
+text = "1 $"
+
+[node name="Galactic Gold Press" type="Control" parent="UserInterface/Upgrades"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Name" type="Label" parent="UserInterface/Upgrades/Galactic Gold Press"]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 1452.0
+offset_right = 1014.0
+offset_bottom = 1510.0
+theme_override_font_sizes/font_size = 35
+text = "Galactic Gold Press"
+horizontal_alignment = 1
+
+[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Galactic Gold Press"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 67.0
+offset_top = 1476.0
+offset_right = 367.0
+offset_bottom = 1553.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/Galactic Gold Press/Upgrade"]
+custom_minimum_size = Vector2(300, 0)
+layout_direction = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "UPGRADES"
+
+[node name="Description" type="Label" parent="UserInterface/Upgrades/Galactic Gold Press"]
+layout_mode = 0
+offset_left = 447.0
+offset_top = 1518.0
+offset_right = 1046.0
+offset_bottom = 1592.0
+theme_override_font_sizes/font_size = 45
+text = "1 $"
+
+[node name="Touch of Universal Fortune" type="Control" parent="UserInterface/Upgrades"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Name" type="Label" parent="UserInterface/Upgrades/Touch of Universal Fortune"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 1592.0
+offset_right = 1013.0
+offset_bottom = 1650.0
+theme_override_font_sizes/font_size = 35
+text = "Touch of Universal Fortune"
+horizontal_alignment = 1
+
+[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Touch of Universal Fortune"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 66.0
+offset_top = 1616.0
+offset_right = 366.0
+offset_bottom = 1693.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/Touch of Universal Fortune/Upgrade"]
+custom_minimum_size = Vector2(300, 0)
+layout_direction = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "UPGRADES"
+
+[node name="Description" type="Label" parent="UserInterface/Upgrades/Touch of Universal Fortune"]
+layout_mode = 0
+offset_left = 446.0
+offset_top = 1658.0
+offset_right = 1045.0
+offset_bottom = 1732.0
+theme_override_font_sizes/font_size = 45
+text = "1 $"
+
+[node name="Finger of Time ond Space" type="Control" parent="UserInterface/Upgrades"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Name" type="Label" parent="UserInterface/Upgrades/Finger of Time ond Space"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 1735.0
+offset_right = 1015.0
+offset_bottom = 1793.0
+theme_override_font_sizes/font_size = 35
+text = "Finger of Time ond Space"
+horizontal_alignment = 1
+
+[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Finger of Time ond Space"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 68.0
+offset_top = 1759.0
+offset_right = 368.0
+offset_bottom = 1836.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/Finger of Time ond Space/Upgrade"]
+custom_minimum_size = Vector2(300, 0)
+layout_direction = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "UPGRADES"
+
+[node name="Description" type="Label" parent="UserInterface/Upgrades/Finger of Time ond Space"]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 1801.0
+offset_right = 1047.0
+offset_bottom = 1875.0
+theme_override_font_sizes/font_size = 45
+text = "1 $"
+
 [node name="TopBar" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 10
 anchor_right = 1.0
@@ -53,239 +510,6 @@ custom_minimum_size = Vector2(117, 117)
 layout_mode = 2
 size_flags_stretch_ratio = 0.2
 text = "Menu"
-
-[node name="Upgrades" type="Control" parent="UserInterface"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 372.0
-offset_top = 324.0
-offset_right = 372.0
-offset_bottom = 512.0
-
-[node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -302.0
-offset_top = 86.0
-offset_right = -2.0
-offset_bottom = 274.0
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
-
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Click1"]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "CLICK 
-UPGRADES"
-
-[node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -302.0
-offset_top = 311.0
-offset_right = -2.0
-offset_bottom = 499.0
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
-
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Click2"]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "CLICK 
-UPGRADES"
-
-[node name="Click3" type="HBoxContainer" parent="UserInterface/Upgrades"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -302.0
-offset_top = 542.0
-offset_right = -2.0
-offset_bottom = 730.0
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
-
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Click3"]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "CLICK 
-UPGRADES"
-
-[node name="Click4" type="HBoxContainer" parent="UserInterface/Upgrades"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -302.0
-offset_top = 771.0
-offset_right = -2.0
-offset_bottom = 959.0
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
-
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Click4"]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "CLICK 
-UPGRADES"
-
-[node name="Click5" type="HBoxContainer" parent="UserInterface/Upgrades"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -302.0
-offset_top = 995.0
-offset_right = -2.0
-offset_bottom = 1183.0
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
-
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Click5"]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "CLICK 
-UPGRADES"
-
-[node name="Click6" type="HBoxContainer" parent="UserInterface/Upgrades"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -302.0
-offset_top = 1221.0
-offset_right = -2.0
-offset_bottom = 1409.0
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
-
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Click6"]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "CLICK 
-UPGRADES"
-
-[node name="Click7" type="HBoxContainer" parent="UserInterface/Upgrades"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -302.0
-offset_top = 1450.0
-offset_right = -2.0
-offset_bottom = 1638.0
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
-
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Click7"]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "CLICK 
-UPGRADES"
-
-[node name="Upgrades labels" type="Control" parent="UserInterface"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 372.0
-offset_top = 321.0
-offset_right = 412.0
-offset_bottom = 361.0
-
-[node name="Click Price1" type="Label" parent="UserInterface/Upgrades labels"]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 310.0
-offset_right = 419.0
-offset_bottom = 439.0
-theme_override_font_sizes/font_size = 45
-text = "Orbital Finger: 
-50000💰"
-
-[node name="Click Price2" type="Label" parent="UserInterface/Upgrades labels"]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 534.0
-offset_right = 419.0
-offset_bottom = 663.0
-theme_override_font_sizes/font_size = 45
-text = "Lunar Tap: 
-500000💰"
-
-[node name="Click Price3" type="Label" parent="UserInterface/Upgrades labels"]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 764.0
-offset_right = 419.0
-offset_bottom = 893.0
-theme_override_font_sizes/font_size = 45
-text = "Finger of Space: 
-5000000💰"
-
-[node name="Click Price4" type="Label" parent="UserInterface/Upgrades labels"]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 995.0
-offset_right = 419.0
-offset_bottom = 1124.0
-theme_override_font_sizes/font_size = 45
-text = "Cosmic Luck Finger: 
-50000000💰"
-
-[node name="Click Price5" type="Label" parent="UserInterface/Upgrades labels"]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 1213.0
-offset_right = 474.0
-offset_bottom = 1342.0
-theme_override_font_sizes/font_size = 45
-text = "Stellar Riches Finger: 
-500000000💰"
-
-[node name="Click Price6" type="Label" parent="UserInterface/Upgrades labels"]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 1437.0
-offset_right = 419.0
-offset_bottom = 1566.0
-theme_override_font_sizes/font_size = 45
-text = "Touch of Planetary Fortune: 
-5000000000💰"
-
-[node name="Click Price7" type="Label" parent="UserInterface/Upgrades labels"]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 1669.0
-offset_right = 419.0
-offset_bottom = 1798.0
-theme_override_font_sizes/font_size = 45
-text = "Touch of Alien Technology: 
-50000000000💰"
 
 [node name="Click Upgrade" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 12

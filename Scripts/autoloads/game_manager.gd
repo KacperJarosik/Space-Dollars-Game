@@ -13,7 +13,7 @@ const SPACE_DOLARS_OST___MAIN_THEME = preload("res://Assets/Space Dolars OST - M
 # --- Passive income buildings ---
 var BUILDINGS := [
 	{name = "Satellite",	base_cost = 15,			base_dps = 0.10,		level = 0},
-	{name = "Comet",		base_cost = 100,		base_dps = 1.0,			level = 1},
+	{name = "Comet",		base_cost = 100,		base_dps = 1.0,			level = 0},
 	{name = "Spaceship",	base_cost = 1100,		base_dps = 8.0,			level = 0},
 	{name = "Space Station",base_cost = 12000,		base_dps = 47.0,		level = 0},
 	{name = "Moon",			base_cost = 130000,		base_dps = 260.0,		level = 0},
@@ -25,13 +25,16 @@ var BUILDINGS := [
 ]
 # --- Click upgrades ---
 var CLICK_UPGRADES := [
-	{name = "Orbital Finger",      			base_cost = 50000,       is_bought = false},
-	{name = "Lunar Tap",          			base_cost = 500000,      is_bought = false},
-	{name = "Finger of Space",      		base_cost = 5000000,     is_bought = false},
-	{name = "Cosmic Luck Finger",  			base_cost = 50000000,    is_bought = false},
-	{name = "Stellar Riches Finger",		base_cost = 500000000,   is_bought = false},
-	{name = "Touch of Planetary Fortune",	base_cost = 5000000000,  is_bought = false},
-	{name = "Touch of Alien Technology",	base_cost = 50000000000, is_bought = false},
+	{name = "Orbital Finger",      			base_cost = 50000,       	is_bought = true},
+	{name = "Lunar Tap",          			base_cost = 500000,      	is_bought = false},
+	{name = "Finger of Space",      		base_cost = 5000000,     	is_bought = false},
+	{name = "Cosmic Luck Finger",  			base_cost = 50000000,    	is_bought = false},
+	{name = "Stellar Riches Finger",		base_cost = 500000000,   	is_bought = false},
+	{name = "Touch of Planetary Fortune",	base_cost = 5000000000,  	is_bought = false},
+	{name = "Touch of Alien Technology",	base_cost = 50000000000, 	is_bought = false},
+	{name = "Galactic Gold Press",			base_cost = 500000000000,   is_bought = false},
+	{name = "Touch of Universal Fortune",	base_cost = 5000000000000,  is_bought = false},
+	{name = "Finger of Time ond Space",		base_cost = 50000000000000, is_bought = false},
 ]
 
 # stan gry
