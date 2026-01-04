@@ -8,7 +8,7 @@ const SPACE_DOLARS_OST___MAIN_THEME = preload("res://Assets/Space Dolars OST - M
 @export var progress_data: String = "user://Progress/progress_data.tres"
 @onready var game_timer: Timer = $UserInterface/GameTimer if has_node("UserInterface/GameTimer") else null
 
-
+const SAVE_FILE_PATH: String = "user://savegame.tres"
 # ======================================= SAVE VALUES =======================================
 # --- Passive income buildings ---
 var BUILDINGS := [
@@ -39,7 +39,7 @@ var CLICK_UPGRADES := [
 
 # stan gry
 @export var coins: float = 0.0
-@export var diamonds: float = 10000
+@export var diamonds: float = 1
 @export var coins_per_click: float = 1.0
 @export var coins_per_second: float = coins_per_click / 10
 @export var last_running_time: int = 0
@@ -91,13 +91,81 @@ func _ready() -> void:
 	add_child(money_x2_timer)
 	money_x2_timer.connect("timeout", Callable(self, "_on_money_x2_timeout"))
 	
+	load_game()
+	
 	buildings_owned.resize(BUILDINGS.size())
 	for i in range(buildings_owned.size()):
 		buildings_owned[i] = 0
-
+	_apply_offline_income()
 	_update_total_dps()
 
+# ==================== SAVE / LOAD SYSTEM ====================
+func save_game() -> void:
+	var save_data = SaveGame.new()
+	
+	# Zapisz proste zmienne
+	save_data.coins = coins
+	save_data.diamonds = diamonds
+	save_data.coins_per_click = coins_per_click
+	save_data.last_running_time = Time.get_unix_time_from_system() # Zapisz czas wyjścia
+	save_data.moon_upgrade_cost = moon_upgrade_cost
+	save_data.passive_income_cost = passive_income_cost
+	save_data.money_x2_cost = money_x2_cost
+	save_data.permament_money_x2 = permament_money_x2
+	
+	# Zapisz poziomy budynków (mapowanie: Nazwa -> Poziom)
+	for b in BUILDINGS:
+		save_data.buildings_levels[b.name] = b.level
+		
+	# Zapisz stan ulepszeń (mapowanie: Nazwa -> CzyKupione)
+	for u in CLICK_UPGRADES:
+		save_data.upgrades_bought[u.name] = u.is_bought
+	
+	# Zapisz na dysk
+	var result = ResourceSaver.save(save_data, SAVE_FILE_PATH)
+	if result == OK:
+		print("Game saved successfully.")
+	else:
+		print("Error saving game: ", result)
 
+func load_game() -> void:
+	if not FileAccess.file_exists(SAVE_FILE_PATH):
+		print("No save file found. Using defaults.")
+		last_running_time = Time.get_unix_time_from_system() # Pierwsze uruchomienie
+		return # Zostajemy przy wartościach domyślnych z góry skryptu
+	
+	var save_data = ResourceLoader.load(SAVE_FILE_PATH)
+	if save_data is SaveGame: # Upewnij się, że to poprawny typ
+		print("Save file found. Loading...")
+		
+		# Wczytaj proste zmienne
+		coins = save_data.coins
+		diamonds = save_data.diamonds
+		coins_per_click = save_data.coins_per_click
+		last_running_time = save_data.last_running_time
+		moon_upgrade_cost = save_data.moon_upgrade_cost
+		passive_income_cost = save_data.passive_income_cost
+		money_x2_cost = save_data.money_x2_cost
+		permament_money_x2 = save_data.permament_money_x2
+		
+		# Wczytaj poziomy budynków (Inteligentne mapowanie)
+		# Iterujemy po aktualnej liście budynków w grze
+		for i in range(BUILDINGS.size()):
+			var b_name = BUILDINGS[i].name
+			if save_data.buildings_levels.has(b_name):
+				BUILDINGS[i].level = save_data.buildings_levels[b_name]
+			else:
+				BUILDINGS[i].level = 0 # Nowy budynek, którego nie było w zapisie
+		
+		# Wczytaj ulepszenia
+		for i in range(CLICK_UPGRADES.size()):
+			var u_name = CLICK_UPGRADES[i].name
+			if save_data.upgrades_bought.has(u_name):
+				CLICK_UPGRADES[i].is_bought = save_data.upgrades_bought[u_name]
+			else:
+				CLICK_UPGRADES[i].is_bought = false
+# ============================================================
+	
 func get_bought_click_upgrades_count() -> int:
 	var count: int = 0
 	for upgrade in CLICK_UPGRADES:
@@ -212,7 +280,7 @@ func _apply_offline_income() -> void:
 	var now = Time.get_unix_time_from_system()
 	var delta = now - last_running_time
 	if delta > 0:
-		coins += delta * coins_per_second
+		coins += delta * coins_per_second/ 60
 		emit_signal("coins_changed", coins)
 
 #func _ensure_save_dir():
@@ -281,17 +349,20 @@ func _load() -> void:
 
 # --- Reakcje na fokus ---
 func _notification(what: int) -> void:
-	match what:			
-		MainLoop.NOTIFICATION_APPLICATION_FOCUS_OUT:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		last_running_time = Time.get_unix_time_from_system()
+		save_game()
+	#match what:			
+		#MainLoop.NOTIFICATION_APPLICATION_FOCUS_OUT:
 			#last_running_time = Time.get_unix_time_from_system()
 			#_save()
-			pass
-		MainLoop.NOTIFICATION_APPLICATION_FOCUS_IN:
-			#_load()
-			#_apply_offline_income()
-			pass
+			#pass
+		#MainLoop.NOTIFICATION_APPLICATION_FOCUS_IN:
+			##_load()
+			##_apply_offline_income()
+			#pass
 
 func _exit_tree() -> void:
-	#last_running_time = Time.get_unix_time_from_system()
-	#_save()
+	last_running_time = Time.get_unix_time_from_system()
+	_save()
 	pass

@@ -17,12 +17,7 @@ func _on_start_button_pressed() -> void:
 	AudioManager.play_button_click()
 	if GameManager:
 		# 🔄 Ustawienie domyślnych wartości — nowa gra
-		GameManager.coins = 0.0
-		GameManager.coins_per_click = 1.0
-		GameManager.coins_per_second = 0.0
-		GameManager.last_running_time = Time.get_unix_time_from_system()
-		GameManager.diamonds = 0
-		GameManager._save()
+		reset_to_defaults()
 		print("🆕 Nowa gra rozpoczęta — wartości zresetowane.")
 
 	# 🔁 Przejście do sceny głównej
@@ -60,5 +55,38 @@ func _on_credits_button_pressed() -> void:
 
 func _on_quit_button_pressed() -> void:
 	AudioManager.play_button_click()
+	GameManager.last_running_time = Time.get_unix_time_from_system()
+	GameManager.save_game()
 	get_tree().quit()
 	pass
+
+# ==================== RESET SYSTEM ====================
+
+func reset_to_defaults() -> void:
+	print("--- PERFORMING HARD RESET ---")
+	
+	# 1. Reset listy budynków (zerowanie leveli)
+	for b in GameManager.BUILDINGS:
+		b.level = 0
+		
+	# 2. Reset listy ulepszeń (wszystkie na niekupione)
+	for u in GameManager.CLICK_UPGRADES:
+		u.is_bought = false
+		
+	# 3. Reset głównych zmiennych (wartości wzięte z góry Twojego skryptu)
+	GameManager.coins = 0.0
+	GameManager.diamonds = 1
+	GameManager.coins_per_click = 1.0
+	# coins_per_second przeliczy się samo w _update_total_dps()
+	
+	# 5. Wyłączenie aktywnych bonusów (jeśli trwają)
+	GameManager.is_money_x2_active = false
+	if GameManager.money_x2_timer:
+		GameManager.money_x2_timer.stop()
+		
+	# 6. Aktualizacja logiki i UI
+	GameManager._update_total_dps()
+	GameManager.last_running_time = Time.get_unix_time_from_system()
+	GameManager.save_game()
+	
+	print("Game reset logic completed. Save file overwritten.")
