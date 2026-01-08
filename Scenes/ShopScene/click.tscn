@@ -1,9 +1,12 @@
-[gd_scene load_steps=4 format=3 uid="uid://dhdjdijw1f7xt"]
+[gd_scene load_steps=5 format=3 uid="uid://dhdjdijw1f7xt"]
 
 [ext_resource type="Script" uid="uid://guxnfbf8iscu" path="res://Scripts/ShopScene/click_scene.gd" id="1_73h1h"]
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_6on61"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cwbm6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kjd1"]
+size = Vector2(423.25, 85.5)
 
 [node name="ShopPassiveScene" type="Node2D"]
 script = ExtResource("1_73h1h")
@@ -505,6 +508,13 @@ theme_override_font_sizes/font_size = 64
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Area2D" type="Area2D" parent="UserInterface/TopBar/PerSecoundCurrencyLabel"]
+position = Vector2(85, 93)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/TopBar/PerSecoundCurrencyLabel/Area2D"]
+position = Vector2(125.375, -48.75)
+shape = SubResource("RectangleShape2D_4kjd1")
+
 [node name="MenuButton" type="Button" parent="UserInterface/TopBar"]
 custom_minimum_size = Vector2(117, 117)
 layout_mode = 2
@@ -599,3 +609,5 @@ offset_left = -271.5
 offset_top = -260.0
 offset_right = -231.5
 offset_bottom = -237.0
+
+[connection signal="input_event" from="UserInterface/TopBar/PerSecoundCurrencyLabel/Area2D" to="." method="_on_area_2d_input_event"]

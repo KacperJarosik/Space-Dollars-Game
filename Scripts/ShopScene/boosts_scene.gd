@@ -1,7 +1,9 @@
 extends Node2D
 
-@export var MainMenu: String = "res://Scenes/MainMenu/main_menu.tscn"
+@export var MainMenu : String = "res://Scenes/MainMenu/main_menu.tscn"
 @export var MainScene: String = "res://Scenes/MainScene/main_scene.tscn"
+
+@export var ShopCredit: String = "res://Scenes/ShopScene/credits.tscn" # 🛒
 
 @onready var GameManager = get_node("/root/GameManager")
 
@@ -109,3 +111,15 @@ func _on_click_button_pressed() -> void:
 	var scene := load(CLICK_SCENE_PATH)
 	if scene:
 		get_tree().change_scene_to_packed(scene)
+
+
+func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			AudioManager.play_menu_open()
+			var shop_scene = load(ShopCredit)
+			
+			if shop_scene:
+				get_tree().change_scene_to_packed(shop_scene)
+				print("transition to shop")
+			
