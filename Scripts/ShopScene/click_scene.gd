@@ -50,130 +50,41 @@ func format_number(value: float) -> String:
 func _update_user_interface() -> void:
 	if not GameManager:
 		return
-# 0: Orbital Finger
-	if GameManager.CLICK_UPGRADES[0].is_bought:
-		OrbitalFinger_Button.text = "MAX"
-		OrbitalFinger_Button.disabled = true
-		OrbitalFinger_Description.add_theme_color_override("font_color", Color.DARK_GRAY)
-		OrbitalFinger_Description.text = "+1% of DPS to click"
-	else:
-		var cost0 = GameManager.CLICK_UPGRADES[0].base_cost
-		OrbitalFinger_Button.text = format_number(cost0) + " 💰"
-		OrbitalFinger_Button.disabled = false
-		OrbitalFinger_Description.text = "+1% of DPS to click"
-		OrbitalFinger_Description.remove_theme_color_override("font_color")
-	# 1: Lunar Tap
-	if GameManager.CLICK_UPGRADES[1].is_bought:
-		LunarTap_Button.text = "MAX"
-		LunarTap_Button.disabled = true
-		LunarTap_Description.add_theme_color_override("font_color", Color.DARK_GRAY)
-		LunarTap_Description.text = "+1% of DPS to click" # Zmień opis jeśli inny
-	else:
-		var cost1 = GameManager.CLICK_UPGRADES[1].base_cost
-		LunarTap_Button.text = format_number(cost1) + " 💰"
-		LunarTap_Button.disabled = false
-		LunarTap_Description.text = "+1% of DPS to click"
-		LunarTap_Description.remove_theme_color_override("font_color")
-	# 2: Finger of Space
-	if GameManager.CLICK_UPGRADES[2].is_bought:
-		FingerOfSpace_Button.text = "MAX"
-		FingerOfSpace_Button.disabled = true
-		FingerOfSpace_Description.add_theme_color_override("font_color", Color.DARK_GRAY)
-		FingerOfSpace_Description.text = "+1% of DPS to click"
-	else:
-		var cost2 = GameManager.CLICK_UPGRADES[2].base_cost
-		FingerOfSpace_Button.text = format_number(cost2) + " 💰"
-		FingerOfSpace_Button.disabled = false
-		FingerOfSpace_Description.text = "+1% of DPS to click"
-		FingerOfSpace_Description.remove_theme_color_override("font_color")
-	# 3: Cosmic Luck Finger
-	if GameManager.CLICK_UPGRADES[3].is_bought:
-		CosmicLuckFinger_Button.text = "MAX"
-		CosmicLuckFinger_Button.disabled = true
-		CosmicLuckFinger_Description.add_theme_color_override("font_color", Color.DARK_GRAY)
-		CosmicLuckFinger_Description.text = "+1% of DPS to click"
-	else:
-		var cost3 = GameManager.CLICK_UPGRADES[3].base_cost
-		CosmicLuckFinger_Button.text = format_number(cost3) + " 💰"
-		CosmicLuckFinger_Button.disabled = false
-		CosmicLuckFinger_Description.text = "+1% of DPS to click"
-		CosmicLuckFinger_Description.remove_theme_color_override("font_color")
-	# 4: Stellar Riches Finger
-	if GameManager.CLICK_UPGRADES[4].is_bought:
-		StellarRichesFinger_Button.text = "MAX"
-		StellarRichesFinger_Button.disabled = true
-		StellarRichesFinger_Description.add_theme_color_override("font_color", Color.DARK_GRAY)
-		StellarRichesFinger_Description.text = "+1% of DPS to click"
-	else:
-		var cost4 = GameManager.CLICK_UPGRADES[4].base_cost
-		StellarRichesFinger_Button.text = format_number(cost4) + " 💰"
-		StellarRichesFinger_Button.disabled = false
-		StellarRichesFinger_Description.text = "+1% of DPS to click"
-		StellarRichesFinger_Description.remove_theme_color_override("font_color")
-	# 5: Touch of Planetary Fortune
-	if GameManager.CLICK_UPGRADES[5].is_bought:
-		TouchOfPlanetaryFortune_Button.text = "MAX"
-		TouchOfPlanetaryFortune_Button.disabled = true
-		TouchOfPlanetaryFortune_Description.add_theme_color_override("font_color", Color.DARK_GRAY)
-		TouchOfPlanetaryFortune_Description.text = "+1% of DPS to click"
-	else:
-		var cost5 = GameManager.CLICK_UPGRADES[5].base_cost
-		TouchOfPlanetaryFortune_Button.text = format_number(cost5) + " 💰"
-		TouchOfPlanetaryFortune_Button.disabled = false
-		TouchOfPlanetaryFortune_Description.text = "+1% of DPS to click"
-		TouchOfPlanetaryFortune_Description.remove_theme_color_override("font_color")
-	# 6: Touch of Alien Technology
-	if GameManager.CLICK_UPGRADES[6].is_bought:
-		TouchOfAlienTechnology_Button.text = "MAX"
-		TouchOfAlienTechnology_Button.disabled = true
-		TouchOfAlienTechnology_Description.add_theme_color_override("font_color", Color.DARK_GRAY)
-		TouchOfAlienTechnology_Description.text = "+1% of DPS to click"
-	else:
-		var cost6 = GameManager.CLICK_UPGRADES[6].base_cost
-		TouchOfAlienTechnology_Button.text = format_number(cost6) + " 💰"
-		TouchOfAlienTechnology_Button.disabled = false
-		TouchOfAlienTechnology_Description.text = "+1% of DPS to click"
-		TouchOfAlienTechnology_Description.remove_theme_color_override("font_color")
-	# 7: Galactic Gold Press
-	if GameManager.CLICK_UPGRADES[7].is_bought:
-		GalacticGoldPress_Button.text = "MAX"
-		GalacticGoldPress_Button.disabled = true
-		GalacticGoldPress_Description.add_theme_color_override("font_color", Color.DARK_GRAY)
-		GalacticGoldPress_Description.text = "+1% of DPS to click"
-	else:
-		var cost7 = GameManager.CLICK_UPGRADES[7].base_cost
-		GalacticGoldPress_Button.text = format_number(cost7) + " 💰"
-		GalacticGoldPress_Button.disabled = false
-		GalacticGoldPress_Description.text = "+1% of DPS to click"
-		GalacticGoldPress_Description.remove_theme_color_override("font_color")
-	# 8: Touch of Universal Fortune
-	if GameManager.CLICK_UPGRADES[8].is_bought:
-		TouchOfUniversalFortune_Button.text = "MAX"
-		TouchOfUniversalFortune_Button.disabled = true
-		TouchOfUniversalFortune_Description.add_theme_color_override("font_color", Color.DARK_GRAY)
-		TouchOfUniversalFortune_Description.text = "+1% of DPS to click"
-	else:
-		var cost8 = GameManager.CLICK_UPGRADES[8].base_cost
-		TouchOfUniversalFortune_Button.text = format_number(cost8) + " 💰"
-		TouchOfUniversalFortune_Button.disabled = false
-		TouchOfUniversalFortune_Description.text = "+1% of DPS to click"
-		TouchOfUniversalFortune_Description.remove_theme_color_override("font_color")
-	# 9: Finger of Time and Space
-	if GameManager.CLICK_UPGRADES[9].is_bought:
-		FingerOfTimeAndSpace_Button.text = "MAX"
-		FingerOfTimeAndSpace_Button.disabled = true
-		FingerOfTimeAndSpace_Description.add_theme_color_override("font_color", Color.DARK_GRAY)
-		FingerOfTimeAndSpace_Description.text = "+1% of DPS to click"
-	else:
-		var cost9 = GameManager.CLICK_UPGRADES[9].base_cost
-		FingerOfTimeAndSpace_Button.text = format_number(cost9) + " 💰"
-		FingerOfTimeAndSpace_Button.disabled = false
-		FingerOfTimeAndSpace_Description.text = "+1% of DPS to click"
-		FingerOfTimeAndSpace_Description.remove_theme_color_override("font_color")
+
+	# Loop through all click upgrades instead of repeating code 10x
+	var buttons = [
+		OrbitalFinger_Button, LunarTap_Button, FingerOfSpace_Button, CosmicLuckFinger_Button,
+		StellarRichesFinger_Button, TouchOfPlanetaryFortune_Button, TouchOfAlienTechnology_Button,
+		GalacticGoldPress_Button, TouchOfUniversalFortune_Button, FingerOfTimeAndSpace_Button
+	]
+	var descriptions = [
+		OrbitalFinger_Description, LunarTap_Description, FingerOfSpace_Description, CosmicLuckFinger_Description,
+		StellarRichesFinger_Description, TouchOfPlanetaryFortune_Description, TouchOfAlienTechnology_Description,
+		GalacticGoldPress_Description, TouchOfUniversalFortune_Description, FingerOfTimeAndSpace_Description
+	]
+
+	for i in range(GameManager.CLICK_UPGRADES.size()):
+		var upgrade = GameManager.CLICK_UPGRADES[i]
+		var btn = buttons[i]
+		var desc = descriptions[i]
+		
+		if upgrade.is_bought:
+			btn.text = "MAX"
+			btn.disabled = true
+			desc.add_theme_color_override("font_color", Color.DARK_GRAY)
+		else:
+			btn.text = format_number(upgrade.base_cost) + " $"
+			btn.disabled = GameManager.coins < upgrade.base_cost  # disables if not enough money
+			desc.remove_theme_color_override("font_color")
+		
+		# optional: description text (same for all)
+		desc.text = "+1% of DPS to click"
+
 	# --- TopBar ---
 	if current_currency_label:
-		current_currency_label.text = format_number(GameManager.coins) + " 💰"
-	per_secound_currency_label.text = "💎 " + str(snapped(GameManager.diamonds, 1))
+		current_currency_label.text = format_number(GameManager.coins) + " $"
+		PerSecoundCurrencyLabel.text = format_number(snapped(GameManager.coins_per_second, 0.1)) + " DPS"
+
 # ==================================================================================================
 
 # ======================================= PRZYCISKI NAWIGACYJNE ====================================
@@ -218,8 +129,8 @@ func _on_click_button_pressed() -> void:
 @export var MainMenu: String = "res://Scenes/MainMenu/main_menu.tscn"
 @export var MainScene: String = "res://Scenes/MainScene/main_scene.tscn"
 # 🟦 Przyciski UI
-@onready var menu_button: Button = $UserInterface/TopBar/MenuButton
-@onready var back_button: Button = $UserInterface/BottomBar/Back
+@onready var menu_button: Button = $UserInterface/BottomBox/MainMenuButton
+@onready var back_button: Button = $UserInterface/BottomBox/BackButton
 # 🟩 Przyciski sklepu
 @onready var passive_button: Button = $"UserInterface/Passive Upgrade/Button"
 @onready var boosts_button: Button = $"UserInterface/Boosts/Button"
@@ -261,4 +172,4 @@ const CLICK_SCENE_PATH   := "res://Scenes/ShopScene/click.tscn"
 @onready var FingerOfTimeAndSpace_Description: Label = $"UserInterface/Upgrades/Finger of Time ond Space/Description"
 #topbar
 @onready var current_currency_label: Label = $UserInterface/TopBar/CurrentCurrencyLabel
-@onready var per_secound_currency_label: Label = $UserInterface/TopBar/PerSecoundCurrencyLabel
+@onready var PerSecoundCurrencyLabel: Label = $UserInterface/TopBar/PerSecoundCurrencyLabel

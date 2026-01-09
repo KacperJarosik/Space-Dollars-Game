@@ -16,7 +16,7 @@ texture = ExtResource("2_afuqf")
 modulate = Color(0.305882, 0.156863, 0.305882, 0.568627)
 self_modulate = Color(0.273873, 0.273873, 0.273873, 1)
 position = Vector2(540.5, 1040)
-scale = Vector2(1003, 949.99994)
+scale = Vector2(1003, 950)
 texture = SubResource("PlaceholderTexture2D_cwbm6")
 
 [node name="UserInterface" type="CanvasLayer" parent="."]

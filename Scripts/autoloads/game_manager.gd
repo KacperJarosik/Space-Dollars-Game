@@ -41,9 +41,8 @@ var CLICK_UPGRADES := [
 @export var coins: float = 0.0
 @export var diamonds: float = 1
 @export var coins_per_click: float = 1.0
-@export var coins_per_second: float = coins_per_click / 10
+@export var coins_per_second: float = coins_per_click
 @export var last_running_time: int = 0
-
 
 #
 const BUILDING_COST_MULTIPLIER := 1.07
@@ -176,7 +175,7 @@ func get_bought_click_upgrades_count() -> int:
 func get_building_cost(index: int) -> float:
 	var base = BUILDINGS[index].base_cost
 	var owned = buildings_owned[index]
-	return ceil(base * pow(BUILDING_COST_MULTIPLIER, owned))
+	return ceil(base * pow(BUILDING_COST_MULTIPLIER, BUILDINGS[index].level))
 
 func buy_building(index: int) -> void:
 	var cost = get_building_cost(index)
@@ -192,11 +191,11 @@ func buy_building(index: int) -> void:
 	print("Bought: ", BUILDINGS[index].name, " | Total owned: ", buildings_owned[index])
 
 func _update_total_dps() -> void:
-	var total := coins_per_click * permament_money_x2 / 10.0 # ZMIANA LOGIKI 1/10 klika to passive coins
+	var total := coins_per_click * permament_money_x2
 	if is_money_x2_active:
-		total = coins_per_click * 2.0 / 10.0
+		total = coins_per_click * 2.0
 	else:
-		total = coins_per_click * permament_money_x2 / 10.0
+		total = coins_per_click * permament_money_x2
 	#for i in range(BUILDINGS.size()):
 		#total += buildings_owned[i] * BUILDINGS[i].base_dps
 	

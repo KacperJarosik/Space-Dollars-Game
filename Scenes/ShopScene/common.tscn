@@ -1,9 +1,27 @@
-[gd_scene load_steps=4 format=3 uid="uid://dhdjdijw1f7xt"]
+[gd_scene load_steps=20 format=3 uid="uid://dhdjdijw1f7xt"]
 
 [ext_resource type="Script" uid="uid://cgveesoq5vl5r" path="res://Scripts/ShopScene/passive_scene.gd" id="1_3f6om"]
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_gb81i"]
+[ext_resource type="Theme" uid="uid://cnpcpon0nlqcq" path="res://Themes/button_themes.tres" id="3_v1s7m"]
+[ext_resource type="Texture2D" uid="uid://b0rxndtrqyn1p" path="res://Assets/Icons/menu.png" id="4_7wwej"]
+[ext_resource type="Theme" uid="uid://7eh2vwqkp35w" path="res://Themes/diamond_button.tres" id="4_pfk4v"]
+[ext_resource type="Texture2D" uid="uid://ybx5wpm24snp" path="res://Assets/Icons/arrow_back.png" id="5_pfk4v"]
+[ext_resource type="Texture2D" uid="uid://bcxj7p6ngqwnk" path="res://Assets/Icons/diamond_add.png" id="6_evyp3"]
+[ext_resource type="Texture2D" uid="uid://cekq04tfkfwtb" path="res://Assets/Icons/building icons/satellite-svgrepo-com.png" id="8_rqhud"]
+[ext_resource type="Texture2D" uid="uid://3k07hi4grv36" path="res://Assets/Icons/building icons/comet.png" id="9_ywri6"]
+[ext_resource type="Texture2D" uid="uid://c10ocib0ockul" path="res://Assets/Icons/building icons/ufo-spaceship-svgrepo-com.png" id="10_wg4dd"]
+[ext_resource type="Texture2D" uid="uid://1p2g0ms8tq7e" path="res://Assets/Icons/building icons/spaceship-svgrepo-com.png" id="11_6e11i"]
+[ext_resource type="Texture2D" uid="uid://bqvol63bbhvp6" path="res://Assets/Icons/building icons/alien-svgrepo-com.png" id="12_kswiq"]
+[ext_resource type="Texture2D" uid="uid://bdphpqvxvx52l" path="res://Assets/Icons/building icons/planet-earth-svgrepo-com.png" id="13_j1ix6"]
+[ext_resource type="Texture2D" uid="uid://38vgse2o6r7a" path="res://Assets/Icons/building icons/space-svgrepo-com.png" id="14_6uft7"]
+[ext_resource type="Texture2D" uid="uid://b7quobxf0ee6l" path="res://Assets/Icons/building icons/galaxy-svgrepo-com.png" id="15_dacf8"]
+[ext_resource type="Texture2D" uid="uid://dif4ui4dmx08v" path="res://Assets/Icons/building icons/infinity-svgrepo-com.png" id="16_hhbdg"]
+[ext_resource type="Texture2D" uid="uid://dlrfnsqwpauin" path="res://Assets/Icons/building icons/moon.png" id="17_x45ot"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cwbm6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ixwtu"]
+size = Vector2(116.5, 105)
 
 [node name="ShopClickScene" type="Node2D"]
 script = ExtResource("1_3f6om")
@@ -15,8 +33,8 @@ texture = ExtResource("2_gb81i")
 [node name="Background2" type="Sprite2D" parent="."]
 modulate = Color(0.305882, 0.156863, 0.305882, 0.568627)
 self_modulate = Color(0.273873, 0.273873, 0.273873, 1)
-position = Vector2(540.5, 1063.5)
-scale = Vector2(1003, 1715)
+position = Vector2(540.5, 1134)
+scale = Vector2(1003, 1856)
 texture = SubResource("PlaceholderTexture2D_cwbm6")
 
 [node name="UserInterface" type="CanvasLayer" parent="."]
@@ -34,13 +52,12 @@ offset_bottom = 40.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Satelite"]
 layout_mode = 0
-offset_left = 73.0
-offset_top = 452.0
-offset_right = 1016.0
-offset_bottom = 510.0
+offset_left = 175.0
+offset_top = 490.0
+offset_right = 875.0
+offset_bottom = 548.0
 theme_override_font_sizes/font_size = 35
 text = "Satelite"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Satelite"]
 layout_mode = 1
@@ -49,9 +66,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 69.0
-offset_top = 476.0
-offset_right = 369.0
-offset_bottom = 553.0
+offset_top = 514.0
+offset_right = 966.0
+offset_bottom = 591.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -60,33 +77,34 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_v1s7m")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Satelite"]
 layout_mode = 0
-offset_left = 449.0
-offset_top = 518.0
-offset_right = 1048.0
-offset_bottom = 592.0
+offset_left = 175.0
+offset_top = 553.0
+offset_right = 677.0
+offset_bottom = 627.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Comet" type="Control" parent="UserInterface/Upgrades"]
+layout_mode = 3
 anchors_preset = 0
-offset_top = 83.0
+offset_top = 153.0
 offset_right = 40.0
-offset_bottom = 123.0
+offset_bottom = 193.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Comet"]
 layout_mode = 0
-offset_left = 73.0
-offset_top = 509.0
-offset_right = 1016.0
-offset_bottom = 567.0
+offset_left = 175.0
+offset_top = 490.0
+offset_right = 875.0
+offset_bottom = 548.0
 theme_override_font_sizes/font_size = 35
 text = "Comet"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Comet"]
 layout_mode = 1
@@ -95,9 +113,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 69.0
-offset_top = 533.0
-offset_right = 369.0
-offset_bottom = 610.0
+offset_top = 514.0
+offset_right = 966.0
+offset_bottom = 591.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -106,32 +124,34 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_v1s7m")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Comet"]
 layout_mode = 0
-offset_left = 449.0
-offset_top = 575.0
-offset_right = 1048.0
-offset_bottom = 649.0
+offset_left = 175.0
+offset_top = 556.0
+offset_right = 774.0
+offset_bottom = 630.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Spaceship" type="Control" parent="UserInterface/Upgrades"]
+layout_mode = 3
 anchors_preset = 0
+offset_top = 80.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 120.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Spaceship"]
 layout_mode = 0
-offset_left = 70.0
-offset_top = 734.0
-offset_right = 1013.0
-offset_bottom = 792.0
+offset_left = 175.0
+offset_top = 718.0
+offset_right = 875.0
+offset_bottom = 776.0
 theme_override_font_sizes/font_size = 35
 text = "Spaceship"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Spaceship"]
 layout_mode = 1
@@ -139,10 +159,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 66.0
-offset_top = 758.0
-offset_right = 366.0
-offset_bottom = 835.0
+offset_left = 69.0
+offset_top = 742.0
+offset_right = 966.0
+offset_bottom = 819.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -151,32 +171,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_v1s7m")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Spaceship"]
 layout_mode = 0
-offset_left = 446.0
-offset_top = 800.0
-offset_right = 1045.0
-offset_bottom = 874.0
+offset_left = 175.0
+offset_top = 784.0
+offset_right = 774.0
+offset_bottom = 858.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Space Station" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
+offset_top = 90.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 130.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Space Station"]
 layout_mode = 0
-offset_left = 72.0
-offset_top = 878.0
-offset_right = 1015.0
-offset_bottom = 936.0
+offset_left = 175.0
+offset_top = 862.0
+offset_right = 875.0
+offset_bottom = 920.0
 theme_override_font_sizes/font_size = 35
 text = "Space Station"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Space Station"]
 layout_mode = 1
@@ -184,10 +205,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 68.0
-offset_top = 902.0
-offset_right = 368.0
-offset_bottom = 979.0
+offset_left = 69.0
+offset_top = 886.0
+offset_right = 966.0
+offset_bottom = 963.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -196,32 +217,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_v1s7m")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Space Station"]
 layout_mode = 0
-offset_left = 448.0
-offset_top = 944.0
-offset_right = 1047.0
-offset_bottom = 1018.0
+offset_left = 175.0
+offset_top = 928.0
+offset_right = 774.0
+offset_bottom = 1002.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Moon" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
+offset_top = 100.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 140.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Moon"]
 layout_mode = 0
-offset_left = 70.0
-offset_top = 1023.0
-offset_right = 1013.0
-offset_bottom = 1081.0
+offset_left = 175.0
+offset_top = 1007.0
+offset_right = 875.0
+offset_bottom = 1065.0
 theme_override_font_sizes/font_size = 35
 text = "Moon"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Moon"]
 layout_mode = 1
@@ -230,9 +252,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 66.0
-offset_top = 1047.0
-offset_right = 366.0
-offset_bottom = 1124.0
+offset_top = 1031.0
+offset_right = 963.0
+offset_bottom = 1108.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -241,32 +263,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_v1s7m")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Moon"]
 layout_mode = 0
-offset_left = 446.0
-offset_top = 1089.0
-offset_right = 1045.0
-offset_bottom = 1163.0
+offset_left = 175.0
+offset_top = 1073.0
+offset_right = 774.0
+offset_bottom = 1147.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Alien" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
+offset_top = 110.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 150.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Alien"]
 layout_mode = 0
-offset_left = 73.0
-offset_top = 1168.0
-offset_right = 1016.0
-offset_bottom = 1226.0
+offset_left = 175.0
+offset_top = 1152.0
+offset_right = 875.0
+offset_bottom = 1210.0
 theme_override_font_sizes/font_size = 35
 text = "Alien"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Alien"]
 layout_mode = 1
@@ -275,9 +298,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 69.0
-offset_top = 1192.0
-offset_right = 369.0
-offset_bottom = 1269.0
+offset_top = 1176.0
+offset_right = 966.0
+offset_bottom = 1253.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -286,32 +309,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_v1s7m")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Alien"]
 layout_mode = 0
-offset_left = 449.0
-offset_top = 1234.0
-offset_right = 1048.0
-offset_bottom = 1308.0
+offset_left = 175.0
+offset_top = 1218.0
+offset_right = 774.0
+offset_bottom = 1292.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Planet" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
+offset_top = 120.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 160.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Planet"]
 layout_mode = 0
-offset_left = 71.0
-offset_top = 1311.0
-offset_right = 1014.0
-offset_bottom = 1369.0
+offset_left = 175.0
+offset_top = 1295.0
+offset_right = 875.0
+offset_bottom = 1353.0
 theme_override_font_sizes/font_size = 35
 text = "Planet"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Planet"]
 layout_mode = 1
@@ -320,9 +344,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 67.0
-offset_top = 1335.0
-offset_right = 367.0
-offset_bottom = 1412.0
+offset_top = 1319.0
+offset_right = 964.0
+offset_bottom = 1396.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -331,32 +355,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_v1s7m")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Planet"]
 layout_mode = 0
-offset_left = 447.0
-offset_top = 1377.0
-offset_right = 1046.0
-offset_bottom = 1451.0
+offset_left = 175.0
+offset_top = 1361.0
+offset_right = 774.0
+offset_bottom = 1435.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Star" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
+offset_top = 130.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 170.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Star"]
 layout_mode = 0
-offset_left = 71.0
-offset_top = 1452.0
-offset_right = 1014.0
-offset_bottom = 1510.0
+offset_left = 175.0
+offset_top = 1436.0
+offset_right = 875.0
+offset_bottom = 1494.0
 theme_override_font_sizes/font_size = 35
 text = "Star"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Star"]
 layout_mode = 1
@@ -365,9 +390,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 67.0
-offset_top = 1476.0
-offset_right = 367.0
-offset_bottom = 1553.0
+offset_top = 1460.0
+offset_right = 964.0
+offset_bottom = 1537.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -376,32 +401,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_v1s7m")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Star"]
 layout_mode = 0
-offset_left = 447.0
-offset_top = 1518.0
-offset_right = 1046.0
-offset_bottom = 1592.0
+offset_left = 175.0
+offset_top = 1502.0
+offset_right = 774.0
+offset_bottom = 1576.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Galaxy" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
+offset_top = 140.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 180.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Galaxy"]
 layout_mode = 0
-offset_left = 70.0
-offset_top = 1592.0
-offset_right = 1013.0
-offset_bottom = 1650.0
+offset_left = 175.0
+offset_top = 1576.0
+offset_right = 875.0
+offset_bottom = 1634.0
 theme_override_font_sizes/font_size = 35
 text = "Galaxy"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Galaxy"]
 layout_mode = 1
@@ -410,9 +436,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 66.0
-offset_top = 1616.0
-offset_right = 366.0
-offset_bottom = 1693.0
+offset_top = 1600.0
+offset_right = 963.0
+offset_bottom = 1677.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -421,32 +447,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_v1s7m")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Galaxy"]
 layout_mode = 0
-offset_left = 446.0
-offset_top = 1658.0
-offset_right = 1045.0
-offset_bottom = 1732.0
+offset_left = 175.0
+offset_top = 1642.0
+offset_right = 774.0
+offset_bottom = 1716.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Universe" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
+offset_top = 150.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 190.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Universe"]
 layout_mode = 0
-offset_left = 72.0
-offset_top = 1735.0
-offset_right = 1015.0
-offset_bottom = 1793.0
+offset_left = 175.0
+offset_top = 1719.0
+offset_right = 875.0
+offset_bottom = 1777.0
 theme_override_font_sizes/font_size = 35
-text = "Universe"
-horizontal_alignment = 1
+text = "Multiverse"
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Universe"]
 layout_mode = 1
@@ -455,9 +482,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 68.0
-offset_top = 1759.0
-offset_right = 368.0
-offset_bottom = 1836.0
+offset_top = 1743.0
+offset_right = 965.0
+offset_bottom = 1820.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -466,25 +493,26 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_v1s7m")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Universe"]
 layout_mode = 0
-offset_left = 448.0
-offset_top = 1801.0
-offset_right = 1047.0
-offset_bottom = 1875.0
+offset_left = 175.0
+offset_top = 1785.0
+offset_right = 774.0
+offset_bottom = 1859.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="TopBar" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 40.0
-offset_top = 40.0
+offset_left = 63.0
+offset_top = 76.0
 offset_right = -40.0
-offset_bottom = 157.0
+offset_bottom = 193.0
 grow_horizontal = 2
 theme_override_constants/separation = 20
 alignment = 1
@@ -494,6 +522,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
 theme_override_font_sizes/font_size = 64
+text = "M500100900$"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -502,14 +531,9 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
 theme_override_font_sizes/font_size = 64
+text = "102.5k DPS"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="MenuButton" type="Button" parent="UserInterface/TopBar"]
-custom_minimum_size = Vector2(117, 117)
-layout_mode = 2
-size_flags_stretch_ratio = 0.2
-text = "Menu"
 
 [node name="Click Upgrade" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 12
@@ -527,6 +551,7 @@ alignment = 2
 [node name="Button" type="Button" parent="UserInterface/Click Upgrade"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+theme = ExtResource("3_v1s7m")
 theme_override_font_sizes/font_size = 50
 text = "CLICK 
 UPGRADES"
@@ -547,6 +572,7 @@ alignment = 2
 [node name="Button" type="Button" parent="UserInterface/Passive Upgrade"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+theme = ExtResource("3_v1s7m")
 theme_override_font_sizes/font_size = 50
 text = "COMMON
 UPGRADES"
@@ -567,23 +593,9 @@ alignment = 2
 [node name="Button" type="Button" parent="UserInterface/Boosts"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+theme = ExtResource("4_pfk4v")
 theme_override_font_sizes/font_size = 50
 text = "BOOSTS"
-
-[node name="BottomBar" type="HBoxContainer" parent="UserInterface"]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -117.0
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
-
-[node name="Back" type="Button" parent="UserInterface/BottomBar"]
-custom_minimum_size = Vector2(117, 117)
-layout_mode = 2
-text = "Back"
 
 [node name="Labels" type="Control" parent="UserInterface"]
 layout_mode = 3
@@ -599,3 +611,124 @@ offset_left = -271.5
 offset_top = -260.0
 offset_right = -231.5
 offset_bottom = -237.0
+
+[node name="BottomBox" type="HBoxContainer" parent="UserInterface"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -238.0
+offset_right = 1028.0
+offset_bottom = -50.0
+grow_vertical = 0
+size_flags_horizontal = 3
+theme = ExtResource("3_v1s7m")
+theme_override_constants/separation = 40
+alignment = 2
+
+[node name="MainMenuButton" type="Button" parent="UserInterface/BottomBox"]
+custom_minimum_size = Vector2(150, 117)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+theme = ExtResource("3_v1s7m")
+
+[node name="Menu" type="Sprite2D" parent="UserInterface/BottomBox/MainMenuButton"]
+position = Vector2(81, 96)
+texture = ExtResource("4_7wwej")
+
+[node name="BackButton" type="Button" parent="UserInterface/BottomBox"]
+custom_minimum_size = Vector2(400, 117)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_v1s7m")
+theme_override_font_sizes/font_size = 60
+text = "BACK   "
+alignment = 2
+
+[node name="Back" type="Sprite2D" parent="UserInterface/BottomBox/BackButton"]
+position = Vector2(95, 97)
+texture = ExtResource("5_pfk4v")
+
+[node name="PremiumCurrencyBox" type="HBoxContainer" parent="UserInterface/BottomBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/BottomBox/PremiumCurrencyBox"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.5
+texture = ExtResource("6_evyp3")
+
+[node name="CurrentPremiumCurrencyLabel" type="Label" parent="UserInterface/BottomBox/PremiumCurrencyBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+theme_override_font_sizes/font_size = 64
+text = "1000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="UserInterface/BottomBox/PremiumCurrencyBox"]
+position = Vector2(85, 93)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/BottomBox/PremiumCurrencyBox/Area2D"]
+position = Vector2(-2.25, 1.5)
+shape = SubResource("RectangleShape2D_ixwtu")
+
+[node name="ButtonCheckTimer" type="Timer" parent="."]
+wait_time = 0.2
+
+[node name="Satellite-svgrepo-com" type="Sprite2D" parent="."]
+position = Vector2(109, 549)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("8_rqhud")
+
+[node name="Comet" type="Sprite2D" parent="."]
+position = Vector2(107, 713)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("9_ywri6")
+
+[node name="Ufo-spaceship-svgrepo-com" type="Sprite2D" parent="."]
+position = Vector2(108, 865)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("10_wg4dd")
+
+[node name="Spaceship-svgrepo-com" type="Sprite2D" parent="."]
+position = Vector2(108, 1010)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("11_6e11i")
+
+[node name="Alien-svgrepo-com" type="Sprite2D" parent="."]
+position = Vector2(111, 1323)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("12_kswiq")
+
+[node name="Planet-earth-svgrepo-com" type="Sprite2D" parent="."]
+position = Vector2(109, 1473)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("13_j1ix6")
+
+[node name="Space-svgrepo-com" type="Sprite2D" parent="."]
+position = Vector2(106, 1629)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("14_6uft7")
+
+[node name="Galaxy-svgrepo-com" type="Sprite2D" parent="."]
+position = Vector2(110, 1777)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("15_dacf8")
+
+[node name="Infinity-svgrepo-com" type="Sprite2D" parent="."]
+position = Vector2(110, 1933)
+texture = ExtResource("16_hhbdg")
+
+[node name="Moon" type="Sprite2D" parent="."]
+position = Vector2(109, 1175)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("17_x45ot")

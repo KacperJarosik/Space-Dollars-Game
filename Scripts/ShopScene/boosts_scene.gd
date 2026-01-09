@@ -6,8 +6,8 @@ extends Node2D
 @onready var GameManager = get_node("/root/GameManager")
 
 # 🟦 Przyciski UI
-@onready var menu_button: Button = $UserInterface/TopBar/MenuButton
-@onready var back_button: Button = $UserInterface/BottomBar/Back
+@onready var menu_button: Button = $UserInterface/BottomBox/MainMenuButton
+@onready var back_button: Button = $UserInterface/BottomBox/BackButton
 
 # 🟩 Przyciski sklepu
 @onready var passive_button: Button = $"UserInterface/Passive Upgrade/Button"
@@ -31,12 +31,12 @@ func _ready() -> void:
 	# Połączenia przycisków nawigacyjnych
 	menu_button.pressed.connect(_on_menu_button_pressed)
 	back_button.pressed.connect(_on_back_button_pressed)
-
+	
 	# Połączenia przycisków sklepu
 	passive_button.pressed.connect(_on_passive_button_pressed)
 	boosts_button.pressed.connect(_on_boosts_button_pressed)
 	click_button.pressed.connect(_on_click_button_pressed)
-	
+	boosts_button.disabled = true
 	x2money_timeout.pressed.connect(GameManager.activate_money_x2)
 	x2money_permament.pressed.connect(_permament_money_x2)
 
@@ -65,8 +65,8 @@ func _update_user_interface() -> void:
 		return
 	# --- TopBar ---
 	if current_currency_label:
-		current_currency_label.text = format_number(GameManager.coins) + " 💰"
-		per_secound_currency_label.text = "💎 " + str(snapped(GameManager.diamonds, 1))
+		current_currency_label.text = format_number(GameManager.coins) + " $"
+		per_secound_currency_label.text = format_number(snapped(GameManager.coins_per_second, 0.1)) + " DPS"
 	if GameManager.permament_money_x2 == 2:
 		x2money_timeout.disabled = true
 		x2money_permament.disabled = true

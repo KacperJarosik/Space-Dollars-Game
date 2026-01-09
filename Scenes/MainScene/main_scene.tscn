@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://mby6og8vfgch"]
+[gd_scene load_steps=20 format=3 uid="uid://mby6og8vfgch"]
 
 [ext_resource type="Script" uid="uid://dgmdw80sbwrve" path="res://Scripts/MainScene/main_scene.gd" id="1_5uucd"]
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_cl5dl"]
@@ -8,60 +8,37 @@
 [ext_resource type="AudioStream" uid="uid://c7ppdgyt1ycw7" path="res://Assets/sfx/planet_click.ogg" id="6_nrq7t"]
 [ext_resource type="FontFile" uid="uid://uqtd7ojqrqxg" path="res://Assets/Font/OpenSans-Bold.ttf" id="6_o5mbl"]
 [ext_resource type="Texture2D" uid="uid://gqjfxeluai7g" path="res://Assets/moons/earth_ani.png" id="8_o5mbl"]
-[ext_resource type="Texture2D" uid="uid://c7pxfqmoty8fh" path="res://Assets/Other/chmura1.png" id="10_lfe86"]
+[ext_resource type="Shader" uid="uid://djyupautawbqp" path="res://Shaders/ripple_moon.gdshader" id="8_wva8g"]
 [ext_resource type="Texture2D" uid="uid://bcxj7p6ngqwnk" path="res://Assets/Icons/diamond_add.png" id="10_ur5xe"]
 [ext_resource type="Texture2D" uid="uid://bjo8i6v4kbuwj" path="res://Assets/event/money-bag.png" id="11_g0qex"]
-[ext_resource type="Texture2D" uid="uid://oolcucvw8xvd" path="res://Assets/Other/chmura2.png" id="11_wva8g"]
 [ext_resource type="Texture2D" uid="uid://dtqyf3rsj6xl5" path="res://Assets/event/creatura_cropped.png" id="12_ffvks"]
-[ext_resource type="Texture2D" uid="uid://b46c5cwkt8xw2" path="res://Assets/Other/chmura3.png" id="12_wiaoj"]
 [ext_resource type="Texture2D" uid="uid://dv08d5da3wwa4" path="res://Assets/Icons/watch_ad.png" id="16_wva8g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lfe86"]
 size = Vector2(116.5, 105)
 
-[sub_resource type="Shader" id="Shader_wva8g"]
-code = "shader_type canvas_item;
-
-uniform bool click_active = false;
-uniform vec2 click_pos = vec2(0.0);
-uniform float radius = 0.001;
-uniform vec4 circle_color = vec4(1.0, 0.0, 0.0, 1.0);
-
-void fragment() {
-    vec4 tex = texture(TEXTURE, UV);
-    if (!click_active) {
-        COLOR = tex;
-    }
-    float dist = distance(UV, click_pos);
-    float mask = smoothstep(radius, radius - 0.02, dist);
-    COLOR = mix(tex, circle_color, mask);
-}
-"
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nrq7t"]
-shader = SubResource("Shader_wva8g")
-shader_parameter/click_active = false
-shader_parameter/click_pos = Vector2(-1, -1)
-shader_parameter/radius = 0.0
-shader_parameter/circle_color = Vector4(1, 0, 0, 1)
+shader = ExtResource("8_wva8g")
+shader_parameter/wave_count = 12.0
+shader_parameter/speed = 6.0
+shader_parameter/height = 0.006
+shader_parameter/ripple_center = Vector2(0.5, 0.5)
+shader_parameter/ripple_time = -1.0
+shader_parameter/duration = 0.6
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ur5xe"]
-atlas = ExtResource("8_o5mbl")
-region = Rect2(0, 0, 1006, 1006)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_8i8k4"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_wva8g"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ur5xe")
+"texture": ExtResource("8_o5mbl")
 }],
 "loop": true,
 "name": &"default",
-"speed": 8.0
+"speed": 5.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_45hee"]
-radius = 534.008
+radius = 515.141
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wva8g"]
 size = Vector2(226, 168)
@@ -102,7 +79,7 @@ size_flags_stretch_ratio = 0.2
 theme = ExtResource("3_45hee")
 
 [node name="Menu" type="Sprite2D" parent="UserInterface/BottomBox/MainMenuButton"]
-position = Vector2(75, 96)
+position = Vector2(81, 96)
 texture = ExtResource("5_1nixv")
 
 [node name="ShopButton" type="Button" parent="UserInterface/BottomBox"]
@@ -179,34 +156,20 @@ vertical_alignment = 1
 [node name="GameTimer" type="Timer" parent="UserInterface"]
 
 [node name="Moon" type="Node2D" parent="UserInterface"]
-position = Vector2(516, 1935)
+position = Vector2(516, 1969)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UserInterface/Moon"]
+[node name="Padding" type="Node2D" parent="UserInterface/Moon"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UserInterface/Moon/Padding"]
 material = SubResource("ShaderMaterial_nrq7t")
-position = Vector2(24, -433)
-sprite_frames = SubResource("SpriteFrames_8i8k4")
-frame_progress = 0.420724
+position = Vector2(21, -447)
+sprite_frames = SubResource("SpriteFrames_wva8g")
 
-[node name="Area2D" type="Area2D" parent="UserInterface/Moon/AnimatedSprite2D"]
+[node name="Area2D" type="Area2D" parent="UserInterface/Moon/Padding/AnimatedSprite2D"]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/Moon/AnimatedSprite2D/Area2D"]
-position = Vector2(2, 0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/Moon/Padding/AnimatedSprite2D/Area2D"]
+position = Vector2(0, -3.04934)
 shape = SubResource("CircleShape2D_45hee")
-
-[node name="Chmura1" type="Sprite2D" parent="UserInterface/Moon/AnimatedSprite2D"]
-position = Vector2(234, 369)
-scale = Vector2(3.69915, 3.69916)
-texture = ExtResource("10_lfe86")
-
-[node name="Chmura2" type="Sprite2D" parent="UserInterface/Moon/AnimatedSprite2D"]
-position = Vector2(-260, 283)
-scale = Vector2(2.52326, 2.52326)
-texture = ExtResource("11_wva8g")
-
-[node name="Chmura3" type="Sprite2D" parent="UserInterface/Moon/AnimatedSprite2D"]
-position = Vector2(350, -372)
-scale = Vector2(5.71739, 5.71739)
-texture = ExtResource("12_wiaoj")
 
 [node name="Ad" type="Node2D" parent="UserInterface"]
 position = Vector2(967, 110)
@@ -228,12 +191,12 @@ shape = SubResource("RectangleShape2D_wva8g")
 stream = SubResource("AudioStreamRandomizer_1nixv")
 
 [node name="Money-bag" type="Sprite2D" parent="."]
-position = Vector2(553, 301)
+position = Vector2(553, 292)
 scale = Vector2(0.312583, 0.321756)
 texture = ExtResource("11_g0qex")
 
 [node name="CreaturaCropped" type="Sprite2D" parent="."]
-position = Vector2(204, 851)
+position = Vector2(204, 872)
 rotation = 0.198968
 scale = Vector2(0.36702, 0.36702)
 texture = ExtResource("12_ffvks")

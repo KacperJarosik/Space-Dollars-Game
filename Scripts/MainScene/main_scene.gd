@@ -6,8 +6,8 @@ extends Node2D
 @onready var   AdArea2D : Area2D   = $UserInterface/Ad/Sprite2D/Area2D
 @onready var   AdSprite : Sprite2D = $UserInterface/Ad/Sprite2D
 
-@onready var MoonArea2D : Area2D           = $UserInterface/Moon/AnimatedSprite2D/Area2D
-@onready var MoonSprite : AnimatedSprite2D = $UserInterface/Moon/AnimatedSprite2D
+@onready var MoonArea2D : Area2D           = $UserInterface/Moon/Padding/AnimatedSprite2D/Area2D
+@onready var MoonSprite : AnimatedSprite2D = $UserInterface/Moon/Padding/AnimatedSprite2D
 
 @onready var        CurrentCurrencyLabel : Label = $UserInterface/CurrentCurrencyLabel
 @onready var CurrentPremiumCurrencyLabel : Label = $UserInterface/BottomBox/PremiumCurrencyBox/CurrentPremiumCurrencyLabel
@@ -65,7 +65,7 @@ func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
 
 		AudioManager.play_planet_clicked()
 		
-		_emit_click_circle(event.position)
+		trigger_ripple(get_viewport().get_mouse_position())
 
 		if GameManager:
 			GameManager._add_coins(GameManager.coins_per_click * (1 +0.01*GameManager.get_bought_click_upgrades_count()) * GameManager.permament_money_x2)
@@ -73,11 +73,11 @@ func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
 		can_click = false
 		click_timer.start()
 
-func _emit_click_circle(screen_pos: Vector2) -> void:
+func trigger_ripple(screen_pos: Vector2) -> void:
 	var mat := MoonSprite.material as ShaderMaterial
 	if mat == null:
 		return
-	var local = MoonSprite.to_local(screen_pos)
+
 	var tex := MoonSprite.sprite_frames.get_frame_texture(
 		MoonSprite.animation,
 		MoonSprite.frame
@@ -86,23 +86,20 @@ func _emit_click_circle(screen_pos: Vector2) -> void:
 	if tex == null:
 		return
 		
-	var size = tex.get_size()
+	var local_pos = MoonSprite.to_local(screen_pos)
+
+	var size := tex.get_size()
 	if MoonSprite.centered:
-		local += size / 2.0
-		
-	local.x = clamp(local.x, 0, size.x)
-	local.y = clamp(local.y, 0, size.y)
+		local_pos += size * 0.5
+
+	local_pos.x = clamp(local_pos.x, 0.0, size.x)
+	local_pos.y = clamp(local_pos.y, 0.0, size.y)
+
+	var uv : Vector2 = local_pos / size
+
+	mat.set_shader_parameter("ripple_center", uv)
+	mat.set_shader_parameter("ripple_time", Time.get_ticks_msec() / 1000.0)
 	
-	var uv = local / size
-	mat.set_shader_parameter("click_pos", uv)
-	mat.set_shader_parameter("click_active", true)
-	mat.set_shader_parameter("radius", 0.5)
-
-	var t = create_tween()
-	t.tween_property(mat, "shader_parameter/radius", 0.5, 0.25)
-	t.tween_property(mat, "shader_parameter/radius", 0.0, 0.5)
-	t.tween_callback(_hide_click_circle)
-
 func _hide_click_circle():
 	var mat := MoonSprite.material as ShaderMaterial
 	if mat:

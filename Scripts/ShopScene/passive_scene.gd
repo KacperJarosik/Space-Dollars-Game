@@ -3,7 +3,32 @@ extends Node2D
 
 func _ready() -> void:
 	print("✅ Shop scene initialized.")
+	
+	building_buttons = [
+		Satelite_Button,
+		Comet_Button,
+		Spaceship_Button,
+		SpaceStation_Button,
+		Moon_Button,
+		Alien_Button,
+		Planet_Button,
+		Star_Button,
+		Galaxy_Button,
+		Universe_Button
+	]
 
+	building_descriptions = [
+		Satelite_Description,
+		Comet_Description,
+		Spaceship_Description,
+		SpaceStation_Description,
+		Moon_Description,
+		Alien_Description,
+		Planet_Description,
+		Star_Description,
+		Galaxy_Description,
+		Universe_Description
+	]
 	# Połączenia przycisków nawigacyjnych
 	menu_button.pressed.connect(_on_menu_button_pressed)
 	back_button.pressed.connect(_on_back_button_pressed)
@@ -25,17 +50,25 @@ func _ready() -> void:
 	Star_Button.pressed.connect(_upgrade.bind(7))
 	Galaxy_Button.pressed.connect(_upgrade.bind(8))
 	Universe_Button.pressed.connect(_upgrade.bind(9))
+	
+	ButtonCheckTimer.timeout.connect(_update_buttons_state)
+	ButtonCheckTimer.wait_time = 0.5
+	ButtonCheckTimer.one_shot = false
+	ButtonCheckTimer.start()
+	_update_buttons_state()
 
 func _process(_delta: float) -> void:
 	_update_user_interface()
 	
 func _upgrade(value: int) -> void:
-	var cost = GameManager.BUILDINGS[value].base_cost * (1 + GameManager.BUILDINGS[value].level * GameManager.BUILDING_COST_MULTIPLIER)
+	var cost = GameManager.BUILDINGS[value].base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, GameManager.BUILDINGS[value].level)
 	if cost < GameManager.coins:
 		GameManager.coins -= cost
 		GameManager.BUILDINGS[value].level += 1
 		GameManager.coins_per_click += GameManager.BUILDINGS[value].base_dps
 		GameManager._update_total_dps()
+		_update_user_interface()
+		_update_buttons_state()
 	return
 # ================================== AKTUALIZACJA UI ===============================================
 func format_number(value: float) -> String:
@@ -50,63 +83,32 @@ func format_number(value: float) -> String:
 	# Dla dużych liczb (z literkami) pokazujemy dwa miejsca po przecinku (np. 1.25M)
 	return str(snapped(value, 0.01)) + suffixes[suffix_index]
 
+func _update_buttons_state():
+	for i in range(GameManager.BUILDINGS.size()):
+		var b = GameManager.BUILDINGS[i]
+		var cost = b.base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, b.level)
+		building_buttons[i].disabled = GameManager.coins < cost
+
+func update_buildings_ui():
+	for i in range(GameManager.BUILDINGS.size()):
+		var b = GameManager.BUILDINGS[i]
+		var owned = GameManager.buildings_owned[i]
+		
+		var cost = b.base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, b.level)
+		var total_dps = b.base_dps * owned
+
+		building_buttons[i].text = format_number(cost) + " $"
+		building_descriptions[i].text = "Lvl " + str(b.level) + "  " + format_number(b.base_dps) + " $/sec"
+		
+
 func _update_user_interface() -> void:
 	if not GameManager:
 		return
-	# 0: Satellite
-	var sat_cost = GameManager.BUILDINGS[0].base_cost * (1 + GameManager.BUILDINGS[0].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var sat_dps = GameManager.BUILDINGS[0].base_dps
-	Satelite_Button.text = format_number(sat_cost) + " 💰"
-	Satelite_Description.text = format_number(sat_dps) + " 💰   " + "0.01 💰/sec"
-	# 1: Comet
-	var comet_cost = GameManager.BUILDINGS[1].base_cost * (1 + GameManager.BUILDINGS[1].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var comet_dps = GameManager.BUILDINGS[1].base_dps
-	Comet_Button.text = format_number(comet_cost) + " 💰"
-	Comet_Description.text = format_number(comet_dps) + " 💰   " + format_number(comet_dps/10) + " 💰/sec"
-	# 2: Spaceship
-	var ship_cost = GameManager.BUILDINGS[2].base_cost * (1 + GameManager.BUILDINGS[2].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var ship_dps = GameManager.BUILDINGS[2].base_dps
-	Spaceship_Button.text = format_number(ship_cost) + " 💰"
-	Spaceship_Description.text = format_number(ship_dps) + " 💰   " + format_number(ship_dps/10) + " 💰/sec"
-	# 3: Space Station
-	var station_cost = GameManager.BUILDINGS[3].base_cost * (1 + GameManager.BUILDINGS[3].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var station_dps = GameManager.BUILDINGS[3].base_dps
-	SpaceStation_Button.text = format_number(station_cost) + " 💰"
-	SpaceStation_Description.text = format_number(station_dps) + " 💰   " + format_number(station_dps/10) + " 💰/sec"
-	# 4: Moon
-	var moon_cost = GameManager.BUILDINGS[4].base_cost * (1 + GameManager.BUILDINGS[4].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var moon_dps = GameManager.BUILDINGS[4].base_dps
-	Moon_Button.text = format_number(moon_cost) + " 💰"
-	Moon_Description.text = format_number(moon_dps) + " 💰   " + format_number(moon_dps/10) + " 💰/sec"
-	# 5: Alien
-	var alien_cost = GameManager.BUILDINGS[5].base_cost * (1 + GameManager.BUILDINGS[5].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var alien_dps = GameManager.BUILDINGS[5].base_dps
-	Alien_Button.text = format_number(alien_cost) + " 💰"
-	Alien_Description.text = format_number(alien_dps) + " 💰   " + format_number(alien_dps/10) + " 💰/sec"
-	# 6: Planet
-	var planet_cost = GameManager.BUILDINGS[6].base_cost * (1 + GameManager.BUILDINGS[6].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var planet_dps = GameManager.BUILDINGS[6].base_dps
-	Planet_Button.text = format_number(planet_cost) + " 💰"
-	Planet_Description.text = format_number(planet_dps) + " 💰   " + format_number(planet_dps/10) + " 💰/sec"
-	# 7: Star
-	var star_cost = GameManager.BUILDINGS[7].base_cost * (1 + GameManager.BUILDINGS[7].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var star_dps = GameManager.BUILDINGS[7].base_dps
-	Star_Button.text = format_number(star_cost) + " 💰"
-	Star_Description.text = format_number(star_dps) + " 💰   " + format_number(star_dps/10) + " 💰/sec"
-	# 8: Galaxy
-	var galaxy_cost = GameManager.BUILDINGS[8].base_cost * (1 + GameManager.BUILDINGS[8].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var galaxy_dps = GameManager.BUILDINGS[8].base_dps
-	Galaxy_Button.text = format_number(galaxy_cost) + " 💰"
-	Galaxy_Description.text = format_number(galaxy_dps) + " 💰   " + format_number(galaxy_dps/10) + " 💰/sec"
-	# 9: Universe
-	var universe_cost = GameManager.BUILDINGS[9].base_cost * (1 + GameManager.BUILDINGS[9].level * GameManager.BUILDING_COST_MULTIPLIER)
-	var universe_dps = GameManager.BUILDINGS[9].base_dps
-	Universe_Button.text = format_number(universe_cost) + " 💰"
-	Universe_Description.text = format_number(universe_dps) + " 💰   " + format_number(universe_dps/10) + " 💰/sec"
+	update_buildings_ui()
 	# --- TopBar ---
 	if current_currency_label:
-		current_currency_label.text = format_number(GameManager.coins) + " 💰"
-	per_secound_currency_label.text = "💎 " + str(snapped(GameManager.diamonds, 1))
+		current_currency_label.text = format_number(GameManager.coins) + " $"
+		PerSecoundCurrencyLabel.text = format_number(snapped(GameManager.coins_per_second, 0.1)) + " DPS"
 # ==================================================================================================
 
 # ======================================= PRZYCISKI NAWIGACYJNE ====================================
@@ -155,8 +157,8 @@ func _on_click_button_pressed() -> void:
 @onready var GameManager = get_node("/root/GameManager")
 
 # 🟦 Przyciski UI
-@onready var menu_button: Button = $UserInterface/TopBar/MenuButton
-@onready var back_button: Button = $UserInterface/BottomBar/Back
+@onready var menu_button: Button = $UserInterface/BottomBox/MainMenuButton
+@onready var back_button: Button = $UserInterface/BottomBox/BackButton
 
 # 🟩 Przyciski sklepu
 @onready var passive_button: Button = $"UserInterface/Passive Upgrade/Button"
@@ -200,4 +202,9 @@ const CLICK_SCENE_PATH   := "res://Scenes/ShopScene/click.tscn"
 @onready var Universe_Description: Label = $UserInterface/Upgrades/Universe/Description
 #topbar
 @onready var current_currency_label: Label = $UserInterface/TopBar/CurrentCurrencyLabel
-@onready var per_secound_currency_label: Label = $UserInterface/TopBar/PerSecoundCurrencyLabel
+@onready var PerSecoundCurrencyLabel : Label = $UserInterface/TopBar/PerSecoundCurrencyLabel
+
+@onready var ButtonCheckTimer : Timer = $ButtonCheckTimer
+
+@onready var building_buttons: Array
+@onready var building_descriptions: Array

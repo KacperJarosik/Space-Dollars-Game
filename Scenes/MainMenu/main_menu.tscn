@@ -23,9 +23,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -388.0
-offset_top = -223.0
+offset_top = -127.0
 offset_right = 405.0
-offset_bottom = 1004.0
+offset_bottom = 916.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_stretch_ratio = 0.0
@@ -45,12 +45,6 @@ layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
 text = "Continue"
-
-[node name="SettingsButton" type="Button" parent="UserInterface/ButtonContainer"]
-layout_mode = 2
-size_flags_vertical = 3
-size_flags_stretch_ratio = 0.2
-text = "Settings"
 
 [node name="CreditsButton" type="Button" parent="UserInterface/ButtonContainer"]
 layout_mode = 2
@@ -73,6 +67,5 @@ texture = ExtResource("3_qgdf6")
 
 [connection signal="pressed" from="UserInterface/ButtonContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="UserInterface/ButtonContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
-[connection signal="pressed" from="UserInterface/ButtonContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="UserInterface/ButtonContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="UserInterface/ButtonContainer/QuitButton" to="." method="_on_quit_button_pressed"]

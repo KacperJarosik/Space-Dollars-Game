@@ -1,9 +1,27 @@
-[gd_scene load_steps=4 format=3 uid="uid://dhdjdijw1f7xt"]
+[gd_scene load_steps=20 format=3 uid="uid://dhdjdijw1f7xt"]
 
 [ext_resource type="Script" uid="uid://guxnfbf8iscu" path="res://Scripts/ShopScene/click_scene.gd" id="1_73h1h"]
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_6on61"]
+[ext_resource type="Theme" uid="uid://cnpcpon0nlqcq" path="res://Themes/button_themes.tres" id="3_po3rc"]
+[ext_resource type="Texture2D" uid="uid://b0rxndtrqyn1p" path="res://Assets/Icons/menu.png" id="4_2ijqx"]
+[ext_resource type="Theme" uid="uid://7eh2vwqkp35w" path="res://Themes/diamond_button.tres" id="4_ps7br"]
+[ext_resource type="Texture2D" uid="uid://ybx5wpm24snp" path="res://Assets/Icons/arrow_back.png" id="5_ps7br"]
+[ext_resource type="Texture2D" uid="uid://bcxj7p6ngqwnk" path="res://Assets/Icons/diamond_add.png" id="6_2s5hg"]
+[ext_resource type="Texture2D" uid="uid://b3eh687agt1ro" path="res://Assets/Icons/fingers/finger2.png" id="6_efrbb"]
+[ext_resource type="Texture2D" uid="uid://efegttkvbtfh" path="res://Assets/Icons/fingers/finger3.png" id="9_5iomx"]
+[ext_resource type="Texture2D" uid="uid://tfld2w0m71lb" path="res://Assets/Icons/fingers/finger4.png" id="10_lkj6t"]
+[ext_resource type="Texture2D" uid="uid://bj65b3731rk3e" path="res://Assets/Icons/fingers/finger7.png" id="11_pt68r"]
+[ext_resource type="Texture2D" uid="uid://c7nu744knr8yd" path="res://Assets/Icons/fingers/finger5.png" id="12_iv0i5"]
+[ext_resource type="Texture2D" uid="uid://dtx2dl672pl0a" path="res://Assets/Icons/fingers/finger11.png" id="13_6wp7c"]
+[ext_resource type="Texture2D" uid="uid://citfkaalrb580" path="res://Assets/Icons/fingers/finger13.png" id="14_4mayh"]
+[ext_resource type="Texture2D" uid="uid://ju6len1ukrix" path="res://Assets/Icons/fingers/finger9.png" id="15_j1xqy"]
+[ext_resource type="Texture2D" uid="uid://dn3uxwfci38d7" path="res://Assets/Icons/fingers/finger10.png" id="16_2lla1"]
+[ext_resource type="Texture2D" uid="uid://bxatd8pmaspvn" path="res://Assets/Icons/fingers/finger12.png" id="17_5swwp"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cwbm6"]
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_po3rc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xxra"]
+size = Vector2(116.5, 105)
 
 [node name="ShopPassiveScene" type="Node2D"]
 script = ExtResource("1_73h1h")
@@ -12,12 +30,12 @@ script = ExtResource("1_73h1h")
 position = Vector2(540, 1170)
 texture = ExtResource("2_6on61")
 
-[node name="Background2" type="Sprite2D" parent="."]
+[node name="Background2" type="Sprite2D" parent="Background"]
 modulate = Color(0.305882, 0.156863, 0.305882, 0.568627)
 self_modulate = Color(0.273873, 0.273873, 0.273873, 1)
-position = Vector2(540.5, 1197)
-scale = Vector2(1003, 1982)
-texture = SubResource("PlaceholderTexture2D_cwbm6")
+position = Vector2(0.5, -27.4999)
+scale = Vector2(1003, 1873)
+texture = SubResource("PlaceholderTexture2D_po3rc")
 
 [node name="UserInterface" type="CanvasLayer" parent="."]
 
@@ -34,13 +52,12 @@ offset_bottom = 40.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Orbital Finger"]
 layout_mode = 0
-offset_left = 73.0
-offset_top = 452.0
-offset_right = 1016.0
-offset_bottom = 510.0
+offset_left = 181.0
+offset_top = 503.0
+offset_right = 881.0
+offset_bottom = 561.0
 theme_override_font_sizes/font_size = 35
 text = "Orbital Finger"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Orbital Finger"]
 layout_mode = 1
@@ -48,10 +65,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 69.0
-offset_top = 476.0
-offset_right = 369.0
-offset_bottom = 553.0
+offset_left = 666.0
+offset_top = 527.0
+offset_right = 966.0
+offset_bottom = 604.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -60,33 +77,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_po3rc")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Orbital Finger"]
 layout_mode = 0
-offset_left = 449.0
-offset_top = 518.0
-offset_right = 1048.0
-offset_bottom = 592.0
+offset_left = 181.0
+offset_top = 569.0
+offset_right = 981.0
+offset_bottom = 643.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Lunar Tap" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
-offset_top = 83.0
+offset_top = 90.0
 offset_right = 40.0
-offset_bottom = 123.0
+offset_bottom = 130.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Lunar Tap"]
 layout_mode = 0
-offset_left = 73.0
-offset_top = 509.0
-offset_right = 1016.0
-offset_bottom = 567.0
+offset_left = 181.0
+offset_top = 563.0
+offset_right = 881.0
+offset_bottom = 621.0
 theme_override_font_sizes/font_size = 35
 text = "Lunar Tap"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Lunar Tap"]
 layout_mode = 1
@@ -94,10 +111,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 69.0
-offset_top = 533.0
-offset_right = 369.0
-offset_bottom = 610.0
+offset_left = 666.0
+offset_top = 587.0
+offset_right = 966.0
+offset_bottom = 664.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -106,32 +123,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_po3rc")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Lunar Tap"]
 layout_mode = 0
-offset_left = 449.0
-offset_top = 575.0
-offset_right = 1048.0
-offset_bottom = 649.0
+offset_left = 181.0
+offset_top = 629.0
+offset_right = 981.0
+offset_bottom = 703.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Finger of Space" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
+offset_top = 15.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 55.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Finger of Space"]
 layout_mode = 0
-offset_left = 70.0
-offset_top = 734.0
-offset_right = 1013.0
-offset_bottom = 792.0
+offset_left = 181.0
+offset_top = 788.0
+offset_right = 881.0
+offset_bottom = 846.0
 theme_override_font_sizes/font_size = 35
 text = "Finger of Space"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Finger of Space"]
 layout_mode = 1
@@ -139,10 +157,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 66.0
-offset_top = 758.0
-offset_right = 366.0
-offset_bottom = 835.0
+offset_left = 666.0
+offset_top = 812.0
+offset_right = 966.0
+offset_bottom = 889.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -151,32 +169,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_po3rc")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Finger of Space"]
 layout_mode = 0
-offset_left = 446.0
-offset_top = 800.0
-offset_right = 1045.0
-offset_bottom = 874.0
+offset_left = 181.0
+offset_top = 854.0
+offset_right = 981.0
+offset_bottom = 928.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Cosmic Luck Finger" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
+offset_top = 30.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 70.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Cosmic Luck Finger"]
 layout_mode = 0
-offset_left = 72.0
-offset_top = 878.0
-offset_right = 1015.0
-offset_bottom = 936.0
+offset_left = 181.0
+offset_top = 932.0
+offset_right = 881.0
+offset_bottom = 990.0
 theme_override_font_sizes/font_size = 35
 text = "Cosmic Luck Finger"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Cosmic Luck Finger"]
 layout_mode = 1
@@ -184,10 +203,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 68.0
-offset_top = 902.0
-offset_right = 368.0
-offset_bottom = 979.0
+offset_left = 666.0
+offset_top = 956.0
+offset_right = 966.0
+offset_bottom = 1033.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -196,32 +215,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_po3rc")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Cosmic Luck Finger"]
 layout_mode = 0
-offset_left = 448.0
-offset_top = 944.0
-offset_right = 1047.0
-offset_bottom = 1018.0
+offset_left = 181.0
+offset_top = 998.0
+offset_right = 981.0
+offset_bottom = 1072.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Stellar Riches Finger" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
+offset_top = 40.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 80.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Stellar Riches Finger"]
 layout_mode = 0
-offset_left = 70.0
-offset_top = 1023.0
-offset_right = 1013.0
-offset_bottom = 1081.0
+offset_left = 181.0
+offset_top = 1077.0
+offset_right = 881.0
+offset_bottom = 1135.0
 theme_override_font_sizes/font_size = 35
 text = "Stellar Riches Finger"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Stellar Riches Finger"]
 layout_mode = 1
@@ -229,10 +249,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 66.0
-offset_top = 1047.0
-offset_right = 366.0
-offset_bottom = 1124.0
+offset_left = 666.0
+offset_top = 1101.0
+offset_right = 966.0
+offset_bottom = 1178.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -241,32 +261,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_po3rc")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Stellar Riches Finger"]
 layout_mode = 0
-offset_left = 446.0
-offset_top = 1089.0
-offset_right = 1045.0
-offset_bottom = 1163.0
+offset_left = 181.0
+offset_top = 1143.0
+offset_right = 981.0
+offset_bottom = 1217.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Touch of Planetary Fortune" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
+offset_top = 60.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 100.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Touch of Planetary Fortune"]
 layout_mode = 0
-offset_left = 73.0
-offset_top = 1168.0
-offset_right = 1016.0
-offset_bottom = 1226.0
+offset_left = 181.0
+offset_top = 1222.0
+offset_right = 881.0
+offset_bottom = 1280.0
 theme_override_font_sizes/font_size = 35
 text = "Touch of Planetary Fortune"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Touch of Planetary Fortune"]
 layout_mode = 1
@@ -274,10 +295,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 69.0
-offset_top = 1192.0
-offset_right = 369.0
-offset_bottom = 1269.0
+offset_left = 666.0
+offset_top = 1246.0
+offset_right = 966.0
+offset_bottom = 1323.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -286,32 +307,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_po3rc")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Touch of Planetary Fortune"]
 layout_mode = 0
-offset_left = 449.0
-offset_top = 1234.0
-offset_right = 1048.0
-offset_bottom = 1308.0
+offset_left = 181.0
+offset_top = 1288.0
+offset_right = 981.0
+offset_bottom = 1362.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Touch of Alien Technology" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
+offset_top = 70.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 110.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Touch of Alien Technology"]
 layout_mode = 0
-offset_left = 71.0
-offset_top = 1311.0
-offset_right = 1014.0
-offset_bottom = 1369.0
+offset_left = 181.0
+offset_top = 1365.0
+offset_right = 881.0
+offset_bottom = 1423.0
 theme_override_font_sizes/font_size = 35
 text = "Touch of Alien Technology"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Touch of Alien Technology"]
 layout_mode = 1
@@ -319,10 +341,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 67.0
-offset_top = 1335.0
-offset_right = 367.0
-offset_bottom = 1412.0
+offset_left = 666.0
+offset_top = 1389.0
+offset_right = 966.0
+offset_bottom = 1466.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -331,32 +353,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_po3rc")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Touch of Alien Technology"]
 layout_mode = 0
-offset_left = 447.0
-offset_top = 1377.0
-offset_right = 1046.0
-offset_bottom = 1451.0
+offset_left = 181.0
+offset_top = 1431.0
+offset_right = 981.0
+offset_bottom = 1505.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Galactic Gold Press" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
+offset_top = 80.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 120.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Galactic Gold Press"]
 layout_mode = 0
-offset_left = 71.0
-offset_top = 1452.0
-offset_right = 1014.0
-offset_bottom = 1510.0
+offset_left = 181.0
+offset_top = 1506.0
+offset_right = 881.0
+offset_bottom = 1564.0
 theme_override_font_sizes/font_size = 35
 text = "Galactic Gold Press"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Galactic Gold Press"]
 layout_mode = 1
@@ -364,10 +387,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 67.0
-offset_top = 1476.0
-offset_right = 367.0
-offset_bottom = 1553.0
+offset_left = 666.0
+offset_top = 1530.0
+offset_right = 966.0
+offset_bottom = 1607.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -376,32 +399,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_po3rc")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Galactic Gold Press"]
 layout_mode = 0
-offset_left = 447.0
-offset_top = 1518.0
-offset_right = 1046.0
-offset_bottom = 1592.0
+offset_left = 181.0
+offset_top = 1572.0
+offset_right = 981.0
+offset_bottom = 1646.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Touch of Universal Fortune" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
+offset_top = 90.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 130.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Touch of Universal Fortune"]
 layout_mode = 0
-offset_left = 70.0
-offset_top = 1592.0
-offset_right = 1013.0
-offset_bottom = 1650.0
+offset_left = 181.0
+offset_top = 1646.0
+offset_right = 881.0
+offset_bottom = 1704.0
 theme_override_font_sizes/font_size = 35
 text = "Touch of Universal Fortune"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Touch of Universal Fortune"]
 layout_mode = 1
@@ -409,10 +433,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 66.0
-offset_top = 1616.0
-offset_right = 366.0
-offset_bottom = 1693.0
+offset_left = 666.0
+offset_top = 1670.0
+offset_right = 966.0
+offset_bottom = 1747.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -421,32 +445,33 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_po3rc")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Touch of Universal Fortune"]
 layout_mode = 0
-offset_left = 446.0
-offset_top = 1658.0
-offset_right = 1045.0
-offset_bottom = 1732.0
+offset_left = 181.0
+offset_top = 1712.0
+offset_right = 981.0
+offset_bottom = 1786.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
 [node name="Finger of Time ond Space" type="Control" parent="UserInterface/Upgrades"]
 anchors_preset = 0
+offset_top = 100.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 140.0
 
 [node name="Name" type="Label" parent="UserInterface/Upgrades/Finger of Time ond Space"]
 layout_mode = 0
-offset_left = 72.0
-offset_top = 1735.0
-offset_right = 1015.0
-offset_bottom = 1793.0
+offset_left = 181.0
+offset_top = 1789.0
+offset_right = 881.0
+offset_bottom = 1847.0
 theme_override_font_sizes/font_size = 35
 text = "Finger of Time ond Space"
-horizontal_alignment = 1
 
 [node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Finger of Time ond Space"]
 layout_mode = 1
@@ -454,10 +479,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 68.0
-offset_top = 1759.0
-offset_right = 368.0
-offset_bottom = 1836.0
+offset_left = 666.0
+offset_top = 1813.0
+offset_right = 966.0
+offset_bottom = 1890.0
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
@@ -466,50 +491,18 @@ alignment = 2
 custom_minimum_size = Vector2(300, 0)
 layout_direction = 3
 layout_mode = 2
+theme = ExtResource("3_po3rc")
 theme_override_font_sizes/font_size = 50
 text = "UPGRADES"
 
 [node name="Description" type="Label" parent="UserInterface/Upgrades/Finger of Time ond Space"]
 layout_mode = 0
-offset_left = 448.0
-offset_top = 1801.0
-offset_right = 1047.0
-offset_bottom = 1875.0
+offset_left = 181.0
+offset_top = 1855.0
+offset_right = 981.0
+offset_bottom = 1929.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
-
-[node name="TopBar" type="HBoxContainer" parent="UserInterface"]
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 40.0
-offset_top = 40.0
-offset_right = -40.0
-offset_bottom = 157.0
-grow_horizontal = 2
-theme_override_constants/separation = 20
-alignment = 1
-
-[node name="CurrentCurrencyLabel" type="Label" parent="UserInterface/TopBar"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.4
-theme_override_font_sizes/font_size = 64
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="PerSecoundCurrencyLabel" type="Label" parent="UserInterface/TopBar"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.4
-theme_override_font_sizes/font_size = 64
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="MenuButton" type="Button" parent="UserInterface/TopBar"]
-custom_minimum_size = Vector2(117, 117)
-layout_mode = 2
-size_flags_stretch_ratio = 0.2
-text = "Menu"
 
 [node name="Click Upgrade" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 12
@@ -527,6 +520,7 @@ alignment = 2
 [node name="Button" type="Button" parent="UserInterface/Click Upgrade"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+theme = ExtResource("3_po3rc")
 theme_override_font_sizes/font_size = 50
 text = "CLICK 
 UPGRADES"
@@ -547,6 +541,7 @@ alignment = 2
 [node name="Button" type="Button" parent="UserInterface/Passive Upgrade"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+theme = ExtResource("3_po3rc")
 theme_override_font_sizes/font_size = 50
 text = "COMMON
 UPGRADES"
@@ -567,23 +562,9 @@ alignment = 2
 [node name="Button" type="Button" parent="UserInterface/Boosts"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+theme = ExtResource("4_ps7br")
 theme_override_font_sizes/font_size = 50
 text = "BOOSTS"
-
-[node name="BottomBar" type="HBoxContainer" parent="UserInterface"]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -117.0
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
-
-[node name="Back" type="Button" parent="UserInterface/BottomBar"]
-custom_minimum_size = Vector2(117, 117)
-layout_mode = 2
-text = "Back"
 
 [node name="Labels" type="Control" parent="UserInterface"]
 layout_mode = 3
@@ -599,3 +580,141 @@ offset_left = -271.5
 offset_top = -260.0
 offset_right = -231.5
 offset_bottom = -237.0
+
+[node name="BottomBox" type="HBoxContainer" parent="UserInterface"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -238.0
+offset_right = 1028.0
+offset_bottom = -50.0
+grow_vertical = 0
+size_flags_horizontal = 3
+theme = ExtResource("3_po3rc")
+theme_override_constants/separation = 40
+alignment = 2
+
+[node name="MainMenuButton" type="Button" parent="UserInterface/BottomBox"]
+custom_minimum_size = Vector2(150, 117)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+theme = ExtResource("3_po3rc")
+
+[node name="Menu" type="Sprite2D" parent="UserInterface/BottomBox/MainMenuButton"]
+position = Vector2(81, 96)
+texture = ExtResource("4_2ijqx")
+
+[node name="Finger2" type="Sprite2D" parent="UserInterface/BottomBox/MainMenuButton"]
+position = Vector2(55, -1524)
+texture = ExtResource("6_efrbb")
+
+[node name="BackButton" type="Button" parent="UserInterface/BottomBox"]
+custom_minimum_size = Vector2(400, 117)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_po3rc")
+theme_override_font_sizes/font_size = 60
+text = "BACK   "
+alignment = 2
+
+[node name="Back" type="Sprite2D" parent="UserInterface/BottomBox/BackButton"]
+position = Vector2(95, 97)
+texture = ExtResource("5_ps7br")
+
+[node name="PremiumCurrencyBox" type="HBoxContainer" parent="UserInterface/BottomBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/BottomBox/PremiumCurrencyBox"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.5
+texture = ExtResource("6_2s5hg")
+
+[node name="CurrentPremiumCurrencyLabel" type="Label" parent="UserInterface/BottomBox/PremiumCurrencyBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+theme_override_font_sizes/font_size = 64
+text = "1000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="UserInterface/BottomBox/PremiumCurrencyBox"]
+position = Vector2(85, 93)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/BottomBox/PremiumCurrencyBox/Area2D"]
+position = Vector2(-2.25, 1.5)
+shape = SubResource("RectangleShape2D_0xxra")
+
+[node name="TopBar" type="HBoxContainer" parent="UserInterface"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 63.0
+offset_top = 76.0
+offset_right = -40.0
+offset_bottom = 193.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="CurrentCurrencyLabel" type="Label" parent="UserInterface/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_font_sizes/font_size = 64
+text = "M500100900$"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PerSecoundCurrencyLabel" type="Label" parent="UserInterface/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_font_sizes/font_size = 64
+text = "102.5k DPS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Finger3" type="Sprite2D" parent="."]
+position = Vector2(104, 722)
+texture = ExtResource("9_5iomx")
+
+[node name="Finger4" type="Sprite2D" parent="."]
+position = Vector2(103, 871)
+texture = ExtResource("10_lkj6t")
+
+[node name="Finger7" type="Sprite2D" parent="."]
+position = Vector2(103, 1025)
+texture = ExtResource("11_pt68r")
+
+[node name="Finger5" type="Sprite2D" parent="."]
+position = Vector2(103, 1172)
+texture = ExtResource("12_iv0i5")
+
+[node name="Finger11" type="Sprite2D" parent="."]
+position = Vector2(105, 1340)
+texture = ExtResource("13_6wp7c")
+
+[node name="Finger13" type="Sprite2D" parent="."]
+position = Vector2(103, 1498)
+texture = ExtResource("14_4mayh")
+
+[node name="Finger9" type="Sprite2D" parent="."]
+position = Vector2(103, 1655)
+texture = ExtResource("15_j1xqy")
+
+[node name="Finger10" type="Sprite2D" parent="."]
+position = Vector2(105, 1799)
+texture = ExtResource("16_2lla1")
+
+[node name="Finger12" type="Sprite2D" parent="."]
+position = Vector2(103, 1945)
+texture = ExtResource("17_5swwp")
