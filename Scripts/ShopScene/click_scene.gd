@@ -1,5 +1,7 @@
 extends Node2D
 
+@export var ShopCredit: String = "res://Scenes/ShopScene/credits.tscn" # 🛒
+
 func _ready() -> void:
 	print("✅ Shop scene initialized.")
 
@@ -173,3 +175,13 @@ const CLICK_SCENE_PATH   := "res://Scenes/ShopScene/click.tscn"
 #topbar
 @onready var current_currency_label: Label = $UserInterface/TopBar/CurrentCurrencyLabel
 @onready var PerSecoundCurrencyLabel: Label = $UserInterface/TopBar/PerSecoundCurrencyLabel
+
+func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			AudioManager.play_menu_open()
+			var shop_scene = load(ShopCredit)
+			
+			if shop_scene:
+				get_tree().change_scene_to_packed(shop_scene)
+				print("transition to shop")

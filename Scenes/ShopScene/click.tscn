@@ -23,6 +23,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xxra"]
 size = Vector2(116.5, 105)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kjd1"]
+size = Vector2(423.25, 85.5)
+
 [node name="ShopPassiveScene" type="Node2D"]
 script = ExtResource("1_73h1h")
 
