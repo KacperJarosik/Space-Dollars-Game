@@ -131,9 +131,18 @@ func _update_click_upgrades_buttons():
 		
 		var button = ClickButtons[i]
 		
+		var should_disable = GameManager.coins < upgrade.base_cost
+		button.disabled = should_disable
+		button.focus_mode = Control.FOCUS_NONE if should_disable else Control.FOCUS_ALL
+		if should_disable and button.has_focus():
+			button.release_focus()
+			
 		if upgrade.is_bought:
 			button.text     = MaxState
 			button.disabled = true
+			button.focus_mode = Control.FOCUS_NONE
+			if button.has_focus():
+				button.release_focus()
 		else:
 			button.text = Utils.format_number(upgrade.base_cost) + " $"
 			button.disabled = (upgrade.base_cost > GameManager.coins)
