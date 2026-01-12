@@ -14,8 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://dtqyf3rsj6xl5" path="res://Assets/event/creatura_cropped.png" id="12_ffvks"]
 [ext_resource type="Texture2D" uid="uid://dv08d5da3wwa4" path="res://Assets/Icons/watch_ad.png" id="16_wva8g"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lfe86"]
-size = Vector2(116.5, 105)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wva8g"]
+size = Vector2(226, 168)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nrq7t"]
 shader = ExtResource("8_wva8g")
@@ -40,8 +40,8 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_45hee"]
 radius = 515.141
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wva8g"]
-size = Vector2(226, 168)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lfe86"]
+size = Vector2(116.5, 105)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1nixv"]
 random_pitch = 2.0
@@ -57,6 +57,67 @@ position = Vector2(540, 1170)
 texture = ExtResource("2_cl5dl")
 
 [node name="UserInterface" type="CanvasLayer" parent="."]
+
+[node name="Ad" type="Node2D" parent="UserInterface"]
+position = Vector2(967, 110)
+
+[node name="Padding" type="Node2D" parent="UserInterface/Ad"]
+
+[node name="Sprite2D" type="Sprite2D" parent="UserInterface/Ad/Padding"]
+visible = false
+scale = Vector2(0.8875, 0.8875)
+texture = ExtResource("16_wva8g")
+
+[node name="Area2D" type="Area2D" parent="UserInterface/Ad/Padding/Sprite2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/Ad/Padding/Sprite2D/Area2D"]
+position = Vector2(-28, 0)
+shape = SubResource("RectangleShape2D_wva8g")
+
+[node name="CurrentCurrencyLabel" type="Label" parent="UserInterface"]
+offset_left = 154.0
+offset_top = 443.0
+offset_right = 943.0
+offset_bottom = 648.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_fonts/font = ExtResource("6_o5mbl")
+theme_override_font_sizes/font_size = 130
+text = "102.5mln $"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PerSecoundCurrencyLabel" type="Label" parent="UserInterface"]
+offset_left = 117.0
+offset_top = 643.0
+offset_right = 980.0
+offset_bottom = 731.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_font_sizes/font_size = 64
+text = "102.5k DPS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ClickTimer" type="Timer" parent="UserInterface"]
+
+[node name="GameTimer" type="Timer" parent="UserInterface"]
+
+[node name="Moon" type="Node2D" parent="UserInterface"]
+position = Vector2(516, 1969)
+
+[node name="Padding" type="Node2D" parent="UserInterface/Moon"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UserInterface/Moon/Padding"]
+material = SubResource("ShaderMaterial_nrq7t")
+position = Vector2(21, -447)
+sprite_frames = SubResource("SpriteFrames_wva8g")
+
+[node name="Area2D" type="Area2D" parent="UserInterface/Moon/Padding/AnimatedSprite2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/Moon/Padding/AnimatedSprite2D/Area2D"]
+position = Vector2(0, -3.04934)
+shape = SubResource("CircleShape2D_45hee")
 
 [node name="BottomBox" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 2
@@ -125,65 +186,6 @@ position = Vector2(85, 93)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/BottomBox/PremiumCurrencyBox/Area2D"]
 position = Vector2(-2.25, 1.5)
 shape = SubResource("RectangleShape2D_lfe86")
-
-[node name="CurrentCurrencyLabel" type="Label" parent="UserInterface"]
-offset_left = 154.0
-offset_top = 443.0
-offset_right = 943.0
-offset_bottom = 648.0
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.4
-theme_override_fonts/font = ExtResource("6_o5mbl")
-theme_override_font_sizes/font_size = 130
-text = "102.5mln $"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="PerSecoundCurrencyLabel" type="Label" parent="UserInterface"]
-offset_left = 117.0
-offset_top = 643.0
-offset_right = 980.0
-offset_bottom = 731.0
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.4
-theme_override_font_sizes/font_size = 64
-text = "102.5k DPS"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ClickTimer" type="Timer" parent="UserInterface"]
-
-[node name="GameTimer" type="Timer" parent="UserInterface"]
-
-[node name="Moon" type="Node2D" parent="UserInterface"]
-position = Vector2(516, 1969)
-
-[node name="Padding" type="Node2D" parent="UserInterface/Moon"]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UserInterface/Moon/Padding"]
-material = SubResource("ShaderMaterial_nrq7t")
-position = Vector2(21, -447)
-sprite_frames = SubResource("SpriteFrames_wva8g")
-
-[node name="Area2D" type="Area2D" parent="UserInterface/Moon/Padding/AnimatedSprite2D"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/Moon/Padding/AnimatedSprite2D/Area2D"]
-position = Vector2(0, -3.04934)
-shape = SubResource("CircleShape2D_45hee")
-
-[node name="Ad" type="Node2D" parent="UserInterface"]
-position = Vector2(967, 110)
-
-[node name="Sprite2D" type="Sprite2D" parent="UserInterface/Ad"]
-visible = false
-scale = Vector2(0.8875, 0.8875)
-texture = ExtResource("16_wva8g")
-
-[node name="Area2D" type="Area2D" parent="UserInterface/Ad/Sprite2D"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/Ad/Sprite2D/Area2D"]
-position = Vector2(-28, 0)
-shape = SubResource("RectangleShape2D_wva8g")
 
 [node name="Audio" type="AudioStreamPlayer2D" parent="."]
 

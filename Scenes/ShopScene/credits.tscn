@@ -1,12 +1,20 @@
-[gd_scene load_steps=5 format=3 uid="uid://dhmpch85a6ond"]
+[gd_scene load_steps=13 format=3 uid="uid://dhmpch85a6ond"]
 
 [ext_resource type="Script" uid="uid://syaga8sroa02" path="res://Scripts/ShopScene/credits.gd" id="1_2mi5g"]
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_afuqf"]
+[ext_resource type="Theme" uid="uid://cnpcpon0nlqcq" path="res://Themes/button_themes.tres" id="3_2mi5g"]
+[ext_resource type="Texture2D" uid="uid://c1ox2mtl11ech" path="res://Assets/Icons/diamond.png" id="3_8gxky"]
+[ext_resource type="Theme" uid="uid://7eh2vwqkp35w" path="res://Themes/diamond_button.tres" id="4_afuqf"]
+[ext_resource type="FontFile" uid="uid://uqtd7ojqrqxg" path="res://Assets/Font/OpenSans-Bold.ttf" id="4_w7stn"]
+[ext_resource type="FontFile" uid="uid://cesy3jtc1y2ri" path="res://Assets/Font/OpenSans-VariableFont_wdth,wght.ttf" id="5_1xcyv"]
+[ext_resource type="Texture2D" uid="uid://b0rxndtrqyn1p" path="res://Assets/Icons/menu.png" id="5_b1nck"]
+[ext_resource type="Texture2D" uid="uid://ybx5wpm24snp" path="res://Assets/Icons/arrow_back.png" id="6_8p83a"]
+[ext_resource type="Texture2D" uid="uid://bcxj7p6ngqwnk" path="res://Assets/Icons/diamond_add.png" id="7_153a0"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cwbm6"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lvn10"]
-size = Vector2(423.25, 85.5)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8gxky"]
+size = Vector2(116.5, 105)
 
 [node name="ShopBoostsScene" type="Node2D"]
 script = ExtResource("1_2mi5g")
@@ -18,8 +26,8 @@ texture = ExtResource("2_afuqf")
 [node name="Background2" type="Sprite2D" parent="."]
 modulate = Color(0.305882, 0.156863, 0.305882, 0.568627)
 self_modulate = Color(0.273873, 0.273873, 0.273873, 1)
-position = Vector2(540.5, 1040)
-scale = Vector2(1003, 950)
+position = Vector2(540.5, 1134)
+scale = Vector2(1003, 1856)
 texture = SubResource("PlaceholderTexture2D_cwbm6")
 
 [node name="UserInterface" type="CanvasLayer" parent="."]
@@ -27,10 +35,10 @@ texture = SubResource("PlaceholderTexture2D_cwbm6")
 [node name="TopBar" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 40.0
-offset_top = 40.0
+offset_left = 63.0
+offset_top = 76.0
 offset_right = -40.0
-offset_bottom = 157.0
+offset_bottom = 193.0
 grow_horizontal = 2
 theme_override_constants/separation = 20
 alignment = 1
@@ -40,6 +48,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
 theme_override_font_sizes/font_size = 64
+text = "M500100900$"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -48,21 +57,9 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
 theme_override_font_sizes/font_size = 64
+text = "102.5k DPS"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="Area2D" type="Area2D" parent="UserInterface/TopBar/PerSecoundCurrencyLabel"]
-position = Vector2(85, 93)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/TopBar/PerSecoundCurrencyLabel/Area2D"]
-position = Vector2(125.375, -48.75)
-shape = SubResource("RectangleShape2D_lvn10")
-
-[node name="MenuButton" type="Button" parent="UserInterface/TopBar"]
-custom_minimum_size = Vector2(117, 117)
-layout_mode = 2
-size_flags_stretch_ratio = 0.2
-text = "Menu"
 
 [node name="Upgrades" type="Control" parent="UserInterface"]
 layout_mode = 3
@@ -88,100 +85,232 @@ anchor_top = -0.19100001
 anchor_right = 0.44200003
 anchor_bottom = -0.19100001
 offset_left = -501.91602
-offset_top = -475.092
+offset_top = -550.092
 offset_right = 501.08398
-offset_bottom = 474.908
+offset_bottom = 1017.908
 grow_horizontal = 2
 grow_vertical = 2
-alignment = 1
+theme_override_constants/separation = 25
 
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
-size_flags_vertical = 3
 alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/VBoxContainer/Click1"]
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/VBoxContainer/Click1"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+texture = ExtResource("3_8gxky")
+stretch_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click1"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click1/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_w7stn")
+theme_override_font_sizes/font_size = 45
+text = "     Tiny Spark"
+vertical_alignment = 1
+
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click1/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("5_1xcyv")
+theme_override_font_sizes/font_size = 45
+text = "     100 Diamonds"
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click1"]
+layout_mode = 2
+
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click1/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_w7stn")
+theme_override_font_sizes/font_size = 45
+text = "4.99 pln"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/VBoxContainer/Click1/VBoxContainer2"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_2mi5g")
 theme_override_font_sizes/font_size = 50
-text = "5 zł"
-
-[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click1"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.6
-theme_override_font_sizes/font_size = 45
-text = "100 💎"
-horizontal_alignment = 1
-vertical_alignment = 1
+text = "Buy"
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
-size_flags_vertical = 3
 alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/VBoxContainer/Click2"]
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/VBoxContainer/Click2"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+texture = ExtResource("3_8gxky")
+stretch_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_w7stn")
+theme_override_font_sizes/font_size = 45
+text = "     Photon Surge"
+vertical_alignment = 1
+
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("5_1xcyv")
+theme_override_font_sizes/font_size = 45
+text = "     500 Diamonds"
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click2"]
+layout_mode = 2
+
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click2/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_w7stn")
+theme_override_font_sizes/font_size = 45
+text = "19.99 pln"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/VBoxContainer/Click2/VBoxContainer2"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_2mi5g")
 theme_override_font_sizes/font_size = 50
-text = "20 zł"
-
-[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click2"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.6
-theme_override_font_sizes/font_size = 45
-text = "500 💎"
-horizontal_alignment = 1
-vertical_alignment = 1
+text = "Buy"
 
 [node name="Click3" type="HBoxContainer" parent="UserInterface/Upgrades/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
-size_flags_vertical = 3
 alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/VBoxContainer/Click3"]
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/VBoxContainer/Click3"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+texture = ExtResource("3_8gxky")
+stretch_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click3"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click3/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_w7stn")
+theme_override_font_sizes/font_size = 45
+text = "     Graviton Flux"
+vertical_alignment = 1
+
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click3/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("5_1xcyv")
+theme_override_font_sizes/font_size = 45
+text = "     2 000 Diamonds"
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click3"]
+layout_mode = 2
+
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click3/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_w7stn")
+theme_override_font_sizes/font_size = 45
+text = "69.99 pln"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/VBoxContainer/Click3/VBoxContainer2"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_2mi5g")
 theme_override_font_sizes/font_size = 50
-text = "70 zł"
-
-[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click3"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.6
-theme_override_font_sizes/font_size = 45
-text = "2000 💎"
-horizontal_alignment = 1
-vertical_alignment = 1
+text = "Buy"
 
 [node name="Click4" type="HBoxContainer" parent="UserInterface/Upgrades/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
-size_flags_vertical = 3
 alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/VBoxContainer/Click4"]
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/VBoxContainer/Click4"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+texture = ExtResource("3_8gxky")
+stretch_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click4"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click4/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_w7stn")
+theme_override_font_sizes/font_size = 45
+text = "     Singularity"
+vertical_alignment = 1
+
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click4/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("5_1xcyv")
+theme_override_font_sizes/font_size = 45
+text = "     10 000 Diamonds"
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click4"]
+layout_mode = 2
+
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click4/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_w7stn")
+theme_override_font_sizes/font_size = 45
+text = "249.99 pln"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="UserInterface/Upgrades/VBoxContainer/Click4/VBoxContainer2"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_2mi5g")
 theme_override_font_sizes/font_size = 50
-text = "250 zł"
-
-[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click4"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.6
-theme_override_font_sizes/font_size = 45
-text = "10000 💎"
-horizontal_alignment = 1
-vertical_alignment = 1
+text = "Buy"
 
 [node name="Click Upgrade" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 12
@@ -199,6 +328,7 @@ alignment = 2
 [node name="Button" type="Button" parent="UserInterface/Click Upgrade"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+theme = ExtResource("3_2mi5g")
 theme_override_font_sizes/font_size = 50
 text = "CLICK 
 UPGRADES"
@@ -219,6 +349,7 @@ alignment = 2
 [node name="Button" type="Button" parent="UserInterface/Passive Upgrade"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+theme = ExtResource("3_2mi5g")
 theme_override_font_sizes/font_size = 50
 text = "COMMON
 UPGRADES"
@@ -239,23 +370,78 @@ alignment = 2
 [node name="Button" type="Button" parent="UserInterface/Boosts"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+theme = ExtResource("4_afuqf")
 theme_override_font_sizes/font_size = 50
 text = "BOOSTS"
 
-[node name="BottomBar" type="HBoxContainer" parent="UserInterface"]
-anchors_preset = 12
+[node name="BottomBox" type="HBoxContainer" parent="UserInterface"]
+anchors_preset = 2
 anchor_top = 1.0
-anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -117.0
-grow_horizontal = 2
+offset_left = 50.0
+offset_top = -238.0
+offset_right = 1028.0
+offset_bottom = -50.0
 grow_vertical = 0
+size_flags_horizontal = 3
+theme = ExtResource("3_2mi5g")
+theme_override_constants/separation = 40
 alignment = 2
 
-[node name="Back" type="Button" parent="UserInterface/BottomBar"]
-custom_minimum_size = Vector2(117, 117)
+[node name="MainMenuButton" type="Button" parent="UserInterface/BottomBox"]
+custom_minimum_size = Vector2(150, 117)
 layout_mode = 2
-text = "Back"
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+theme = ExtResource("3_2mi5g")
+
+[node name="Menu" type="Sprite2D" parent="UserInterface/BottomBox/MainMenuButton"]
+position = Vector2(81, 96)
+texture = ExtResource("5_b1nck")
+
+[node name="BackButton" type="Button" parent="UserInterface/BottomBox"]
+custom_minimum_size = Vector2(400, 117)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_2mi5g")
+theme_override_font_sizes/font_size = 60
+text = "BACK   "
+alignment = 2
+
+[node name="Back" type="Sprite2D" parent="UserInterface/BottomBox/BackButton"]
+position = Vector2(95, 97)
+texture = ExtResource("6_8p83a")
+
+[node name="PremiumCurrencyBox" type="HBoxContainer" parent="UserInterface/BottomBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/BottomBox/PremiumCurrencyBox"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.5
+texture = ExtResource("7_153a0")
+
+[node name="CurrentPremiumCurrencyLabel" type="Label" parent="UserInterface/BottomBox/PremiumCurrencyBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+theme_override_font_sizes/font_size = 64
+text = "1000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="UserInterface/BottomBox/PremiumCurrencyBox"]
+position = Vector2(85, 93)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/BottomBox/PremiumCurrencyBox/Area2D"]
+position = Vector2(-2.25, 1.5)
+shape = SubResource("RectangleShape2D_8gxky")
 
 [node name="Labels" type="Control" parent="UserInterface"]
 layout_mode = 3
@@ -272,10 +458,11 @@ offset_top = -260.0
 offset_right = -231.5
 offset_bottom = -237.0
 
-[connection signal="pressed" from="UserInterface/Upgrades/VBoxContainer/Click1/Button" to="." method="_on_1_button_pressed"]
-[connection signal="pressed" from="UserInterface/Upgrades/VBoxContainer/Click2/Button" to="." method="_on_2_button_pressed"]
-[connection signal="pressed" from="UserInterface/Upgrades/VBoxContainer/Click3/Button" to="." method="_on_3_button_pressed"]
-[connection signal="pressed" from="UserInterface/Upgrades/VBoxContainer/Click4/Button" to="." method="_on_4_button_pressed"]
+[connection signal="pressed" from="UserInterface/Upgrades/VBoxContainer/Click1/VBoxContainer2/Button" to="." method="_on_1_button_pressed"]
+[connection signal="pressed" from="UserInterface/Upgrades/VBoxContainer/Click2/VBoxContainer2/Button" to="." method="_on_2_button_pressed"]
+[connection signal="pressed" from="UserInterface/Upgrades/VBoxContainer/Click3/VBoxContainer2/Button" to="." method="_on_3_button_pressed"]
+[connection signal="pressed" from="UserInterface/Upgrades/VBoxContainer/Click4/VBoxContainer2/Button" to="." method="_on_4_button_pressed"]
 [connection signal="pressed" from="UserInterface/Click Upgrade/Button" to="." method="_on_click_button_pressed"]
 [connection signal="pressed" from="UserInterface/Passive Upgrade/Button" to="." method="_on_common_button_pressed"]
 [connection signal="pressed" from="UserInterface/Boosts/Button" to="." method="_on_boosts_button_pressed"]
+[connection signal="input_event" from="UserInterface/BottomBox/PremiumCurrencyBox/Area2D" to="." method="_on_area_2d_input_event"]

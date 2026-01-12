@@ -23,9 +23,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xxra"]
 size = Vector2(116.5, 105)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kjd1"]
-size = Vector2(423.25, 85.5)
-
 [node name="ShopPassiveScene" type="Node2D"]
 script = ExtResource("1_73h1h")
 
@@ -41,6 +38,35 @@ scale = Vector2(1003, 1873)
 texture = SubResource("PlaceholderTexture2D_po3rc")
 
 [node name="UserInterface" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="HBoxContainer" parent="UserInterface"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 63.0
+offset_top = 76.0
+offset_right = -40.0
+offset_bottom = 193.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="CurrentCurrencyLabel" type="Label" parent="UserInterface/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_font_sizes/font_size = 64
+text = "M500100900$"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PerSecoundCurrencyLabel" type="Label" parent="UserInterface/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_font_sizes/font_size = 64
+text = "102.5k DPS"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Upgrades" type="Control" parent="UserInterface"]
 layout_mode = 3
@@ -569,21 +595,6 @@ theme = ExtResource("4_ps7br")
 theme_override_font_sizes/font_size = 50
 text = "BOOSTS"
 
-[node name="Labels" type="Control" parent="UserInterface"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 271.5
-offset_top = 260.0
-offset_right = 271.5
-offset_bottom = 415.0
-
-[node name="NotificationLabel" type="Label" parent="UserInterface/Labels"]
-layout_mode = 0
-offset_left = -271.5
-offset_top = -260.0
-offset_right = -231.5
-offset_bottom = -237.0
-
 [node name="BottomBox" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 2
 anchor_top = 1.0
@@ -657,34 +668,20 @@ position = Vector2(85, 93)
 position = Vector2(-2.25, 1.5)
 shape = SubResource("RectangleShape2D_0xxra")
 
-[node name="TopBar" type="HBoxContainer" parent="UserInterface"]
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 63.0
-offset_top = 76.0
-offset_right = -40.0
-offset_bottom = 193.0
-grow_horizontal = 2
-theme_override_constants/separation = 20
-alignment = 1
+[node name="Labels" type="Control" parent="UserInterface"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 271.5
+offset_top = 260.0
+offset_right = 271.5
+offset_bottom = 415.0
 
-[node name="CurrentCurrencyLabel" type="Label" parent="UserInterface/TopBar"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.4
-theme_override_font_sizes/font_size = 64
-text = "M500100900$"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="PerSecoundCurrencyLabel" type="Label" parent="UserInterface/TopBar"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.4
-theme_override_font_sizes/font_size = 64
-text = "102.5k DPS"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="NotificationLabel" type="Label" parent="UserInterface/Labels"]
+layout_mode = 0
+offset_left = -271.5
+offset_top = -260.0
+offset_right = -231.5
+offset_bottom = -237.0
 
 [node name="Finger3" type="Sprite2D" parent="."]
 position = Vector2(104, 722)
@@ -721,3 +718,5 @@ texture = ExtResource("16_2lla1")
 [node name="Finger12" type="Sprite2D" parent="."]
 position = Vector2(103, 1945)
 texture = ExtResource("17_5swwp")
+
+[connection signal="input_event" from="UserInterface/BottomBox/PremiumCurrencyBox/Area2D" to="." method="_on_area_2d_input_event"]

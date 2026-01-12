@@ -12,7 +12,7 @@ config_version=5
 
 config/name="space_dollars"
 run/main_scene="uid://drs1nmka7qmc0"
-config/features=PackedStringArray("4.4", "Mobile")
+config/features=PackedStringArray("4.5", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 GameManager="*res://Scripts/autoloads/game_manager.gd"
 AudioManager="*res://Scripts/autoloads/audio_manager.gd"
 AdManager="*res://Scenes/AdManager/ad_manager.tscn"
+Utils="*res://Scripts/autoloads/utils.gd"
 
 [display]
 

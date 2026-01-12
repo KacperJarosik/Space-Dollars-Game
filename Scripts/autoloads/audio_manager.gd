@@ -8,7 +8,7 @@ extends Node
 @onready var popup: AudioStream = preload("res://Assets/sfx/popup.ogg")
 
 @onready var planet_clicked : AudioStream = preload("res://Assets/sfx/planet_click.ogg")
-#@onready var     ad_clicked : AudioStream = preload("res://Assets/sfx/")
+@onready var     ad_clicked : AudioStream = preload("res://Assets/sfx/button_click.ogg")
 
 # --- 🔊 Odtwarzacze ---
 @onready var ui_player: AudioStreamPlayer = AudioStreamPlayer.new()
@@ -66,8 +66,8 @@ func play_popup() -> void:
 func play_planet_clicked() -> void:
 	play_sfx(planet_clicked)
 	
-#func play_ad_clicked() -> void:
-	#play_sfx(ad_clicked)
+func play_ad_clicked() -> void:
+	play_sfx(ad_clicked)
 
 # =========================================================
 # --- 🎵 Muzyka tła (opcjonalna) ---

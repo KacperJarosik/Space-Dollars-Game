@@ -1,26 +1,37 @@
 extends Node2D
 
 @export var MainMenu       : String = "res://Scenes/MainMenu/main_menu.tscn"
-@export var ShopCommonScene: String = "res://Scenes/ShopScene/common.tscn" # 🛒
-@export var ShopCredit     : String = "res://Scenes/ShopScene/credits.tscn" # 🛒
 
+# ---  ---
+@export var ShopClickScene  : String = "res://Scenes/ShopScene/click.tscn" # 🛒
+@export var ShopCommonScene : String = "res://Scenes/ShopScene/common.tscn" # 🛒
+@export var ShopBoostScene  : String = "res://Scenes/ShopScene/boosts_scene.tscn" # 🛒
 
-@onready var   AdArea2D : Area2D   = $UserInterface/Ad/Sprite2D/Area2D
-@onready var   AdSprite : Sprite2D = $UserInterface/Ad/Sprite2D
+@export var ShopCredit: String = "res://Scenes/ShopScene/credits.tscn" # 🛒
 
+# --- Ad ---
+@onready var AdArea2D : Area2D   = $UserInterface/Ad/Padding/Sprite2D/Area2D
+@onready var AdSprite : Sprite2D = $UserInterface/Ad/Padding/Sprite2D
+
+# ---  ---
+@onready var CurrentCurrencyLabel    : Label = $UserInterface/CurrentCurrencyLabel
+@onready var PerSecoundCurrencyLabel : Label = $UserInterface/PerSecoundCurrencyLabel
+
+# --- Moon ---
 @onready var MoonArea2D : Area2D           = $UserInterface/Moon/Padding/AnimatedSprite2D/Area2D
 @onready var MoonSprite : AnimatedSprite2D = $UserInterface/Moon/Padding/AnimatedSprite2D
 
-@onready var        CurrentCurrencyLabel : Label = $UserInterface/CurrentCurrencyLabel
-@onready var CurrentPremiumCurrencyLabel : Label = $UserInterface/BottomBox/PremiumCurrencyBox/CurrentPremiumCurrencyLabel
+# --- BottomBar ---
+@onready var MainMenuButton : Button = $UserInterface/BottomBox/MainMenuButton
+@onready var ShopButton     : Button = $UserInterface/BottomBox/ShopButton
 
-@onready var PerSecoundCurrencyLabel : Label = $UserInterface/PerSecoundCurrencyLabel
+# --- Diamonds ---
+@onready var DiamondSprite               : TextureRect = $UserInterface/BottomBox/PremiumCurrencyBox/TextureRect
+@onready var CurrentPremiumCurrencyLabel : Label       = $UserInterface/BottomBox/PremiumCurrencyBox/CurrentPremiumCurrencyLabel
 
+# ---  ---
 @onready var click_timer : Timer = $UserInterface/ClickTimer
 @onready var  game_timer : Timer = $UserInterface/GameTimer
-
-@onready var MainMenuButton: Button = $UserInterface/BottomBox/MainMenuButton
-@onready var     ShopButton: Button = $UserInterface/BottomBox/ShopButton
 
 var can_click: bool = true
 var default_animation: String = "default"
@@ -57,10 +68,16 @@ func _on_coins_changed(new_value: float) -> void:
 	_update_user_interface()
 	
 func _on_diamonds_changed(new_value: float) -> void:
-	print('diamonds_changed')
 	_update_user_interface()
 
-# moon click
+func _on_ad_input_event(_viewport, event, _shape_idx):
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		print("ad clicked")
+		
+		AudioManager.play_ad_clicked()
+		
+		AdManager.show_rewarded()
+
 func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		print("moon clicked")
@@ -112,18 +129,6 @@ func _on_click_cooldown_timeout() -> void:
 	if MoonSprite.animation != default_animation:
 		MoonSprite.play(default_animation)
 
-# ad click
-func _on_ad_input_event(_viewport, event, _shape_idx):
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		print("ad clicked")
-		
-		#AudioManager.play_ad_clicked()
-		
-		AdManager.show_rewarded()
-
-	pass
-
-# menu button
 func _on_menu_button_pressed() -> void:
 	GameManager._save()
 	
@@ -136,38 +141,40 @@ func _on_menu_button_pressed() -> void:
 	else:
 		push_error("failed to load shop scene: " + MainMenu)
 
-# shop button
 func _on_shop_button_pressed() -> void:
 	AudioManager.play_menu_open()
-	var shop_scene = load(ShopCommonScene)
+	var next_scene = load(ShopCommonScene)
 	
-	if shop_scene:
-		get_tree().change_scene_to_packed(shop_scene)
+	if next_scene:
+		get_tree().change_scene_to_packed(next_scene)
 		print("transition to shop")
 	else:
 		push_error("failed to load shop scene: " + ShopCommonScene)
 
+func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			AudioManager.play_menu_open()
+			var next_scene = load(ShopCredit)
+			
+			if next_scene:
+				get_tree().change_scene_to_packed(next_scene)
+				print("transition to shop")
+			else:
+				push_error("failed to load shop scene: " + ShopCredit)
 
-func format_number(value: float) -> String:
-	var suffixes = ["", "k", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"]
-	var suffix_index = 0
-	while value >= 1000.0 and suffix_index < suffixes.size() - 1:
-		value /= 1000.0
-		suffix_index += 1
-	# Jeśli liczba jest mała (bez suffixu), pokazujemy jedno miejsce po przecinku
-	if suffix_index == 0:
-		return str(snapped(value, 0.1))
-	# Dla dużych liczb (z literkami) pokazujemy dwa miejsca po przecinku (np. 1.25M)
-	return str(snapped(value, 0.01)) + suffixes[suffix_index]
-# update ui
 func _update_user_interface() -> void:
 	if not GameManager:
 		return
 	
-	CurrentCurrencyLabel.text    = format_number(snapped(GameManager.coins, 0.1)) + " $"
-	PerSecoundCurrencyLabel.text = format_number(snapped(GameManager.coins_per_second, 0.1)) + " DPS"
-
-	CurrentPremiumCurrencyLabel.text = format_number(GameManager.diamonds)
+	# --- TopBar ---
+	if CurrentCurrencyLabel:
+		CurrentCurrencyLabel.text    = Utils.format_number(snapped(GameManager.coins, 0.1)) + " $"
+		PerSecoundCurrencyLabel.text = Utils.format_number(snapped(GameManager.coins_per_second, 0.1)) + " DPS"
+	
+	# --- BottomBar ---	
+	if CurrentPremiumCurrencyLabel:
+		CurrentPremiumCurrencyLabel.text = Utils.format_number(GameManager.diamonds)
 	
 	if not AdManager:
 		return
@@ -181,17 +188,3 @@ func _update_user_interface() -> void:
 		return
 		
 	AdSprite.show()
-	
-
-
-func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			AudioManager.play_menu_open()
-			var shop_scene = load(ShopCredit)
-			
-			if shop_scene:
-				get_tree().change_scene_to_packed(shop_scene)
-				print("transition to shop")
-			else:
-				push_error("failed to load shop scene: " + ShopCommonScene)

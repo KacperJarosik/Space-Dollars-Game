@@ -1,176 +1,34 @@
 # common.tscn
 extends Node2D
 
-@export var ShopCredit: String = "res://Scenes/ShopScene/credits.tscn" # 🛒
-
-func _ready() -> void:
-	print("✅ Shop scene initialized.")
-	
-	building_buttons = [
-		Satelite_Button,
-		Comet_Button,
-		Spaceship_Button,
-		SpaceStation_Button,
-		Moon_Button,
-		Alien_Button,
-		Planet_Button,
-		Star_Button,
-		Galaxy_Button,
-		Universe_Button
-	]
-
-	building_descriptions = [
-		Satelite_Description,
-		Comet_Description,
-		Spaceship_Description,
-		SpaceStation_Description,
-		Moon_Description,
-		Alien_Description,
-		Planet_Description,
-		Star_Description,
-		Galaxy_Description,
-		Universe_Description
-	]
-	# Połączenia przycisków nawigacyjnych
-	menu_button.pressed.connect(_on_menu_button_pressed)
-	back_button.pressed.connect(_on_back_button_pressed)
-
-	# Połączenia przycisków sklepu
-	passive_button.pressed.connect(_on_passive_button_pressed)
-	boosts_button.pressed.connect(_on_boosts_button_pressed)
-	click_button.pressed.connect(_on_click_button_pressed)
-	passive_button.disabled = true
-
-	# połączenie przycisków ulepszeń
-	Satelite_Button.pressed.connect(_upgrade.bind(0))
-	Comet_Button.pressed.connect(_upgrade.bind(1))
-	Spaceship_Button.pressed.connect(_upgrade.bind(2))
-	SpaceStation_Button.pressed.connect(_upgrade.bind(3))
-	Moon_Button.pressed.connect(_upgrade.bind(4))
-	Alien_Button.pressed.connect(_upgrade.bind(5))
-	Planet_Button.pressed.connect(_upgrade.bind(6))
-	Star_Button.pressed.connect(_upgrade.bind(7))
-	Galaxy_Button.pressed.connect(_upgrade.bind(8))
-	Universe_Button.pressed.connect(_upgrade.bind(9))
-	
-	ButtonCheckTimer.timeout.connect(_update_buttons_state)
-	ButtonCheckTimer.wait_time = 0.5
-	ButtonCheckTimer.one_shot = false
-	ButtonCheckTimer.start()
-	_update_buttons_state()
-
-func _process(_delta: float) -> void:
-	_update_user_interface()
-	
-func _upgrade(value: int) -> void:
-	var cost = GameManager.BUILDINGS[value].base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, GameManager.BUILDINGS[value].level)
-	if cost < GameManager.coins:
-		GameManager.coins -= cost
-		GameManager.BUILDINGS[value].level += 1
-		GameManager.coins_per_click += GameManager.BUILDINGS[value].base_dps
-		GameManager._update_total_dps()
-		_update_user_interface()
-		_update_buttons_state()
-	return
-# ================================== AKTUALIZACJA UI ===============================================
-func format_number(value: float) -> String:
-	var suffixes = ["", "k", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"]
-	var suffix_index = 0
-	while value >= 1000.0 and suffix_index < suffixes.size() - 1:
-		value /= 1000.0
-		suffix_index += 1
-	# Jeśli liczba jest mała (bez suffixu), pokazujemy jedno miejsce po przecinku
-	if suffix_index == 0:
-		return str(snapped(value, 0.1))
-	# Dla dużych liczb (z literkami) pokazujemy dwa miejsca po przecinku (np. 1.25M)
-	return str(snapped(value, 0.01)) + suffixes[suffix_index]
-
-func _update_buttons_state():
-	for i in range(GameManager.BUILDINGS.size()):
-		var b = GameManager.BUILDINGS[i]
-		var cost = b.base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, b.level)
-		building_buttons[i].disabled = GameManager.coins < cost
-
-func update_buildings_ui():
-	for i in range(GameManager.BUILDINGS.size()):
-		var b = GameManager.BUILDINGS[i]
-		var owned = GameManager.buildings_owned[i]
-		
-		var cost = b.base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, b.level)
-		var total_dps = b.base_dps * owned
-
-		building_buttons[i].text = format_number(cost) + " $"
-		building_descriptions[i].text = "Lvl " + str(b.level) + "  " + format_number(b.base_dps) + " $/sec"
-		
-
-func _update_user_interface() -> void:
-	if not GameManager:
-		return
-	update_buildings_ui()
-	# --- TopBar ---
-	if current_currency_label:
-		current_currency_label.text = format_number(GameManager.coins) + " $"
-		PerSecoundCurrencyLabel.text = format_number(snapped(GameManager.coins_per_second, 0.1)) + " DPS"
-# ==================================================================================================
-
-# ======================================= PRZYCISKI NAWIGACYJNE ====================================
-# --- Przejście do Menu ---
-func _on_menu_button_pressed() -> void:
-	AudioManager.play_menu_open()
-	var next_scene := load(MainMenu)
-	if next_scene:
-		get_tree().change_scene_to_packed(next_scene)
-
-# --- Przejście Back ---
-func _on_back_button_pressed() -> void:
-	AudioManager.play_menu_close()
-	var main_scene := load(MainScene)
-	if main_scene:
-		get_tree().change_scene_to_packed(main_scene)
-
-# --- Passive Upgrade ---
-func _on_passive_button_pressed() -> void:
-	AudioManager.play_menu_open()
-	var scene := load(COMMON_SCENE_PATH)
-	if scene:
-		get_tree().change_scene_to_packed(scene)
-	
-
-# --- Boosts ---
-func _on_boosts_button_pressed() -> void:
-	AudioManager.play_menu_open()
-	var scene := load(BOOSTS_SCENE_PATH)
-	if scene:
-		get_tree().change_scene_to_packed(scene)
-
-# --- Click Upgrade ---
-func _on_click_button_pressed() -> void:
-	AudioManager.play_menu_open()
-	var scene := load(CLICK_SCENE_PATH)
-	if scene:
-		get_tree().change_scene_to_packed(scene)
-		
-# ==================================================================================================
-
-# ======================================= ZMIENNE ====================================
 @export var MainMenu: String = "res://Scenes/MainMenu/main_menu.tscn"
+
+# ---  ---
 @export var MainScene: String = "res://Scenes/MainScene/main_scene.tscn"
 
-@onready var GameManager = get_node("/root/GameManager")
+# ---  ---
+@export var ShopClickScene  : String = "res://Scenes/ShopScene/click.tscn" 
+@export var ShopCommonScene : String = "res://Scenes/ShopScene/common.tscn" 
+@export var ShopBoostScene  : String = "res://Scenes/ShopScene/boosts_scene.tscn" 
 
-# 🟦 Przyciski UI
-@onready var menu_button: Button = $UserInterface/BottomBox/MainMenuButton
-@onready var back_button: Button = $UserInterface/BottomBox/BackButton
+@export var ShopCredit      : String = "res://Scenes/ShopScene/credits.tscn" 
 
-# 🟩 Przyciski sklepu
-@onready var passive_button: Button = $"UserInterface/Passive Upgrade/Button"
-@onready var boosts_button: Button = $"UserInterface/Boosts/Button"
-@onready var click_button: Button = $"UserInterface/Click Upgrade/Button"
+# --- TopBar ---
+@onready var CurrentCurrencyLabel    : Label = $UserInterface/TopBar/CurrentCurrencyLabel
+@onready var PerSecoundCurrencyLabel : Label = $UserInterface/TopBar/PerSecoundCurrencyLabel
 
-# 🟩 Ścieżki do scen
-const COMMON_SCENE_PATH := "res://Scenes/ShopScene/common.tscn"
-const BOOSTS_SCENE_PATH  := "res://Scenes/ShopScene/boosts_scene.tscn"
-const CLICK_SCENE_PATH   := "res://Scenes/ShopScene/click.tscn"
+# ---  ---
+@onready var ClickButton  : Button = $"UserInterface/Click Upgrade/Button"
+@onready var CommonButton : Button = $"UserInterface/Passive Upgrade/Button"
+@onready var BoostsButton : Button = $"UserInterface/Boosts/Button"
+
+# --- BottomBar ---
+@onready var MainMenuButton : Button = $UserInterface/BottomBox/MainMenuButton
+@onready var BackButton     : Button = $UserInterface/BottomBox/BackButton
+
+# --- Diamonds ---
+@onready var DiamondSprite               : TextureRect = $UserInterface/BottomBox/PremiumCurrencyBox/TextureRect
+@onready var CurrentPremiumCurrencyLabel : Label = $UserInterface/BottomBox/PremiumCurrencyBox/CurrentPremiumCurrencyLabel
 
 # Satelite
 @onready var Satelite_Button: Button = $UserInterface/Upgrades/Satelite/Upgrade/Button
@@ -202,14 +60,126 @@ const CLICK_SCENE_PATH   := "res://Scenes/ShopScene/click.tscn"
 # Universe
 @onready var Universe_Button: Button = $UserInterface/Upgrades/Universe/Upgrade/Button
 @onready var Universe_Description: Label = $UserInterface/Upgrades/Universe/Description
-#topbar
-@onready var current_currency_label: Label = $UserInterface/TopBar/CurrentCurrencyLabel
-@onready var PerSecoundCurrencyLabel : Label = $UserInterface/TopBar/PerSecoundCurrencyLabel
 
-@onready var ButtonCheckTimer : Timer = $ButtonCheckTimer
+@onready var CommonButtons: Array
+@onready var CommonDescriptions: Array
 
-@onready var building_buttons: Array
-@onready var building_descriptions: Array
+func _ready() -> void:
+	print("✅ CommonShopScene initialized.")
+	
+	CommonButtons = [
+		Satelite_Button, Comet_Button, Spaceship_Button,
+		SpaceStation_Button, Moon_Button, Alien_Button,
+		Planet_Button, Star_Button, Galaxy_Button,
+		Universe_Button
+	]
+
+	CommonDescriptions = [
+		Satelite_Description, Comet_Description, Spaceship_Description,
+		SpaceStation_Description, Moon_Description, Alien_Description, 
+		Planet_Description, Star_Description, Galaxy_Description,
+		Universe_Description
+	]
+	
+	MainMenuButton.pressed.connect(_on_menu_button_pressed)
+	BackButton.pressed.connect(_on_back_button_pressed)
+	
+	ClickButton.pressed.connect(_on_click_button_pressed)
+	CommonButton.pressed.connect(_on_passive_button_pressed)
+	CommonButton.disabled = true
+	
+	BoostsButton.pressed.connect(_on_boosts_button_pressed)
+	
+	Satelite_Button.pressed.connect(_upgrade.bind(0))
+	Comet_Button.pressed.connect(_upgrade.bind(1))
+	Spaceship_Button.pressed.connect(_upgrade.bind(2))
+	SpaceStation_Button.pressed.connect(_upgrade.bind(3))
+	Moon_Button.pressed.connect(_upgrade.bind(4))
+	Alien_Button.pressed.connect(_upgrade.bind(5))
+	Planet_Button.pressed.connect(_upgrade.bind(6))
+	Star_Button.pressed.connect(_upgrade.bind(7))
+	Galaxy_Button.pressed.connect(_upgrade.bind(8))
+	Universe_Button.pressed.connect(_upgrade.bind(9))
+	
+	_update_user_interface()
+
+func _process(_delta: float) -> void:
+	_update_user_interface()
+	
+func _upgrade(value: int) -> void:
+	var cost = GameManager.BUILDINGS[value].base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, GameManager.BUILDINGS[value].level)
+	if cost < GameManager.coins:
+		GameManager.coins -= cost
+		GameManager.BUILDINGS[value].level += 1
+		GameManager.coins_per_click += GameManager.BUILDINGS[value].base_dps
+		GameManager._update_total_dps()
+		_update_user_interface()
+
+func _update_buildings_upgrades_buttons():
+	for i in range(GameManager.BUILDINGS.size()):
+		var b = GameManager.BUILDINGS[i]
+		var cost = b.base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, b.level)
+		CommonButtons[i].disabled = GameManager.coins < cost
+
+func _update_buildings_upgrades_ui():
+	for i in range(GameManager.BUILDINGS.size()):
+		var b = GameManager.BUILDINGS[i]
+		var owned = GameManager.buildings_owned[i]
+		
+		var cost = b.base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, b.level)
+		var total_dps = b.base_dps * owned
+
+		CommonButtons[i].text = Utils.format_number(cost) + " $"
+		CommonDescriptions[i].text = "Lvl " + str(b.level) + "  " + Utils.format_number(b.base_dps) + " $/sec"
+
+func _update_user_interface() -> void:
+	if not GameManager:
+		return
+	
+	# --- TopBar ---
+	if CurrentCurrencyLabel:
+		CurrentCurrencyLabel.text    = Utils.format_number(GameManager.coins) + " $"
+		PerSecoundCurrencyLabel.text = Utils.format_number(snapped(GameManager.coins_per_second, 0.1)) + " DPS"
+	
+	# --- BottomBar ---	
+	if CurrentPremiumCurrencyLabel:
+		CurrentPremiumCurrencyLabel.text = Utils.format_number(GameManager.diamonds)
+	
+	# --- Upgrades ---	
+	_update_buildings_upgrades_ui()
+	
+	_update_buildings_upgrades_buttons()
+
+
+func _on_menu_button_pressed() -> void:
+	AudioManager.play_menu_open()
+	var next_scene := load(MainMenu)
+	if next_scene:
+		get_tree().change_scene_to_packed(next_scene)
+
+func _on_back_button_pressed() -> void:
+	AudioManager.play_menu_close()
+	var main_scene := load(MainScene)
+	if main_scene:
+		get_tree().change_scene_to_packed(main_scene)
+
+func _on_passive_button_pressed() -> void:
+	AudioManager.play_menu_open()
+	var scene := load(ShopCommonScene)
+	if scene:
+		get_tree().change_scene_to_packed(scene)
+
+func _on_boosts_button_pressed() -> void:
+	AudioManager.play_menu_open()
+	var scene := load(ShopBoostScene)
+	if scene:
+		get_tree().change_scene_to_packed(scene)
+
+func _on_click_button_pressed() -> void:
+	AudioManager.play_menu_open()
+	var scene := load(ShopClickScene)
+	if scene:
+		get_tree().change_scene_to_packed(scene)
 
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton:
