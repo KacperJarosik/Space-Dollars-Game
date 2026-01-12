@@ -19,12 +19,12 @@ size = Vector2(226, 168)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nrq7t"]
 shader = ExtResource("8_wva8g")
-shader_parameter/wave_count = 12.0
-shader_parameter/speed = 6.0
-shader_parameter/height = 0.006
+shader_parameter/wave_count = 5.00000019
+shader_parameter/speed = 2.000000095
+shader_parameter/height = 0.002000000095
 shader_parameter/ripple_center = Vector2(0.5, 0.5)
 shader_parameter/ripple_time = -1.0
-shader_parameter/duration = 0.6
+shader_parameter/duration = 0.1
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wva8g"]
 animations = [{

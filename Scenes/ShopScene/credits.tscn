@@ -18,6 +18,12 @@ size = Vector2(116.5, 105)
 
 [node name="ShopBoostsScene" type="Node2D"]
 script = ExtResource("1_2mi5g")
+MainMenu = null
+MainScene = null
+ShopClickScene = null
+ShopCommonScene = null
+ShopBoostScene = null
+ShopCredit = null
 
 [node name="Background" type="Sprite2D" parent="."]
 position = Vector2(540, 1170)

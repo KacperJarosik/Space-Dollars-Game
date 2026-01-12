@@ -31,14 +31,14 @@ extends Node2D
 
 # 💎 Google Play Billing
 var billing_client: BillingClient
-var products := {}  # Przechowuje informacje o produktach
+var products := {}  
 
 # Product IDs (muszą się zgadzać z tymi w Google Play Console)
 const PRODUCT_IDS := {
-	"2137quantum_spark": {"diamonds": 100, "name": "Quantum Spark"},
-	"2137photon_surge": {"diamonds": 500, "name": "Photon Surge"},
-	"2137graviton_flux": {"diamonds": 2000, "name": "Graviton Flux"},
-	"2137singularity": {"diamonds": 10000, "name": "Singularity"}
+	"quantum_spark": {"diamonds": 100, "name": "Quantum Spark"},
+	"photon_surge": {"diamonds": 500, "name": "Photon Surge"},
+	"graviton_flux": {"diamonds": 2000, "name": "Graviton Flux"},
+	"singularity": {"diamonds": 10000, "name": "Singularity"}
 }
 
 func _ready() -> void:
@@ -106,16 +106,16 @@ func _on_product_details_response(query_result: Dictionary) -> void:
 
 # === PURCHASE HANDLERS ===
 func _on_1_button_pressed() -> void:
-	_purchase_diamonds("2137quantum_spark")
+	_purchase_diamonds("quantum_spark")
 
 func _on_2_button_pressed() -> void:
-	_purchase_diamonds("2137photon_surge")
+	_purchase_diamonds("photon_surge")
 
 func _on_3_button_pressed() -> void:
-	_purchase_diamonds("2137graviton_flux")
+	_purchase_diamonds("graviton_flux")
 
 func _on_4_button_pressed() -> void:
-	_purchase_diamonds("2137singularity")
+	_purchase_diamonds("singularity")
 
 func _purchase_diamonds(product_id: String) -> void:
 	if not billing_client or not billing_client.is_ready():
@@ -176,20 +176,6 @@ func _on_consume_response(result: Dictionary) -> void:
 		print("Billing: Błąd konsumpcji - ", result.debug_message)
 		# Spróbuj ponownie później lub zapisz token do ponownego przetworzenia
 
-# Opcjonalnie: mapowanie token → product_id (jeśli chcesz trackować)
-var pending_purchases := {}  # token: product_id
-
-func _award_diamonds_for_token(purchase_token: String) -> void:
-	# Jeśli trackowałeś zakupy, znajdź product_id
-	if pending_purchases.has(purchase_token):
-		var product_id = pending_purchases[purchase_token]
-		_award_diamonds(product_id)
-		pending_purchases.erase(purchase_token)
-	else:
-		# Fallback: znajdź ostatni zakup w historii
-		# (w produkcji, lepiej trackować dokładnie)
-		print("Billing: Nie można dopasować zakupu do produktu")
-
 func _award_diamonds(product_id: String) -> void:
 	if not PRODUCT_IDS.has(product_id):
 		return
@@ -197,32 +183,32 @@ func _award_diamonds(product_id: String) -> void:
 	var diamonds = PRODUCT_IDS[product_id].diamonds
 	GameManager.diamonds += diamonds
 	
-	AudioManager.play_purchase_success()  # Jeśli masz taki dźwięk
-	_show_success_popup("Otrzymano %d 💎!" % diamonds)
-	
-	print("Billing: Przyznano %d diamentów" % diamonds)
+	_show_success_popup("otrzymano %d!" % diamonds)
 
-# === UI POPUPS (opcjonalne, zaimplementuj własne) ===
 func _show_error_popup(message: String) -> void:
 	# TODO: Pokaż popup z błędem
+	AudioManager.play_popup()
+	
 	print("ERROR: ", message)
 
 func _show_info_popup(message: String) -> void:
 	# TODO: Pokaż popup z informacją
+	AudioManager.play_popup()
+	
 	print("INFO: ", message)
 
 func _show_success_popup(message: String) -> void:
 	# TODO: Pokaż popup z sukcesem
+	AudioManager.play_popup()
+	
 	print("SUCCESS: ", message)
 
-# --- Przejście do Menu ---
 func _on_menu_button_pressed() -> void:
 	AudioManager.play_menu_open()
 	var next_scene := load(MainMenu)
 	if next_scene:
 		get_tree().change_scene_to_packed(next_scene)
 
-# --- Przejście Back ---
 func _on_back_button_pressed() -> void:
 	AudioManager.play_menu_close()
 	var main_scene := load(MainScene)
