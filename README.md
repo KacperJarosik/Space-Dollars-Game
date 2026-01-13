@@ -140,6 +140,12 @@ Skorygowanie oblicznia kosztów obiektów w sklepie, aby odpowiadały symulacji
 
 Dostosowywanie shadera pod urządzenia mobilne (inny wyglad na pc, inny na smartfonie)
 
+### Source grafik:
+- https://www.svgrepo.com/
+- https://joffreybvn.itch.io/planets-pack1
+- https://falkisdreadnour.itch.io/pixelated-planetsinclude-2k-and-4k-hd
+- https://talhagulbahar.itch.io/clouds-and-backgrounds
+
 ## **Jakub Jaworski**
 Role:
 1) Game Developer/Programmer
