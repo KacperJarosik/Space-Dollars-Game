@@ -138,6 +138,8 @@ Poprawa wyświetlania się przycisków w sklpie (disabled, kiedy nie można kupi
 
 Skorygowanie oblicznia kosztów obiektów w sklepie, aby odpowiadały symulacji
 
+Dostosowywanie shadera pod urządzenia mobilne (inny wyglad na pc, inny na smartfonie)
+
 ## **Jakub Jaworski**
 Role:
 1) Game Developer/Programmer
@@ -202,5 +204,23 @@ miejsce na powszechnie wykorzystywane funkcję
 ### 11) Dodanie Materaiałów do Sklepu
 - store/*
 
-Dostosowywanie shadera pod urządzenia mobilne (inny wyglad na pc, inny na smartfonie)
+## **Jakub Wiślicki**
+Role:
+1) Lead Game Ethics Designer
+2) "Great mathematician" (economy and monetization designer)
 
+## Wykonane prace:
+### 1. Stworzenie pierwszej koncepcji gry oraz współtworzenie koncepcji w trakcie prac.
+Pierwotna koncepcja gry (mockup) powstał w oprogramowaniu Figma. Celem było zakreślenie koncepcji rozgrywki oraz zwizualizowanie układu UI. Projekt od tego czasu przeszedł ewolucję.
+
+### 2. Opiniodawstwo względem koncepcji wizualnej gry. 
+Projekt wizualny przejęła ode mnie Sara Tkaczyk, która następnie dokonała znaczących popraw, jednocześnie posilając się moimi opiniami.
+
+### 3. Stworzenie ścieżki muzycznej do gry.
+#### [1. Space Dolars OST - Main Theme](https://soundcloud.com/jakub-wi-licki/space-dolars-ost-main-theme)
+Jest to prosty utwór wykonany przy pomocy DAW'a [Bandlab](https://www.bandlab.com). Sam utwór dostępny jest na serwisie Soundcloud.
+
+### 4. Opracowanie, przygotowanie oraz przeprowadzenie symulacji stanu gry.
+Symulacja gry pozwoliła na oszacowanie czasu gry, tempa przyrostu oraz czasu oczekiwania na optymalne ulepszenie. W celu osiągnięcia rozgrywki początkowo dynamicznej, a w późniejszych etapach wolniejszej (co miało pozytywnie wpłynąć na zakup w sklepie) początkowo dane w symulacji zostały zapożyczone z bliźniaczej gry Cookie Clicker, a wraz z kolejnymi wynikami zostały przekształcone w celu osiągnięcia zadowalających zespół efektów.
+
+### 5. Współtworzenie dokumentu opisującego mechaniki/system monetyzacji do zaimplementowania w grze.
