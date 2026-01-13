@@ -138,5 +138,69 @@ Poprawa wyświetlania się przycisków w sklpie (disabled, kiedy nie można kupi
 
 Skorygowanie oblicznia kosztów obiektów w sklepie, aby odpowiadały symulacji
 
+## **Jakub Jaworski**
+Role:
+1) Game Developer/Programmer
+2) Level/Mechanics Designer
+## Wykonane prace:
+### 1) Współtworzenie konceptu gry
+
+### 2) Stworzenie Scen
+- Menu Aplikacji `main_menu.tscn` `main_menu.gd`
+pierwotne utworzenie
+
+- Ad Menager Aplikacji `ad_menager.tscn` `ad_menager.gd`
+element aplikacji odpowiedzialny za zarządzanie reklamami
+
+### 3) Rozszerzenie Funkcjonalności Scen
+- Ekran Główny Aplikacji `main_scene.tscn` `main_scene.gd`
+poprawienie kodu
+dodanie możliwości odtwarzania reklam
+
+- Sklep - Common Upgrades `common.tscn` `passive_scene.gd`
+- Sklep - Boosts 		  `boosts_scene.tscn` `boosts_scene.gd`
+- Sklep - Click  Upgrades `click.tscn` `click_scene.gd`
+poprawienie kodu
+dodanie możliwości przejścia do sceny Credits
+poprawnienie sposobu aktualiacji stanu sceny
+  
+- Sklep - Credits `credits.tscn` `credits.gd`
+zaimplementowanie całości
+skelp umożliwiający zakup waluty wirtualnej, zawieraja podstawowe funkcjonalności sklapu jaki implementaję pluginu GodotGooglePlayBilling
+
+### 4) Implamentacja Wizualna Scen
+- Sklep - Credits `credits.tscn`
+
+<img width="270" height="585" alt="image" src="https://github.com/user-attachments/assets/fa2078b3-68c1-42c9-b110-aa0dcebc3bad" />
+
+
+### 5) Stworzenie Skryptów Globalnych
+- game manager `game_manager.gd`
+główny element Aplikacji, odpowiadający za zarządzanie stanem rozgrywki, wczytywanie, zapisywanie, przychód, zawartość sklepu
+
+- utils `utils.gd`
+miejsce na powszechnie wykorzystywane funkcję
+
+### 6) Rozszerzenie Funkcjonalności Skryptów Globalnych
+- audio `audio_manager.gd`
+
+
+### 7) Dodanie / Implementacja pluginów
+- AdmobPlugin `plugins/AdmobPlugin`
+
+- GodotGooglePlayBilling `plugins/GodotGooglePlayBilling`
+
+### 8) Wygenerowanie Klucza Aplikacji
+- key/eeia_arts.keystore
+
+### 9) Wygenerowanie Obrazu Aplikacji
+- build/pgianup2025.space_dolars.build.aab
+
+### 10) Stworzenie Linku z Privacy Policy
+- [privacy policy](https://parsley026.github.io/space_dollars_privacy_policy/privacy_policy)
+
+### 11) Dodanie Materaiałów do Sklepu
+- store/*
+
 Dostosowywanie shadera pod urządzenia mobilne (inny wyglad na pc, inny na smartfonie)
 
