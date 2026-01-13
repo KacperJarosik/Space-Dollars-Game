@@ -65,7 +65,7 @@ Role:
 3) Great Mathematician
 
 ## Wykonane prace:
-### 1. Stworzenie graficznego mockup'u gry.
+### 1. Zaprojektowanie warstwy wizualnej gry / graphical guide.
 <img width="270" height="585" alt="obraz" src="https://github.com/user-attachments/assets/8b105bfd-3236-436a-b8f6-cc29980b557a" />
 <img width="270" height="585" alt="obraz" src="https://github.com/user-attachments/assets/e19b5d08-a777-4b85-bb84-f20cdec055ac" />
 <img width="270" height="585" alt="obraz" src="https://github.com/user-attachments/assets/a7d50589-ef67-41f1-8fba-947b20aaa994" />
