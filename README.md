@@ -227,6 +227,13 @@ Pierwotna koncepcja gry (mockup) powstał w oprogramowaniu Figma. Celem było za
 ### 2. Opiniodawstwo względem koncepcji wizualnej gry. 
 Projekt wizualny przejęła ode mnie Sara Tkaczyk, która następnie dokonała znaczących popraw, jednocześnie posilając się moimi opiniami.
 
+### 3. Przygotowanie ikony oraz baneru aplikacji.
+#### Ikona
+<img width="435" height="460" alt="obraz" src="https://github.com/user-attachments/assets/62032ac0-a087-4f73-add4-2fe74a4660f5" />
+
+#### Baner
+<img width="1024" height="500" alt="baner" src="https://github.com/user-attachments/assets/8bd5d785-fc74-418c-aac9-4b573af53bdb" />
+
 ### 3. Stworzenie ścieżki muzycznej do gry.
 #### [1. Space Dolars OST - Main Theme](https://soundcloud.com/jakub-wi-licki/space-dolars-ost-main-theme)
 Jest to prosty utwór wykonany przy pomocy DAW'a [Bandlab](https://www.bandlab.com). Sam utwór dostępny jest na serwisie Soundcloud.
@@ -235,7 +242,6 @@ Jest to prosty utwór wykonany przy pomocy DAW'a [Bandlab](https://www.bandlab.c
 Symulacja gry pozwoliła na oszacowanie czasu gry, tempa przyrostu oraz czasu oczekiwania na optymalne ulepszenie. W celu osiągnięcia rozgrywki początkowo dynamicznej, a w późniejszych etapach wolniejszej (co miało pozytywnie wpłynąć na zakup w sklepie) początkowo dane w symulacji zostały zapożyczone z bliźniaczej gry Cookie Clicker, a wraz z kolejnymi wynikami zostały przekształcone w celu osiągnięcia zadowalających zespół efektów.
 
 Wypracowane "nastawy":
-
 https://tulodz-my.sharepoint.com/:x:/g/personal/244481_edu_p_lodz_pl/IQC416VDQv2jQ58TenMyN7PRAZIZPU1M7I-fMjKxK7f8nv8?e=d83LLK
 
 ### 5. Współtworzenie dokumentu opisującego mechaniki/system monetyzacji do zaimplementowania w grze.
