@@ -58,3 +58,85 @@ func format_number(value: float) -> String:
 	# Dla dużych liczb (z literkami) pokazujemy dwa miejsca po przecinku (np. 1.25M)
 	return str(snapped(value, 0.01)) + suffixes[suffix_index]
 ```
+## **Sara Tkaczyk**
+Role:
+1) Game Designer
+2) Graphic Designer/Concept Artist
+3) Great Mathematician
+
+## Wykonane prace:
+### 1. Stworzenie graficznego mockup'u gry.
+<img width="270" height="585" alt="obraz" src="https://github.com/user-attachments/assets/8b105bfd-3236-436a-b8f6-cc29980b557a" />
+<img width="270" height="585" alt="obraz" src="https://github.com/user-attachments/assets/e19b5d08-a777-4b85-bb84-f20cdec055ac" />
+<img width="270" height="585" alt="obraz" src="https://github.com/user-attachments/assets/a7d50589-ef67-41f1-8fba-947b20aaa994" />
+<img width="270" height="585" alt="obraz" src="https://github.com/user-attachments/assets/66559311-dac7-45e5-8bb2-478a01fa9910" />
+<img width="270" height="585" alt="obraz" src="https://github.com/user-attachments/assets/77f83c37-7c4f-4562-92b0-52965f114d13" />
+<img width="270" height="585" alt="obraz" src="https://github.com/user-attachments/assets/5f3557b8-c0fb-4eef-b825-0e81363f9bee" />
+<img width="270" height="585" alt="obraz" src="https://github.com/user-attachments/assets/9260cb05-1b5d-412f-866a-012f3e91fe10" />
+
+### 2. Przygotowanie i dostosowanie/stworzenie assetów i motywów przycisków.
+Własne:
+- kot kosmita
+- przycisk oglądania reklam
+
+Przygotowane i dostosowanie:
+- ikony obiektów w sklepie
+- background i background_frenzy
+- wszystkie inne ikonki oprócz logo gry
+
+Stworzone motywy przycisków:
+- button_themes.tres
+- diamond_button.tres
+
+### 3. Współtworzenie symulacji stanu gry.
+### 4. Współtworzenie koncepcji gry. 
+### 5. Współtworzenie dokumentu opisującego mechaniki/system monetyzacji do zaimplementowania w grze.
+
+### 5. Stworzenie shadera wykonywanego przy klikaniu.
+
+```
+shader_type canvas_item;
+
+uniform float wave_count : hint_range(1.0, 20.0) = 5.0;
+uniform float speed : hint_range(0.0, 10.0) = 2.0;
+uniform float height : hint_range(0.0, 0.05) = 0.002;
+
+uniform vec2 ripple_center = vec2(0.5, 0.5);
+uniform float ripple_time = -1.0;
+uniform float duration = 0.1;
+
+void fragment() {
+	vec2 uv = UV;
+	if (ripple_time >= 0.0) {
+		float t = TIME - ripple_time;
+		if (t < duration) {
+			vec2 dir = uv - ripple_center;
+			float dist = length(dir);
+			float wave = cos(dist * wave_count - t * speed);
+			float attenuation = 1.0 - (t / duration);
+			uv += normalize(dir) * wave * height * attenuation;
+		}
+	}
+	COLOR = texture(TEXTURE, uv);
+}
+```
+
+### 6. Zaimplementownie wyglądu scen.
+
+Main_Menu
+Main_Scene
+
+### 7. Poprawa wyglądu zamplementowanych scen.
+
+common.tscn
+boosts_scene.tscn
+click.tscn
+
+### 8. Testowanie aplikacji i poprawa błędów.
+m.in.
+Poprawa wyświetlania się przycisków w sklpie (disabled, kiedy nie można kupić)
+
+Skorygowanie oblicznia kosztów obiektów w sklepie, aby odpowiadały symulacji
+
+Dostosowywanie shadera pod urządzenia mobilne (inny wyglad na pc, inny na smartfonie)
+
