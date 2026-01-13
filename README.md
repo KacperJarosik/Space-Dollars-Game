@@ -89,6 +89,11 @@ Stworzone motywy przycisków:
 - diamond_button.tres
 
 ### 3. Współtworzenie symulacji stanu gry.
+
+Wypracowane "nastawy":
+
+https://tulodz-my.sharepoint.com/:x:/g/personal/244481_edu_p_lodz_pl/IQC416VDQv2jQ58TenMyN7PRAZIZPU1M7I-fMjKxK7f8nv8?e=d83LLK
+
 ### 4. Współtworzenie koncepcji gry. 
 ### 5. Współtworzenie dokumentu opisującego mechaniki/system monetyzacji do zaimplementowania w grze.
 
@@ -228,5 +233,9 @@ Jest to prosty utwór wykonany przy pomocy DAW'a [Bandlab](https://www.bandlab.c
 
 ### 4. Opracowanie, przygotowanie oraz przeprowadzenie symulacji stanu gry.
 Symulacja gry pozwoliła na oszacowanie czasu gry, tempa przyrostu oraz czasu oczekiwania na optymalne ulepszenie. W celu osiągnięcia rozgrywki początkowo dynamicznej, a w późniejszych etapach wolniejszej (co miało pozytywnie wpłynąć na zakup w sklepie) początkowo dane w symulacji zostały zapożyczone z bliźniaczej gry Cookie Clicker, a wraz z kolejnymi wynikami zostały przekształcone w celu osiągnięcia zadowalających zespół efektów.
+
+Wypracowane "nastawy":
+
+https://tulodz-my.sharepoint.com/:x:/g/personal/244481_edu_p_lodz_pl/IQC416VDQv2jQ58TenMyN7PRAZIZPU1M7I-fMjKxK7f8nv8?e=d83LLK
 
 ### 5. Współtworzenie dokumentu opisującego mechaniki/system monetyzacji do zaimplementowania w grze.
