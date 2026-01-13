@@ -119,7 +119,11 @@ func _update_buildings_upgrades_buttons():
 	for i in range(GameManager.BUILDINGS.size()):
 		var b = GameManager.BUILDINGS[i]
 		var cost = b.base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, b.level)
-		CommonButtons[i].disabled = GameManager.coins < cost
+		var should_disable = GameManager.coins < cost
+		CommonButtons[i].disabled = should_disable
+		CommonButtons[i].focus_mode = Control.FOCUS_NONE if should_disable else Control.FOCUS_ALL
+		if should_disable and CommonButtons[i].has_focus():
+			CommonButtons[i].release_focus()
 
 func _update_buildings_upgrades_ui():
 	for i in range(GameManager.BUILDINGS.size()):
