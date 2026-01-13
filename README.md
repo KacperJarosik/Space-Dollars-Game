@@ -138,6 +138,8 @@ Poprawa wyświetlania się przycisków w sklpie (disabled, kiedy nie można kupi
 
 Skorygowanie oblicznia kosztów obiektów w sklepie, aby odpowiadały symulacji
 
+Dostosowywanie shadera pod urządzenia mobilne (inny wyglad na pc, inny na smartfonie)
+
 ## **Jakub Jaworski**
 Role:
 1) Game Developer/Programmer
@@ -201,8 +203,6 @@ miejsce na powszechnie wykorzystywane funkcję
 
 ### 11) Dodanie Materaiałów do Sklepu
 - store/*
-
-Dostosowywanie shadera pod urządzenia mobilne (inny wyglad na pc, inny na smartfonie)
 
 ## **Jakub Wiślicki**
 Role:
