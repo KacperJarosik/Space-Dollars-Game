@@ -29,11 +29,9 @@ extends Node2D
 @onready var DiamondSprite               : TextureRect = $UserInterface/BottomBox/PremiumCurrencyBox/TextureRect
 @onready var CurrentPremiumCurrencyLabel : Label = $UserInterface/BottomBox/PremiumCurrencyBox/CurrentPremiumCurrencyLabel
 
-# 💎 Google Play Billing
 var billing_client: BillingClient
 var products := {}  
 
-# Product IDs (muszą się zgadzać z tymi w Google Play Console)
 const PRODUCT_IDS := {
 	"quantum_spark": {"diamonds": 100, "name": "Quantum Spark"},
 	"photon_surge": {"diamonds": 500, "name": "Photon Surge"},
@@ -80,12 +78,12 @@ func _init_billing() -> void:
 	billing_client.query_product_details_response.connect(_on_product_details_response)
 	billing_client.on_purchase_updated.connect(_on_purchase_updated)
 	billing_client.consume_purchase_response.connect(_on_consume_response)
-	# Rozpocznij połączenie
+
 	billing_client.start_connection()
 
 func _on_billing_connected() -> void:
 	print("Billing: Połączono!")
-	# Pobierz informacje o produktach
+
 	var product_ids := PRODUCT_IDS.keys()
 	billing_client.query_product_details(product_ids, BillingClient.ProductType.INAPP)
 
@@ -148,33 +146,38 @@ func _on_purchase_updated(result: Dictionary) -> void:
 		_show_error_popup("Zakup nieudany.")
 
 func _process_purchase(purchase: Dictionary) -> void:
-	# Sprawdź stan zakupu
 	if purchase.purchase_state == BillingClient.PurchaseState.PENDING:
-		print("Billing: Zakup oczekuje na potwierdzenie")
 		_show_info_popup("Zakup oczekuje na potwierdzenie płatności.")
 		return
-	
+
 	if purchase.purchase_state != BillingClient.PurchaseState.PURCHASED:
 		return
-	
-	# Znajdź, który produkt został zakupiony
+
 	for product_id in purchase.product_ids:
 		if PRODUCT_IDS.has(product_id):
 			print("Billing: Przetwarzanie zakupu - ", product_id)
-			
-			# Consumable = może być kupione wielokrotnie
+
+			pending_purchases[purchase.purchase_token] = product_id
+
 			billing_client.consume_purchase(purchase.purchase_token)
-			# Nie dodawaj diamentów tutaj - czekaj na potwierdzenie consume
 
 func _on_consume_response(result: Dictionary) -> void:
 	if result.response_code == BillingClient.BillingResponseCode.OK:
 		print("Billing: Zakup skonsumowany - ", result.token)
 		
-		# Teraz możemy przyznać diamenty
 		_award_diamonds_for_token(result.token)
 	else:
 		print("Billing: Błąd konsumpcji - ", result.debug_message)
-		# Spróbuj ponownie później lub zapisz token do ponownego przetworzenia
+
+var pending_purchases := {}
+
+func _award_diamonds_for_token(purchase_token: String) -> void:
+	if pending_purchases.has(purchase_token):
+		var product_id = pending_purchases[purchase_token]
+		_award_diamonds(product_id)
+		pending_purchases.erase(purchase_token)
+	else:
+		print("Billing: Nie można dopasować zakupu do produktu")
 
 func _award_diamonds(product_id: String) -> void:
 	if not PRODUCT_IDS.has(product_id):
