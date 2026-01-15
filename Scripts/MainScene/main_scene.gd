@@ -33,7 +33,10 @@ extends Node2D
 @onready var click_timer : Timer = $UserInterface/ClickTimer
 @onready var  game_timer : Timer = $UserInterface/GameTimer
 
-@onready var Fireworks: GPUParticles2D = $UserInterface/Moon/Fireworks
+@export var FireworkScene: PackedScene
+const MAX_FIREWORKS := 15
+var firework_pool: Array[GPUParticles2D] = []
+var firework_index := 0
 
 var can_click: bool = true
 var default_animation: String = "default"
@@ -62,6 +65,7 @@ func _ready() -> void:
 		ShopButton.pressed.connect(_on_shop_button_pressed)
 
 	_update_user_interface()
+	_init_firework_pool()
 
 func _process(delta: float) -> void:
 	_update_user_interface()
@@ -71,6 +75,16 @@ func _on_coins_changed(new_value: float) -> void:
 	
 func _on_diamonds_changed(new_value: float) -> void:
 	_update_user_interface()
+
+func _init_firework_pool():
+	if not FireworkScene:
+		return
+	for i in range(MAX_FIREWORKS):
+		var fw_node = FireworkScene.instantiate() as Node2D
+		add_child(fw_node)
+		var particles = fw_node.get_node("GPUParticles2D") as GPUParticles2D
+		particles.emitting = false
+		firework_pool.append(fw_node)
 
 func _on_ad_input_event(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
@@ -123,12 +137,19 @@ func trigger_ripple(screen_pos: Vector2) -> void:
 	mat.set_shader_parameter("ripple_time", Time.get_ticks_msec() / 1000.0)
 	
 func emit_fireworks(screen_pos: Vector2) -> void:
-	if not Fireworks:
+	if not FireworkScene:
 		return
+	var fw = FireworkScene.instantiate() as Node2D
+	fw.global_position = screen_pos
+	var effects_node = get_node("UserInterface/Effects")
+	effects_node.add_child(fw)
+	fw.z_index = 0
+	var particles = fw.get_node("GPUParticles2D")
+	particles.emitting = true
 
-	Fireworks.global_position = screen_pos
-	Fireworks.restart()
-	Fireworks.emitting = true
+	particles.finished.connect(func():
+		fw.queue_free()
+	)
 
 func _hide_click_circle():
 	var mat := MoonSprite.material as ShaderMaterial
