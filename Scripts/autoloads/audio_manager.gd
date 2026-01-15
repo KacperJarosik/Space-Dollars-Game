@@ -11,8 +11,8 @@ extends Node
 @onready var     ad_clicked : AudioStream = preload("res://Assets/sfx/button_click.ogg")
 
 # --- 🔊 Odtwarzacze ---
-@onready var ui_player: AudioStreamPlayer = AudioStreamPlayer.new()
-@onready var sfx_player: AudioStreamPlayer = AudioStreamPlayer.new()
+@onready var ui_player:    AudioStreamPlayer = AudioStreamPlayer.new()
+@onready var sfx_player:   AudioStreamPlayer = AudioStreamPlayer.new()
 @onready var music_player: AudioStreamPlayer = AudioStreamPlayer.new()
 
 func _ready() -> void:

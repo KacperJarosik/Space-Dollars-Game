@@ -5,7 +5,7 @@ signal diamonds_changed(new_value: float)
 
 const SPACE_DOLARS_OST___MAIN_THEME = preload("res://Assets/Space Dolars OST - Main Theme.ogg")
 #@export var progress_data: String = "res://Resources/Progress/progress_data.tres"
-@export var progress_data: String = "user://Progress/progress_data.tres"
+@export  var progress_data: String = "user://Progress/progress_data.tres"
 @onready var game_timer: Timer = $UserInterface/GameTimer if has_node("UserInterface/GameTimer") else null
 
 const SAVE_FILE_PATH: String = "user://savegame.tres"
@@ -36,6 +36,42 @@ var CLICK_UPGRADES := [
 	{name = "Touch of Universal Fortune",	base_cost = 5000000000000,  is_bought = false},
 	{name = "Finger of Time ond Space",		base_cost = 50000000000000, is_bought = false},
 ]
+
+var CreditShopContent := [
+	{id = "quantum_spark", name = "Quantum Spark", price = 6.09,   diamonds = 100},
+	{id = "photon_surge",  name = "Photon Surge",  price = 24.99,  diamonds = 500},
+	{id = "graviton_flux", name = "Graviton Flux", price = 85.99,  diamonds = 2000} ,
+	{id = "singularity",   name = "Singularity",   price = 309.99, diamonds = 10000},
+]
+
+var PremiumShopContent := [
+	{name = "Instant Star Profit", cost = 10,   multiplier = 100,  type = 'click'},
+	{name = "Cosmic Mega Payout",  cost = 100,  multiplier = 1000, type = 'click'},
+	
+	{name = "Nebula Time Vault",   cost = 100,  multiplier = 20,   type = 'min'},
+	{name = "Galactic Time Hoard", cost = 300,  multiplier = 60,   type = 'min'},
+	
+	{name = "Quantum Prosperity",  cost = 1500, multiplier = 5,    type = 'h'},
+	{name = "Black Hole Wealth",   cost = 3000, multiplier = 10,   type = 'h'},
+]
+
+var PremiumShopUniqueContent := [
+	{name = "Stellar Boost",                cost = 10,    bought = false},
+	{name = "Quantum Money Surge",          cost = 1500,  bought = false},
+	
+	{name = "Comet Clicker",                cost = 50,    bought = false},
+	{name = "Meteor Click Amplifier",       cost = 2000,  bought = false},
+
+	{name = "Universal Savings",            cost = 750,   bought = false},
+	{name = "Omniversal Discount",          cost = 10000, bought = false},
+	
+	{name = "Orbital Builder Discount",     cost = 150,   bought = false},
+	{name = "Nebula Upgrade Rebate",        cost = 500,   bought = false},
+	{name = "Galactic Construction Rebate", cost = 5000,  bought = false},
+	{name = "Cosmic Upgrade Savings",       cost = 7500,  bought = false},
+]
+
+
 
 # stan gry
 @export var coins: float = 0.0
@@ -267,12 +303,10 @@ func activate_money_x2(duration: float = 600.0) -> void:
 	print("🚀 Money x2 activated for " + str(duration) + "s")
 	_update_total_dps()
 
-
 func _on_money_x2_timeout() -> void:
 	is_money_x2_active = false
 	print("🕒 Money x2 expired.")
 	_update_total_dps()
-
 
 # --- Dochód offline ---
 func _apply_offline_income() -> void:
@@ -281,18 +315,6 @@ func _apply_offline_income() -> void:
 	if delta > 0:
 		coins += delta * coins_per_second/ 60
 		emit_signal("coins_changed", coins)
-
-#func _ensure_save_dir():
-	#var dir = DirAccess.open("user://")
-	#if dir:
-		#if not dir.dir_exists("Progress"):
-			#dir.make_dir("Progress")
-#
-#func _init_progress_file():
-	#_ensure_save_dir()
-	#if not FileAccess.file_exists(progress_data):
-		#var progress_res = Resource.new()
-		#ResourceSaver.save(progress_res, progress_data)
 
 # --- Zapis gry ---
 func _save() -> void:

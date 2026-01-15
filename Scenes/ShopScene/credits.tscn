@@ -68,55 +68,75 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -396.0
+offset_left = -449.0
 offset_top = -94.0
-offset_right = 502.0
+offset_right = 449.0
 offset_bottom = 94.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades"]
-custom_minimum_size = Vector2(540.5, 0)
+[node name="ScrollContainer" type="ScrollContainer" parent="UserInterface/Upgrades"]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.442
-anchor_top = -0.191
-anchor_right = 0.442
-anchor_bottom = -0.191
-offset_left = -501.916
-offset_top = -550.092
-offset_right = 501.084
-offset_bottom = 1017.91
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.0
+offset_top = -680.0
+offset_right = 502.0
+offset_bottom = 888.00195
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer"]
+custom_minimum_size = Vector2(540.5, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 25
 
-[node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades/VBoxContainer"]
+[node name="Panel" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+
+[node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.5
+offset_top = -75.0
+offset_right = 501.5
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/VBoxContainer/Click1"]
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel/Click1"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 texture = ExtResource("3_8gxky")
 stretch_mode = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click1"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel/Click1"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click1/VBoxContainer"]
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel/Click1/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
 theme_override_fonts/font = ExtResource("4_w7stn")
 theme_override_font_sizes/font_size = 45
-text = "     Tiny Spark"
+text = "     Quantum Spark"
 vertical_alignment = 1
 
-[node name="Click Price2" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click1/VBoxContainer"]
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel/Click1/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
@@ -125,10 +145,10 @@ theme_override_font_sizes/font_size = 45
 text = "     100 Diamonds"
 vertical_alignment = 1
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click1"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel/Click1"]
 layout_mode = 2
 
-[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click1/VBoxContainer2"]
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel/Click1/VBoxContainer2"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
@@ -138,7 +158,7 @@ text = "4.99 pln"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/VBoxContainer/Click1/VBoxContainer2"]
+[node name="Button" type="Button" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel/Click1/VBoxContainer2"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -147,22 +167,37 @@ theme = ExtResource("3_2mi5g")
 theme_override_font_sizes/font_size = 50
 text = "Buy"
 
-[node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades/VBoxContainer"]
+[node name="Panel2" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+
+[node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel2"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.5
+offset_top = -75.0
+offset_right = 501.5
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/VBoxContainer/Click2"]
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel2/Click2"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 texture = ExtResource("3_8gxky")
 stretch_mode = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click2"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel2/Click2"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click2/VBoxContainer"]
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel2/Click2/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
@@ -171,7 +206,7 @@ theme_override_font_sizes/font_size = 45
 text = "     Photon Surge"
 vertical_alignment = 1
 
-[node name="Click Price2" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click2/VBoxContainer"]
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel2/Click2/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
@@ -180,10 +215,10 @@ theme_override_font_sizes/font_size = 45
 text = "     500 Diamonds"
 vertical_alignment = 1
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click2"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel2/Click2"]
 layout_mode = 2
 
-[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click2/VBoxContainer2"]
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel2/Click2/VBoxContainer2"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
@@ -193,7 +228,7 @@ text = "19.99 pln"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/VBoxContainer/Click2/VBoxContainer2"]
+[node name="Button" type="Button" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel2/Click2/VBoxContainer2"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -202,22 +237,37 @@ theme = ExtResource("3_2mi5g")
 theme_override_font_sizes/font_size = 50
 text = "Buy"
 
-[node name="Click3" type="HBoxContainer" parent="UserInterface/Upgrades/VBoxContainer"]
+[node name="Panel3" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+
+[node name="Click3" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel3"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.5
+offset_top = -75.0
+offset_right = 501.5
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/VBoxContainer/Click3"]
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel3/Click3"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 texture = ExtResource("3_8gxky")
 stretch_mode = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click3"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel3/Click3"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click3/VBoxContainer"]
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel3/Click3/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
@@ -226,7 +276,7 @@ theme_override_font_sizes/font_size = 45
 text = "     Graviton Flux"
 vertical_alignment = 1
 
-[node name="Click Price2" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click3/VBoxContainer"]
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel3/Click3/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
@@ -235,10 +285,10 @@ theme_override_font_sizes/font_size = 45
 text = "     2 000 Diamonds"
 vertical_alignment = 1
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click3"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel3/Click3"]
 layout_mode = 2
 
-[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click3/VBoxContainer2"]
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel3/Click3/VBoxContainer2"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
@@ -248,7 +298,7 @@ text = "69.99 pln"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/VBoxContainer/Click3/VBoxContainer2"]
+[node name="Button" type="Button" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel3/Click3/VBoxContainer2"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -257,22 +307,37 @@ theme = ExtResource("3_2mi5g")
 theme_override_font_sizes/font_size = 50
 text = "Buy"
 
-[node name="Click4" type="HBoxContainer" parent="UserInterface/Upgrades/VBoxContainer"]
+[node name="Panel4" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+
+[node name="Click4" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel4"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.5
+offset_top = -75.0
+offset_right = 501.5
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/VBoxContainer/Click4"]
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel4/Click4"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 texture = ExtResource("3_8gxky")
 stretch_mode = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click4"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel4/Click4"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click4/VBoxContainer"]
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel4/Click4/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
@@ -281,7 +346,7 @@ theme_override_font_sizes/font_size = 45
 text = "     Singularity"
 vertical_alignment = 1
 
-[node name="Click Price2" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click4/VBoxContainer"]
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel4/Click4/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
@@ -290,10 +355,10 @@ theme_override_font_sizes/font_size = 45
 text = "     10 000 Diamonds"
 vertical_alignment = 1
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/VBoxContainer/Click4"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel4/Click4"]
 layout_mode = 2
 
-[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/VBoxContainer/Click4/VBoxContainer2"]
+[node name="Click Price1" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel4/Click4/VBoxContainer2"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
@@ -303,7 +368,7 @@ text = "249.99 pln"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/VBoxContainer/Click4/VBoxContainer2"]
+[node name="Button" type="Button" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel4/Click4/VBoxContainer2"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -443,25 +508,10 @@ position = Vector2(85, 93)
 position = Vector2(-2.25, 1.5)
 shape = SubResource("RectangleShape2D_8gxky")
 
-[node name="Labels" type="Control" parent="UserInterface"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 271.5
-offset_top = 260.0
-offset_right = 271.5
-offset_bottom = 415.0
-
-[node name="NotificationLabel" type="Label" parent="UserInterface/Labels"]
-layout_mode = 0
-offset_left = -271.5
-offset_top = -260.0
-offset_right = -231.5
-offset_bottom = -237.0
-
-[connection signal="pressed" from="UserInterface/Upgrades/VBoxContainer/Click1/VBoxContainer2/Button" to="." method="_on_1_button_pressed"]
-[connection signal="pressed" from="UserInterface/Upgrades/VBoxContainer/Click2/VBoxContainer2/Button" to="." method="_on_2_button_pressed"]
-[connection signal="pressed" from="UserInterface/Upgrades/VBoxContainer/Click3/VBoxContainer2/Button" to="." method="_on_3_button_pressed"]
-[connection signal="pressed" from="UserInterface/Upgrades/VBoxContainer/Click4/VBoxContainer2/Button" to="." method="_on_4_button_pressed"]
+[connection signal="pressed" from="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel/Click1/VBoxContainer2/Button" to="." method="_on_1_button_pressed"]
+[connection signal="pressed" from="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel2/Click2/VBoxContainer2/Button" to="." method="_on_2_button_pressed"]
+[connection signal="pressed" from="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel3/Click3/VBoxContainer2/Button" to="." method="_on_3_button_pressed"]
+[connection signal="pressed" from="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel4/Click4/VBoxContainer2/Button" to="." method="_on_4_button_pressed"]
 [connection signal="pressed" from="UserInterface/Click Upgrade/Button" to="." method="_on_click_button_pressed"]
 [connection signal="pressed" from="UserInterface/Passive Upgrade/Button" to="." method="_on_common_button_pressed"]
 [connection signal="pressed" from="UserInterface/Boosts/Button" to="." method="_on_boosts_button_pressed"]

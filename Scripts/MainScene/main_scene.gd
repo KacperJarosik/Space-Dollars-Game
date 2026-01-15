@@ -21,6 +21,8 @@ extends Node2D
 @onready var MoonArea2D : Area2D           = $UserInterface/Moon/Padding/AnimatedSprite2D/Area2D
 @onready var MoonSprite : AnimatedSprite2D = $UserInterface/Moon/Padding/AnimatedSprite2D
 
+@onready var MoonTimer  : Timer            = $UserInterface/MoonTimer
+
 # --- BottomBar ---
 @onready var MainMenuButton : Button = $UserInterface/BottomBox/MainMenuButton
 @onready var ShopButton     : Button = $UserInterface/BottomBox/ShopButton
@@ -28,10 +30,6 @@ extends Node2D
 # --- Diamonds ---
 @onready var DiamondSprite               : TextureRect = $UserInterface/BottomBox/PremiumCurrencyBox/TextureRect
 @onready var CurrentPremiumCurrencyLabel : Label       = $UserInterface/BottomBox/PremiumCurrencyBox/CurrentPremiumCurrencyLabel
-
-# ---  ---
-@onready var click_timer : Timer = $UserInterface/ClickTimer
-@onready var  game_timer : Timer = $UserInterface/GameTimer
 
 var can_click: bool = true
 var default_animation: String = "default"
@@ -41,15 +39,17 @@ func _ready() -> void:
 	if GameManager:
 		GameManager.coins_changed.connect(_on_coins_changed)
 		GameManager.diamonds_changed.connect(_on_diamonds_changed)
-
-	# MoonArea2D
-	MoonArea2D.input_event.connect(_on_moon_input_event)
-	click_timer.one_shot = true
-	click_timer.wait_time = 0.15
-	click_timer.timeout.connect(_on_click_cooldown_timeout)
+	
+	RandomNumberGenerator.new().randomize()
 	
 	# AdArea2D
 	AdArea2D.input_event.connect(_on_ad_input_event)
+
+	# MoonArea2D
+	MoonArea2D.input_event.connect(_on_moon_input_event)
+	MoonTimer.one_shot = true
+	MoonTimer.wait_time = 0.15
+	MoonTimer.timeout.connect(_on_moon_cooldown_timeout)
 
 	# MainMenuButton
 	if MainMenuButton:
@@ -74,6 +74,8 @@ func _on_ad_input_event(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		print("ad clicked")
 		
+		AdSprite.hide()
+		
 		AudioManager.play_ad_clicked()
 		
 		AdManager.show_rewarded()
@@ -90,7 +92,7 @@ func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
 			GameManager._add_coins(GameManager.coins_per_click * (1 +0.01*GameManager.get_bought_click_upgrades_count()) * GameManager.permament_money_x2)
 		
 		can_click = false
-		click_timer.start()
+		MoonTimer.start()
 
 func trigger_ripple(screen_pos: Vector2) -> void:
 	var mat := MoonSprite.material as ShaderMaterial
@@ -124,7 +126,7 @@ func _hide_click_circle():
 	if mat:
 		mat.set_shader_parameter("click_active", false)
 
-func _on_click_cooldown_timeout() -> void:
+func _on_moon_cooldown_timeout() -> void:
 	can_click = true
 	if MoonSprite.animation != default_animation:
 		MoonSprite.play(default_animation)
@@ -176,15 +178,9 @@ func _update_user_interface() -> void:
 	if CurrentPremiumCurrencyLabel:
 		CurrentPremiumCurrencyLabel.text = Utils.format_number(GameManager.diamonds)
 	
-	if not AdManager:
-		return
-	
-	if not AdManager._is_initialized:
-		return
-	
+	# --- Ad ---
 	AdSprite.hide()
-	
-	if not AdManager.AdMobNode.is_rewarded_ad_loaded():
-		return
+
+	if AdManager.AdMobNode.is_rewarded_ad_loaded() and AdManager.AdTimer.is_stopped():
+		AdSprite.show()
 		
-	AdSprite.show()
