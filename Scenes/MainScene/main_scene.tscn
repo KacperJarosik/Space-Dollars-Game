@@ -64,7 +64,6 @@ position = Vector2(967, 110)
 [node name="Padding" type="Node2D" parent="UserInterface/Ad"]
 
 [node name="Sprite2D" type="Sprite2D" parent="UserInterface/Ad/Padding"]
-visible = false
 scale = Vector2(0.8875, 0.8875)
 texture = ExtResource("16_wva8g")
 
