@@ -31,6 +31,14 @@ extends Node2D
 @onready var DiamondSprite               : TextureRect = $UserInterface/BottomBox/PremiumCurrencyBox/TextureRect
 @onready var CurrentPremiumCurrencyLabel : Label       = $UserInterface/BottomBox/PremiumCurrencyBox/CurrentPremiumCurrencyLabel
 
+# --- LuckyShip ---
+@onready var LuckyShipLabelsContainer   : VBoxContainer = $UserInterface/VBoxContainer1
+@onready var LuckyShipDurationLabel     : Label         = $UserInterface/VBoxContainer1/LuckyShipDurationLabel
+
+# --- PremiumBonus ---
+@onready var PremiumBonusLabelsContainer : VBoxContainer = $UserInterface/VBoxContainer2
+@onready var PremiumBonusDurationLabel   : Label         = $UserInterface/VBoxContainer2/PremiumBonusDurationLabel
+
 # ---  ---
 @onready var click_timer : Timer = $UserInterface/ClickTimer
 @onready var  game_timer : Timer = $UserInterface/GameTimer
@@ -104,6 +112,15 @@ func _on_ad_input_event(_viewport, event, _shape_idx):
 		AudioManager.play_ad_clicked()
 		
 		AdManager.show_rewarded()
+
+func _on_lucky_ship_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			
+			if not GameManager.LuckyShipClickTimer.is_stopped():
+				GameManager.LuckyShipClickTimer.stop()
+				
+				GameManager._lucky_ship_duration_timer_restart()
 
 func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
@@ -225,7 +242,25 @@ func _update_user_interface() -> void:
 
 	if AdManager.AdMobNode.is_rewarded_ad_loaded() and AdManager.AdTimer.is_stopped():
 		AdSprite.show()
+	
+	# --- LuckyShip ---
+	
+	LuckyShipLabelsContainer.hide()
+	
+	if not GameManager.LuckyShipDurationTimer.is_stopped():
+		LuckyShipLabelsContainer.show()
 		
+		LuckyShipDurationLabel.text = Utils.format_secounds(GameManager.LuckyShipDurationTimer.time_left)
+	
+	# --- PremiumBonus ---
+	
+	PremiumBonusLabelsContainer.hide()
+	
+	if not GameManager.PremiumBonusDurationTimer.is_stopped():
+		PremiumBonusLabelsContainer.show()
+		
+		PremiumBonusDurationLabel.text = Utils.format_secounds(GameManager.PremiumBonusDurationTimer.time_left)
+
 func enable_shaders_frenzy():
 	frenzy_enabled = true
 	var new_bg = load("res://Assets/frenzy_bg.png") as Texture2D

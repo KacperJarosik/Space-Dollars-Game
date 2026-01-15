@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://mby6og8vfgch"]
+[gd_scene load_steps=26 format=3 uid="uid://mby6og8vfgch"]
 
 [ext_resource type="Script" uid="uid://dgmdw80sbwrve" path="res://Scripts/MainScene/main_scene.gd" id="1_5uucd"]
 [ext_resource type="PackedScene" uid="uid://bkoea4qjfji4g" path="res://Scenes/MainScene/fireworks.tscn" id="2_22g7l"]
@@ -61,8 +61,20 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_45hee"]
 radius = 515.141
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wva8g"]
+shader = ExtResource("5_22g7l")
+shader_parameter/enabled = true
+shader_parameter/jump_height = 10.0
+shader_parameter/jump_speed = 3.0
+shader_parameter/gradient_speed = 0.2
+shader_parameter/yellow = Color(1, 0.87, 0.35, 1)
+shader_parameter/orange = Color(1, 0.57, 0.3, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lfe86"]
 size = Vector2(116.5, 105)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f7pon"]
+size = Vector2(767, 684)
 
 [node name="MainSceneV2" type="Node2D"]
 script = ExtResource("1_5uucd")
@@ -142,6 +154,44 @@ position = Vector2(0, -3.04934)
 shape = SubResource("CircleShape2D_45hee")
 
 [node name="Effects" type="Node2D" parent="UserInterface"]
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="UserInterface"]
+offset_left = 830.0
+offset_top = 803.0
+offset_right = 894.0
+offset_bottom = 843.0
+
+[node name="LuckyShipDurationLabel" type="Label" parent="UserInterface/VBoxContainer1"]
+material = SubResource("ShaderMaterial_wva8g")
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "00:00:59"
+horizontal_alignment = 2
+
+[node name="Label" type="Label" parent="UserInterface/VBoxContainer1"]
+material = SubResource("ShaderMaterial_wva8g")
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "7x DPS BONUS"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface"]
+offset_left = 807.0
+offset_top = 896.0
+offset_right = 1044.0
+offset_bottom = 984.0
+
+[node name="PremiumBonusDurationLabel" type="Label" parent="UserInterface/VBoxContainer2"]
+material = SubResource("ShaderMaterial_wva8g")
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "00:30:45"
+horizontal_alignment = 2
+
+[node name="Label" type="Label" parent="UserInterface/VBoxContainer2"]
+material = SubResource("ShaderMaterial_wva8g")
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "1.5x DPS BONUS"
 
 [node name="BottomBox" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 2
@@ -232,5 +282,12 @@ rotation = 0.198968
 scale = Vector2(0.36702, 0.36702)
 texture = ExtResource("12_ffvks")
 
+[node name="Area2D" type="Area2D" parent="CreaturaCropped"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CreaturaCropped/Area2D"]
+rotation = 0.19896753
+shape = SubResource("RectangleShape2D_f7pon")
+
 [connection signal="pressed" from="UserInterface/BottomBox/MainMenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="input_event" from="UserInterface/BottomBox/PremiumCurrencyBox/Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="input_event" from="CreaturaCropped/Area2D" to="." method="_on_lucky_ship_input_event"]
