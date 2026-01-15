@@ -1,8 +1,7 @@
-
-[gd_scene load_steps=21 format=3 uid="uid://mby6og8vfgch"]
+[gd_scene load_steps=19 format=3 uid="uid://mby6og8vfgch"]
 
 [ext_resource type="Script" uid="uid://dgmdw80sbwrve" path="res://Scripts/MainScene/main_scene.gd" id="1_5uucd"]
-[ext_resource type="PackedScene" uid="uid://bkoea4qjfji4g" path="res://Scenes/fireworks.tscn" id="2_22g7l"]
+[ext_resource type="PackedScene" uid="uid://bkoea4qjfji4g" path="res://Scenes/MainScene/fireworks.tscn" id="2_22g7l"]
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_cl5dl"]
 [ext_resource type="Theme" uid="uid://cnpcpon0nlqcq" path="res://Themes/button_themes.tres" id="3_45hee"]
 [ext_resource type="Texture2D" uid="uid://cplo4103lk317" path="res://Assets/Icons/shop.png" id="4_nrq7t"]
