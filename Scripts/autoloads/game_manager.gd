@@ -48,11 +48,11 @@ var PremiumShopContent := [
 	{name = "Instant Star Profit", cost = 10,   multiplier = 100,  type = 'click'},
 	{name = "Cosmic Mega Payout",  cost = 100,  multiplier = 1000, type = 'click'},
 	
-	{name = "Nebula Time Vault",   cost = 100,  multiplier = 20,   type = 'min'},
-	{name = "Galactic Time Hoard", cost = 300,  multiplier = 60,   type = 'min'},
+	{name = "Nebula Time Vault",   cost = 120,  multiplier = 20,   type = 'min'},
+	{name = "Galactic Time Hoard", cost = 310,  multiplier = 60,   type = 'min'},
 	
 	{name = "Quantum Prosperity",  cost = 1500, multiplier = 5,    type = 'h'},
-	{name = "Black Hole Wealth",   cost = 3000, multiplier = 10,   type = 'h'},
+	{name = "Black Hole Wealth",   cost = 2900, multiplier = 10,   type = 'h'},
 ]
 
 var PremiumShopUniqueContent := [
@@ -61,14 +61,6 @@ var PremiumShopUniqueContent := [
 	
 	{name = "Comet Clicker",                cost = 50,    bought = false},
 	{name = "Meteor Click Amplifier",       cost = 2000,  bought = false},
-
-	{name = "Universal Savings",            cost = 750,   bought = false},
-	{name = "Omniversal Discount",          cost = 10000, bought = false},
-	
-	{name = "Orbital Builder Discount",     cost = 150,   bought = false},
-	{name = "Nebula Upgrade Rebate",        cost = 500,   bought = false},
-	{name = "Galactic Construction Rebate", cost = 5000,  bought = false},
-	{name = "Cosmic Upgrade Savings",       cost = 7500,  bought = false},
 ]
 
 

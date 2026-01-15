@@ -29,9 +29,6 @@ extends Node2D
 @onready var DiamondSprite               : TextureRect = $UserInterface/BottomBox/PremiumCurrencyBox/TextureRect
 @onready var CurrentPremiumCurrencyLabel : Label = $UserInterface/BottomBox/PremiumCurrencyBox/CurrentPremiumCurrencyLabel
 
-@onready var x2money_timeout: Button = $UserInterface/Upgrades/Click1/Button
-@onready var x2money_permament: Button = $UserInterface/Upgrades/Click2/Button
-
 func _ready() -> void:
 	print("✅ BoostsShopScene initialized.")
 
@@ -42,9 +39,6 @@ func _ready() -> void:
 	CommonButton.pressed.connect(_on_passive_button_pressed)
 	BoostsButton.pressed.connect(_on_boosts_button_pressed)
 	BoostsButton.disabled = true
-	
-	x2money_timeout.pressed.connect(GameManager.activate_money_x2)
-	x2money_permament.pressed.connect(_permament_money_x2)
 	
 	_update_user_interface()
 
@@ -69,14 +63,6 @@ func _update_user_interface() -> void:
 	# --- BottomBar ---	
 	if CurrentPremiumCurrencyLabel:
 		CurrentPremiumCurrencyLabel.text = Utils.format_number(GameManager.diamonds)
-	
-	if GameManager.permament_money_x2 == 2:
-		x2money_timeout.disabled = true
-		x2money_permament.disabled = true
-	elif GameManager.is_money_x2_active == true:
-		x2money_timeout.disabled = true
-	else:
-		x2money_timeout.disabled = false
 
 func _on_menu_button_pressed() -> void:
 	AudioManager.play_menu_open()
