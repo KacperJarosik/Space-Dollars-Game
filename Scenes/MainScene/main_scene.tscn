@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://mby6og8vfgch"]
+[gd_scene load_steps=24 format=3 uid="uid://mby6og8vfgch"]
 
 [ext_resource type="Script" uid="uid://dgmdw80sbwrve" path="res://Scripts/MainScene/main_scene.gd" id="1_5uucd"]
 [ext_resource type="PackedScene" uid="uid://bkoea4qjfji4g" path="res://Scenes/MainScene/fireworks.tscn" id="2_22g7l"]
@@ -6,16 +6,37 @@
 [ext_resource type="Theme" uid="uid://cnpcpon0nlqcq" path="res://Themes/button_themes.tres" id="3_45hee"]
 [ext_resource type="Texture2D" uid="uid://cplo4103lk317" path="res://Assets/Icons/shop.png" id="4_nrq7t"]
 [ext_resource type="Texture2D" uid="uid://b0rxndtrqyn1p" path="res://Assets/Icons/menu.png" id="5_1nixv"]
+[ext_resource type="Shader" uid="uid://ntkhffax6qol" path="res://Shaders/frenzy_text.gdshader" id="5_22g7l"]
 [ext_resource type="FontFile" uid="uid://uqtd7ojqrqxg" path="res://Assets/Font/OpenSans-Bold.ttf" id="6_o5mbl"]
 [ext_resource type="Texture2D" uid="uid://gqjfxeluai7g" path="res://Assets/moons/earth_ani.png" id="8_o5mbl"]
 [ext_resource type="Shader" uid="uid://djyupautawbqp" path="res://Shaders/ripple_moon.gdshader" id="8_wva8g"]
 [ext_resource type="Texture2D" uid="uid://bcxj7p6ngqwnk" path="res://Assets/Icons/diamond_add.png" id="10_ur5xe"]
 [ext_resource type="Texture2D" uid="uid://bjo8i6v4kbuwj" path="res://Assets/event/money-bag.png" id="11_g0qex"]
 [ext_resource type="Texture2D" uid="uid://dtqyf3rsj6xl5" path="res://Assets/event/creatura_cropped.png" id="12_ffvks"]
+[ext_resource type="Texture2D" uid="uid://bum0mw6r74n14" path="res://Assets/clouds/chmura1.png" id="13_wva8g"]
+[ext_resource type="Texture2D" uid="uid://c7d2r5j4j1cjj" path="res://Assets/clouds/chmura3.png" id="14_wiaoj"]
 [ext_resource type="Texture2D" uid="uid://dv08d5da3wwa4" path="res://Assets/Icons/watch_ad.png" id="16_wva8g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wva8g"]
 size = Vector2(226, 168)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lfe86"]
+shader = ExtResource("5_22g7l")
+shader_parameter/enabled = true
+shader_parameter/jump_height = 10.0
+shader_parameter/jump_speed = 3.0
+shader_parameter/gradient_speed = 0.2
+shader_parameter/yellow = Color(1, 0.87, 0.35, 1)
+shader_parameter/orange = Color(1, 0.57, 0.3, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_22g7l"]
+shader = ExtResource("5_22g7l")
+shader_parameter/enabled = true
+shader_parameter/jump_height = 10.0
+shader_parameter/jump_speed = 3.0
+shader_parameter/gradient_speed = 0.2
+shader_parameter/yellow = Color(1, 0.87, 0.35, 1)
+shader_parameter/orange = Color(1, 0.57, 0.3, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nrq7t"]
 shader = ExtResource("8_wva8g")
@@ -75,10 +96,11 @@ position = Vector2(-28, 0)
 shape = SubResource("RectangleShape2D_wva8g")
 
 [node name="CurrentCurrencyLabel" type="Label" parent="UserInterface"]
-offset_left = 154.0
-offset_top = 443.0
-offset_right = 943.0
-offset_bottom = 648.0
+material = SubResource("ShaderMaterial_lfe86")
+offset_left = 153.0
+offset_top = 493.0
+offset_right = 942.0
+offset_bottom = 698.0
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
 theme_override_fonts/font = ExtResource("6_o5mbl")
@@ -88,10 +110,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PerSecoundCurrencyLabel" type="Label" parent="UserInterface"]
-offset_left = 117.0
-offset_top = 643.0
-offset_right = 980.0
-offset_bottom = 731.0
+material = SubResource("ShaderMaterial_22g7l")
+offset_left = 116.0
+offset_top = 693.0
+offset_right = 979.0
+offset_bottom = 781.0
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
 theme_override_font_sizes/font_size = 64
@@ -187,6 +210,16 @@ position = Vector2(85, 93)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UserInterface/BottomBox/PremiumCurrencyBox/Area2D"]
 position = Vector2(-2.25, 1.5)
 shape = SubResource("RectangleShape2D_lfe86")
+
+[node name="Chmura1" type="Sprite2D" parent="UserInterface"]
+position = Vector2(754, 1866)
+scale = Vector2(3.614406, 3.614407)
+texture = ExtResource("13_wva8g")
+
+[node name="Chmura3" type="Sprite2D" parent="UserInterface"]
+position = Vector2(274, 1232)
+scale = Vector2(6.8559766, 6.8559766)
+texture = ExtResource("14_wiaoj")
 
 [node name="Money-bag" type="Sprite2D" parent="."]
 position = Vector2(553, 292)
