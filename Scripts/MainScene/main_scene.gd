@@ -33,6 +33,8 @@ extends Node2D
 @onready var click_timer : Timer = $UserInterface/ClickTimer
 @onready var  game_timer : Timer = $UserInterface/GameTimer
 
+@onready var Fireworks: GPUParticles2D = $UserInterface/Moon/Fireworks
+
 var can_click: bool = true
 var default_animation: String = "default"
 
@@ -85,7 +87,8 @@ func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
 		AudioManager.play_planet_clicked()
 		
 		trigger_ripple(get_viewport().get_mouse_position())
-
+		emit_fireworks(get_viewport().get_mouse_position())
+		
 		if GameManager:
 			GameManager._add_coins(GameManager.coins_per_click * (1 +0.01*GameManager.get_bought_click_upgrades_count()) * GameManager.permament_money_x2)
 		
@@ -119,6 +122,14 @@ func trigger_ripple(screen_pos: Vector2) -> void:
 	mat.set_shader_parameter("ripple_center", uv)
 	mat.set_shader_parameter("ripple_time", Time.get_ticks_msec() / 1000.0)
 	
+func emit_fireworks(screen_pos: Vector2) -> void:
+	if not Fireworks:
+		return
+
+	Fireworks.global_position = screen_pos
+	Fireworks.restart()
+	Fireworks.emitting = true
+
 func _hide_click_circle():
 	var mat := MoonSprite.material as ShaderMaterial
 	if mat:
