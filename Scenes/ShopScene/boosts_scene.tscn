@@ -565,6 +565,7 @@ theme_override_font_sizes/font_size = 50
 text = "Buy"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer"]
+visible = false
 layout_mode = 2
 
 [node name="Panel" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
