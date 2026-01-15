@@ -11,3 +11,11 @@ func format_number(value: float) -> String:
 		return str(snapped(value, 0.1))
 
 	return str(snapped(value, 0.01)) + suffixes[suffix_index]
+	
+func format_secounds(seconds: float) -> String:
+	var total := int(ceil(seconds))
+	var h := total / 3600
+	var m := (total % 3600) / 60
+	var s := total % 60
+	
+	return "%02d:%02d:%02d" % [h, m, s]

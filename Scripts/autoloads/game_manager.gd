@@ -4,9 +4,17 @@ signal coins_changed(new_value: float)
 signal diamonds_changed(new_value: float)
 
 const SPACE_DOLARS_OST___MAIN_THEME = preload("res://Assets/Space Dolars OST - Main Theme.ogg")
+
 #@export var progress_data: String = "res://Resources/Progress/progress_data.tres"
 @export  var progress_data: String = "user://Progress/progress_data.tres"
-@onready var game_timer: Timer = $UserInterface/GameTimer if has_node("UserInterface/GameTimer") else null
+
+@onready var GameTimer
+
+@onready var LuckyShipCheckTimer
+@onready var LuckyShipClickTimer
+@onready var LuckyShipDurationTimer
+
+@onready var PremiumBonusDurationTimer
 
 const SAVE_FILE_PATH: String = "user://savegame.tres"
 # ======================================= SAVE VALUES =======================================
@@ -56,31 +64,34 @@ var PremiumShopContent := [
 ]
 
 var PremiumShopUniqueContent := [
-	{name = "Stellar Boost",                cost = 10,    bought = false},
-	{name = "Quantum Money Surge",          cost = 1500,  bought = false},
-	
-	{name = "Comet Clicker",                cost = 50,    bought = false},
-	{name = "Meteor Click Amplifier",       cost = 2000,  bought = false},
+	# 10% dps
+	{name = "Stellar Boost",          cost = 10,   bought = false},
+	{name = "Quantum Money Surge",    cost = 1500, bought = false},
+	# click += 2% dps  
+	{name = "Comet Clicker",          cost = 50,   bought = false},
+	{name = "Meteor Click Amplifier", cost = 2000, bought = false},
+	# 2x dps
+	{name = "Stellar Overdrive",      cost = 100,  bought = false},
+	{name = "Eternal Star Ascension", cost = 5000, bought = false},
 ]
-
-
 
 # stan gry
 @export var coins: float = 0.0
 @export var diamonds: float = 1
+
 @export var coins_per_click: float = 1.0
 @export var coins_per_second: float = coins_per_click
+
 @export var last_running_time: int = 0
 
-#
 const BUILDING_COST_MULTIPLIER := 1.07
 
-# How many of each building the player owns
 var buildings_owned: Array[int] = []
 
-# --- Efekt Money x2 ---
-var is_money_x2_active: bool = false
-var money_x2_timer: Timer
+## --- Efekt Money x2 ---
+#var is_money_x2_active: bool = false
+#var money_x2_timer: Timer
+
 var music_player: AudioStreamPlayer
 
 # --- Koszty ulepszeń ---
@@ -88,11 +99,42 @@ var passive_income_cost: int = 1
 var money_x2_cost: int = 1
 var moon_upgrade_cost: int = 100
 var permament_money_x2: int = 1
-# ================================================================================
+
 func _ready() -> void:
 #	_load()
 #	_apply_offline_income()
 
+	# --- LuckyShip ---
+	LuckyShipCheckTimer = Timer.new()
+	add_child(LuckyShipCheckTimer)
+	
+	LuckyShipCheckTimer.one_shot = true
+	LuckyShipCheckTimer.timeout.connect(_lucky_ship_click_timer_restart)
+	
+	LuckyShipClickTimer = Timer.new()
+	add_child(LuckyShipClickTimer)
+	
+	LuckyShipClickTimer.one_shot = true
+	LuckyShipClickTimer.timeout.connect(_lucky_ship_check_timer_restart)
+	
+	LuckyShipDurationTimer = Timer.new()
+	add_child(LuckyShipDurationTimer)
+	
+	LuckyShipDurationTimer.one_shot = true
+	LuckyShipDurationTimer.timeout.connect(_lucky_ship_check_timer_restart)
+	
+	LuckyShipDurationTimer.timeout.connect(_update_total_dps)
+
+	
+	_lucky_ship_check_timer_restart()
+	
+	PremiumBonusDurationTimer = Timer.new()
+	add_child(PremiumBonusDurationTimer)
+	
+	PremiumBonusDurationTimer.timeout.connect(_update_total_dps)
+	
+	PremiumBonusDurationTimer.one_shot = true
+	
 	# --- Muzyka ---
 	music_player = AudioStreamPlayer.new()
 	add_child(music_player)
@@ -103,30 +145,52 @@ func _ready() -> void:
 	music_player.connect("finished", Callable(self, "_on_music_finished"))
 
 	# --- Timer pasywny ---
-	if not game_timer:
-		game_timer = Timer.new()
-		add_child(game_timer)
-	game_timer.wait_time = 1.0
-	game_timer.autostart = true
-	game_timer.one_shot = false
-	game_timer.connect("timeout", Callable(self, "_on_game_timer_timeout"))
-	game_timer.start()
+	GameTimer = Timer.new()
+	add_child(GameTimer)
+	
+	GameTimer.wait_time = 1.0
+	GameTimer.autostart = true
+	GameTimer.one_shot = false
+	GameTimer.connect("timeout", Callable(self, "_on_game_timer_timeout"))
+	GameTimer.start()
 
 	# --- Timer Money x2 ---
-	money_x2_timer = Timer.new()
-	money_x2_timer.one_shot = true
-	add_child(money_x2_timer)
-	money_x2_timer.connect("timeout", Callable(self, "_on_money_x2_timeout"))
+	#money_x2_timer = Timer.new()
+	#money_x2_timer.one_shot = true
+	#add_child(money_x2_timer)
+	#money_x2_timer.connect("timeout", Callable(self, "_on_money_x2_timeout"))
 	
 	load_game()
 	
 	buildings_owned.resize(BUILDINGS.size())
 	for i in range(buildings_owned.size()):
 		buildings_owned[i] = 0
+	
 	_apply_offline_income()
 	_update_total_dps()
 
-# ==================== SAVE / LOAD SYSTEM ====================
+func _lucky_ship_check_timer_restart() -> void:
+	print("LuckyShipCheckTimer")
+	LuckyShipCheckTimer.wait_time = randi_range(900, 1200)
+	LuckyShipCheckTimer.start()
+
+func _lucky_ship_click_timer_restart() -> void:
+	print("LuckyShipClickTimer")
+	LuckyShipClickTimer.wait_time = 15
+	LuckyShipClickTimer.start()
+
+func _lucky_ship_duration_timer_restart() -> void:
+	print("LuckyShipDurationTimer")
+	LuckyShipDurationTimer.wait_time = 60
+	LuckyShipDurationTimer.start()
+	_update_total_dps()
+
+func _premium_bonus_duration_timer_restart() -> void:
+	print("PremiumBonusDurationTimer")
+	PremiumBonusDurationTimer.wait_time = 15
+	PremiumBonusDurationTimer.start()
+	_update_total_dps()
+
 func save_game() -> void:
 	var save_data = SaveGame.new()
 	
@@ -219,13 +283,24 @@ func buy_building(index: int) -> void:
 	print("Bought: ", BUILDINGS[index].name, " | Total owned: ", buildings_owned[index])
 
 func _update_total_dps() -> void:
-	var total := coins_per_click * permament_money_x2
-	if is_money_x2_active:
-		total = coins_per_click * 2.0
-	else:
-		total = coins_per_click * permament_money_x2
+	var total := coins_per_click
+	
 	#for i in range(BUILDINGS.size()):
 		#total += buildings_owned[i] * BUILDINGS[i].base_dps
+	
+	#for i in range(PremiumShopUniqueContent.size()):
+		#match PremiumShopUniqueContent[i].name:
+			#"Stellar Boost":
+				#total *= 1.1
+				#
+			#"click":
+				#total *= 1.1
+	
+	if not LuckyShipDurationTimer.is_stopped():
+		total *= 7
+		
+	if not PremiumBonusDurationTimer.is_stopped():
+		total *= 1.5
 	
 	coins_per_second = total
 	emit_signal("coins_changed", coins)  # UI refresh hack
@@ -243,8 +318,6 @@ func _on_game_timer_timeout() -> void:
 
 # --- Dodawanie/odejmowanie monet ---
 func _add_coins(amount: float) -> void:
-	if is_money_x2_active:
-		amount *= 2
 	coins += amount
 	emit_signal("coins_changed", coins)
 
@@ -282,23 +355,23 @@ func upgrade_passive_income() -> void:
 	passive_income_cost += 1
 
 # --- Money x2 ---
-func activate_money_x2(duration: float = 600.0) -> void:
-	if is_money_x2_active:
-		print("⚠️ Money x2 already active.")
-		return
-	if diamonds < money_x2_cost:
-		print("No enough diamonds")
-		return
-	is_money_x2_active = true
-	money_x2_timer.start(duration)
-	_subtract_diamonds(money_x2_cost)
-	print("🚀 Money x2 activated for " + str(duration) + "s")
-	_update_total_dps()
+#func activate_money_x2(duration: float = 600.0) -> void:
+	#if is_money_x2_active:
+		#print("⚠️ Money x2 already active.")
+		#return
+	#if diamonds < money_x2_cost:
+		#print("No enough diamonds")
+		#return
+	#is_money_x2_active = true
+	#money_x2_timer.start(duration)
+	#_subtract_diamonds(money_x2_cost)
+	#print("🚀 Money x2 activated for " + str(duration) + "s")
+	#_update_total_dps()
 
-func _on_money_x2_timeout() -> void:
-	is_money_x2_active = false
-	print("🕒 Money x2 expired.")
-	_update_total_dps()
+#func _on_money_x2_timeout() -> void:
+	#is_money_x2_active = false
+	#print("🕒 Money x2 expired.")
+	#_update_total_dps()
 
 # --- Dochód offline ---
 func _apply_offline_income() -> void:
@@ -309,39 +382,39 @@ func _apply_offline_income() -> void:
 		emit_signal("coins_changed", coins)
 
 # --- Zapis gry ---
-func _save() -> void:
-	var progress_res = load(progress_data) as Resource
-	if progress_res:
-		progress_res.set("coins", coins)
-		progress_res.set("diamonds", diamonds)
-		progress_res.set("coins_per_click", coins_per_click)
-		progress_res.set("coins_per_second", coins_per_second)
-		progress_res.set("last_running_time", last_running_time)
-		# zapis kosztów ulepszeń
-#		progress_res.set("money_x2_cost", money_x2_cost)
-#		progress_res.set("moon_upgrade_cost", moon_upgrade_cost)
-#		progress_res.set("buildings_owned", buildings_owned)
-		ResourceSaver.save(progress_res, progress_data)
+#func _save() -> void:
+	#var progress_res = load(progress_data) as Resource
+	#if progress_res:
+		#progress_res.set("coins", coins)
+		#progress_res.set("diamonds", diamonds)
+		#progress_res.set("coins_per_click", coins_per_click)
+		#progress_res.set("coins_per_second", coins_per_second)
+		#progress_res.set("last_running_time", last_running_time)
+		 #zapis kosztów ulepszeń
+		#progress_res.set("money_x2_cost", money_x2_cost)
+		#progress_res.set("moon_upgrade_cost", moon_upgrade_cost)
+		#progress_res.set("buildings_owned", buildings_owned)
+		#ResourceSaver.save(progress_res, progress_data)
 
 
 # --- Wczytywanie gry ---
-func _load() -> void:
-	var progress_res = load(progress_data) as Resource
-	if progress_res:
-		var c = progress_res.get("coins")
-		coins = c if c != null else 0.0
-
-		var d = progress_res.get("diamonds")
-		diamonds = d if d != null else 0.0
-
-		var cpc = progress_res.get("coins_per_click")
-		coins_per_click = cpc if cpc != null else 1.0
-
-		var pic = progress_res.get("coins_per_second")
-		coins_per_second = pic if pic != null else 0.1
-
-		var lrt = progress_res.get("last_running_time")
-		last_running_time = lrt if lrt != null else 0
+#func _load() -> void:
+	#var progress_res = load(progress_data) as Resource
+	#if progress_res:
+		#var c = progress_res.get("coins")
+		#coins = c if c != null else 0.0
+#
+		#var d = progress_res.get("diamonds")
+		#diamonds = d if d != null else 0.0
+#
+		#var cpc = progress_res.get("coins_per_click")
+		#coins_per_click = cpc if cpc != null else 1.0
+#
+		#var pic = progress_res.get("coins_per_second")
+		#coins_per_second = pic if pic != null else 0.1
+#
+		#var lrt = progress_res.get("last_running_time")
+		#last_running_time = lrt if lrt != null else 0
 
 #		var mx2c = progress_res.get("money_x2_cost")
 #		money_x2_cost = mx2c if mx2c != null else 1
@@ -377,5 +450,5 @@ func _notification(what: int) -> void:
 
 func _exit_tree() -> void:
 	last_running_time = Time.get_unix_time_from_system()
-	_save()
+	save_game()
 	pass

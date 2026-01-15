@@ -41,6 +41,15 @@ extends Node2D
 
 # --- Bonus Effects ---
 
+@onready var StellarBoost      : Button = $UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel1/Click1/VBoxContainer2/MarginContainer/Button
+@onready var QuantumMoneySurge : Button = $UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel2/Click2/VBoxContainer2/MarginContainer/Button
+	
+@onready var CometClicker         : Button = $UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel3/Click3/VBoxContainer2/MarginContainer/Button
+@onready var MeteorClickAmplifier : Button = $UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel4/Click4/VBoxContainer2/MarginContainer/Button
+	
+@onready var StellarOverdrive     : Button = $UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel5/Click1/VBoxContainer2/MarginContainer/Button
+@onready var EternalStarAscension : Button = $UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel6/Click1/VBoxContainer2/MarginContainer/Button
+
 @onready var PremiumShopContentButtons: Array
 @onready var PremiumShopUniqueContentButtons: Array
 
@@ -58,14 +67,15 @@ func _ready() -> void:
 		button.pressed.connect(_buy_content.bind(i))
 	
 	
-	#PremiumShopUniqueContentButtons = [
-		#
-	#]
+	PremiumShopUniqueContentButtons = [
+		StellarBoost, QuantumMoneySurge, CometClicker, 
+		MeteorClickAmplifier, StellarOverdrive, EternalStarAscension
+	]
 	
-	#for i in range(GameManager.PremiumShopUniqueContentButtons.size()):
-		#var button = GameManager.PremiumShopUniqueContentButtons[i]
-		#
-		#button.pressed.connect(_upgrade.bind(i))
+	for i in range(PremiumShopUniqueContentButtons.size()):
+		var button = PremiumShopUniqueContentButtons[i]
+		
+		button.pressed.connect(_buy_unique_content.bind(i))
 
 	MainMenuButton.pressed.connect(_on_menu_button_pressed)
 	BackButton.pressed.connect(_on_back_button_pressed)
@@ -82,7 +92,7 @@ func _process(_delta: float) -> void:
 
 func _buy_content(value: int) -> void:
 	var cost = GameManager.PremiumShopContent[value].cost
-	if cost <  GameManager.diamonds:
+	if cost <=  GameManager.diamonds:
 		GameManager.diamonds -= cost
 		
 		var multiplier =  GameManager.PremiumShopContent[value].multiplier
@@ -101,9 +111,17 @@ func _buy_content(value: int) -> void:
 		var income = multiplier * income_per_type
 		
 		GameManager._add_coins(income)
+		
+		GameManager._premium_bonus_duration_timer_restart()
 
 func _buy_unique_content(value: int) -> void:
-	pass
+	var cost = GameManager.PremiumShopUniqueContent[value].cost
+	if cost <=  GameManager.diamonds:
+		GameManager.diamonds -= cost
+		
+		GameManager.PremiumShopUniqueContent[value].bought = true
+		
+		GameManager._premium_bonus_duration_timer_restart()
 
 #func _permament_money_x2() -> void:
 	#if GameManager.diamonds >= 1000:
@@ -149,7 +167,7 @@ func _update_user_interface() -> void:
 		CurrentPremiumCurrencyLabel.text = Utils.format_number(GameManager.diamonds)
 		
 	_update_premium_content_buttons()
-	#_update_premium_unique_content_buttons()
+	_update_premium_unique_content_buttons()
 
 func _on_menu_button_pressed() -> void:
 	AudioManager.play_menu_open()
