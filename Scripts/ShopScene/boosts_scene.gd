@@ -128,12 +128,6 @@ func _buy_unique_content(value: int) -> void:
 		if GameManager.PremiumShopUniqueContent[value].name == "Stellar Overdrive":
 			GameManager._double_dps_duration_timer_restart()
 
-#func _permament_money_x2() -> void:
-	#if GameManager.diamonds >= 1000:
-		#GameManager.permament_money_x2 = 2
-		#GameManager.diamonds -= 1000
-		#GameManager._update_total_dps()
-
 func _update_premium_content_buttons():
 	for i in range(GameManager.PremiumShopContent.size()):
 		var content = GameManager.PremiumShopContent[i]

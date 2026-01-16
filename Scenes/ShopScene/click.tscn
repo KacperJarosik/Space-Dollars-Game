@@ -111,7 +111,7 @@ size_flags_vertical = 3
 theme_override_constants/separation = 25
 
 [node name="Panel" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 200)
+custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 theme = ExtResource("3_6wp7c")
 
@@ -156,6 +156,7 @@ theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
 text = "Orbital Finger"
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Click Price2" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel/VBoxContainer/Click1/VBoxContainer"]
 layout_mode = 2

@@ -234,18 +234,18 @@ uniform float rotate_speed  = 2.0;
 uniform float seed = 0.0;
 
 void vertex() {
-    if (enabled){
+	if (enabled){
 		float t = TIME + seed;
-    float jump = sin(t * jump_speed) * jump_height;
-    float wiggle = sin(t * wiggle_speed) * wiggle_x;
-    VERTEX.y += jump;
-    VERTEX.x += wiggle;
-    float rot = sin(t * rotate_speed) * rotate_amount;
-    mat2 r = mat2(
-        vec2(cos(rot), sin(rot)),
-        vec2(-sin(rot), cos(rot))
-    );
-    VERTEX = r * VERTEX;
+	float jump = sin(t * jump_speed) * jump_height;
+	float wiggle = sin(t * wiggle_speed) * wiggle_x;
+	VERTEX.y += jump;
+	VERTEX.x += wiggle;
+	float rot = sin(t * rotate_speed) * rotate_amount;
+	mat2 r = mat2(
+		vec2(cos(rot), sin(rot)),
+		vec2(-sin(rot), cos(rot))
+	);
+	VERTEX = r * VERTEX;
 	}
 }
 
@@ -300,8 +300,11 @@ element aplikacji odpowiedzialny za zarządzanie reklamami
 poprawienie kodu
 dodanie możliwości odtwarzania reklam
 
+- Sklep - Boosts          `boosts_scene.tscn` `boosts_scene.gd`
+zaimplementowanie zawartości skepu
+sklep umożliwiający zakupy z wykorzystaniem waluty premium
+
 - Sklep - Common Upgrades `common.tscn` `passive_scene.gd`
-- Sklep - Boosts 		  `boosts_scene.tscn` `boosts_scene.gd`
 - Sklep - Click  Upgrades `click.tscn` `click_scene.gd`
 poprawienie kodu
 dodanie możliwości przejścia do sceny Credits
@@ -314,8 +317,7 @@ skelp umożliwiający zakup waluty wirtualnej, zawieraja podstawowe funkcjonalno
 ### 4) Implamentacja Wizualna Scen
 - Sklep - Credits `credits.tscn`
 
-<img width="270" height="585" alt="image" src="https://github.com/user-attachments/assets/fa2078b3-68c1-42c9-b110-aa0dcebc3bad" />
-
+- Sklep - Boosts `boosts_scene.tscn`
 
 ### 5) Stworzenie Skryptów Globalnych
 - game manager `game_manager.gd`
@@ -344,6 +346,13 @@ miejsce na powszechnie wykorzystywane funkcję
 
 ### 11) Dodanie Materaiałów do Sklepu
 - store/*
+
+### 12) Implementacja mechanik
+- LuckyShip
+
+- PremiumBonus
+
+- DoubleDPS
 
 ## **Jakub Wiślicki**
 Role:
@@ -554,18 +563,18 @@ class Game:
             
             if gain > 0:
                 time_to_afford = max(0, (cost - 1)) / current_pps  
-                payback_time = cost / gain if gain > 0 else float('inf')
-                efficiency = gain / cost if cost > 0 else float('inf')
+				payback_time = cost / gain if gain > 0 else float('inf')
+				efficiency = gain / cost if cost > 0 else float('inf')
                 
                 options.append({
-                    'type': 'building',
-                    'object': b,
-                    'cost': cost,
-                    'gain': gain,
-                    'time_to_afford': time_to_afford,
-                    'payback_time': payback_time,
-                    'efficiency': efficiency,
-                    'weighted_score': gain / (cost + 1) * min(1, 100 / (time_to_afford + 1))
+					'type': 'building',
+					'object': b,
+					'cost': cost,
+					'gain': gain,
+					'time_to_afford': time_to_afford,
+					'payback_time': payback_time,
+					'efficiency': efficiency,
+					'weighted_score': gain / (cost + 1) * min(1, 100 / (time_to_afford + 1))
                 })
         
         for b in self.buildings:
@@ -575,18 +584,18 @@ class Game:
                 
                 if gain > 0 and b.level > 0: 
                     time_to_afford = max(0, (cost - 1)) / current_pps
-                    payback_time = cost / gain if gain > 0 else float('inf')
-                    efficiency = gain / cost if cost > 0 else float('inf')
+					payback_time = cost / gain if gain > 0 else float('inf')
+					efficiency = gain / cost if cost > 0 else float('inf')
                     
                     options.append({
-                        'type': 'upgrade',
-                        'object': b,
-                        'cost': cost,
-                        'gain': gain,
-                        'time_to_afford': time_to_afford,
-                        'payback_time': payback_time,
-                        'efficiency': efficiency,
-                        'weighted_score': gain / (cost + 1) * min(1, 100 / (time_to_afford + 1))
+						'type': 'upgrade',
+						'object': b,
+						'cost': cost,
+						'gain': gain,
+						'time_to_afford': time_to_afford,
+						'payback_time': payback_time,
+						'efficiency': efficiency,
+						'weighted_score': gain / (cost + 1) * min(1, 100 / (time_to_afford + 1))
                     })
         
         if self.clicking.level < len(self.clicking.upgrade_cost):
@@ -595,45 +604,45 @@ class Game:
             
             if gain > 0:
                 time_to_afford = max(0, (cost - 1)) / current_pps
-                payback_time = cost / gain if gain > 0 else float('inf')
-                efficiency = gain / cost if cost > 0 else float('inf')
+				payback_time = cost / gain if gain > 0 else float('inf')
+				efficiency = gain / cost if cost > 0 else float('inf')
                 
                 options.append({
-                    'type': 'click_upgrade',
-                    'object': None,
-                    'cost': cost,
-                    'gain': gain,
-                    'time_to_afford': time_to_afford,
-                    'payback_time': payback_time,
-                    'efficiency': efficiency,
-                    'weighted_score': gain / (cost + 1) * min(1, 100 / (time_to_afford + 1))
+					'type': 'click_upgrade',
+					'object': None,
+					'cost': cost,
+					'gain': gain,
+					'time_to_afford': time_to_afford,
+					'payback_time': payback_time,
+					'efficiency': efficiency,
+					'weighted_score': gain / (cost + 1) * min(1, 100 / (time_to_afford + 1))
                 })
         
         if not options:
             return ("none", None, 0, 0)
         
-        affordable = [opt for opt in options if opt['cost'] <= current_pps * 5]
-        very_affordable = [opt for opt in options if opt['cost'] <= current_pps * 2]
+		affordable = [opt for opt in options if opt['cost'] <= current_pps * 5]
+		very_affordable = [opt for opt in options if opt['cost'] <= current_pps * 2]
         
         if very_affordable:
-            best_quick = max(very_affordable, key=lambda x: x['efficiency'])
-            return (best_quick['type'], best_quick['object'], best_quick['cost'], best_quick['gain'])
+			best_quick = max(very_affordable, key=lambda x: x['efficiency'])
+			return (best_quick['type'], best_quick['object'], best_quick['cost'], best_quick['gain'])
         
         if affordable:
-            good_payback = [opt for opt in affordable if opt['payback_time'] < 60]
+			good_payback = [opt for opt in affordable if opt['payback_time'] < 60]
             if good_payback:
-                best_payback = min(good_payback, key=lambda x: x['payback_time'])
-                return (best_payback['type'], best_payback['object'], best_payback['cost'], best_payback['gain'])
+				best_payback = min(good_payback, key=lambda x: x['payback_time'])
+				return (best_payback['type'], best_payback['object'], best_payback['cost'], best_payback['gain'])
         
-        reachable = [opt for opt in options if opt['time_to_afford'] < 300] 
+		reachable = [opt for opt in options if opt['time_to_afford'] < 300] 
         
         if reachable:
-            best_overall = max(reachable, key=lambda x: x['weighted_score'])
-            return (best_overall['type'], best_overall['object'], best_overall['cost'], best_overall['gain'])
+			best_overall = max(reachable, key=lambda x: x['weighted_score'])
+			return (best_overall['type'], best_overall['object'], best_overall['cost'], best_overall['gain'])
         
         if options:
-            cheapest = min(options, key=lambda x: x['cost'])
-            return (cheapest['type'], cheapest['object'], cheapest['cost'], cheapest['gain'])
+			cheapest = min(options, key=lambda x: x['cost'])
+			return (cheapest['type'], cheapest['object'], cheapest['cost'], cheapest['gain'])
         
         return ("none", None, 0, 0)
 
@@ -749,7 +758,7 @@ class Game:
                     self.total_spent_real_money += suitable["price"]
                     needed -= suitable["diamonds"]
                     purchased += suitable["diamonds"]
-                    print(f"Gracz kupił {suitable['diamonds']} diamentów ({suitable['name']})")
+					print(f"Gracz kupił {suitable['diamonds']} diamentów ({suitable['name']})")
 
                 self._next_diamond_purchase = seconds_elapsed + random.randint(5*3600, 10*3600)
 
@@ -862,7 +871,7 @@ class Game:
                     
                 clicking_dps = self.clicking.clicking_per_second * self.clicking.dps_bonus * total_dps
                 
-                print(f"{'CLICKING':15} | Level: {self.clicking.level:3d} | "
+				print(f"{'CLICKING':15} | Level: {self.clicking.level:3d} | "
                     f"Bonus: {self.clicking.dps_bonus:.2f} | "
                     f"DPS: {clicking_dps:8.1f} | "
                     f"Next Upgrade: {clicking_cost_str}")

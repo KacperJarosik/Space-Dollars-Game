@@ -79,7 +79,6 @@ var PremiumShopUniqueContent := [
 ]
 
 # stan gry
-@export var click_level: int = 0
 @export var coins: float = 0.0
 @export var diamonds: float = 1
 
@@ -87,22 +86,14 @@ var PremiumShopUniqueContent := [
 @export var coins_per_second: float = 0
 @export var last_running_time: int = 0
 
+@export var click_level: int = 0
+
 const BUILDING_COST_MULTIPLIER := 1.07
 const BUILDING_UPGRADES_MULTIPLIER := [25, 100, 500]
 
 var buildings_owned: Array[int] = []
 
-## --- Efekt Money x2 ---
-#var is_money_x2_active: bool = false
-#var money_x2_timer: Timer
-
 var music_player: AudioStreamPlayer
-
-# --- Koszty ulepszeń ---
-var passive_income_cost: int = 1
-var money_x2_cost: int = 1
-var moon_upgrade_cost: int = 100
-var permament_money_x2: int = 1
 
 func _ready() -> void:
 #	_load()
@@ -170,12 +161,6 @@ func _ready() -> void:
 	GameTimer.one_shot = false
 	GameTimer.connect("timeout", Callable(self, "_on_game_timer_timeout"))
 	GameTimer.start()
-
-	# --- Timer Money x2 ---
-	#money_x2_timer = Timer.new()
-	#money_x2_timer.one_shot = true
-	#add_child(money_x2_timer)
-	#money_x2_timer.connect("timeout", Callable(self, "_on_money_x2_timeout"))
 	
 	load_game()
 	
@@ -221,29 +206,29 @@ func _double_dps_duration_timer_timeout() -> void:
 func save_game() -> void:
 	var save_data = SaveGame.new()
 	
-	# Zapisz proste zmienne
-	save_data.coins = coins
+	# --- SaveValues ---
+	save_data.coins    = coins
 	save_data.diamonds = diamonds
-	save_data.coins_per_click = coins_per_click
-	save_data.click_level = click_level
-	save_data.last_running_time = Time.get_unix_time_from_system() # Zapisz czas wyjścia
-	save_data.moon_upgrade_cost = moon_upgrade_cost
-	save_data.passive_income_cost = passive_income_cost
-	save_data.money_x2_cost = money_x2_cost
-	save_data.permament_money_x2 = permament_money_x2
 	
-	# Zapisz poziomy budynków (mapowanie: Nazwa -> Poziom)
+	save_data.coins_per_click   = coins_per_click
+	
+	save_data.last_running_time = Time.get_unix_time_from_system()
+	
+	save_data.click_level = click_level
+	
+	# --- BUILDINGS ---
 	for b in BUILDINGS:
 		save_data.buildings_levels[b.name] = b.level
 		save_data.buildings_counts[b.name] = b.count
-	# Zapisz stan ulepszeń (mapowanie: Nazwa -> CzyKupione)
+	
+	# --- CLICK_UPGRADES ---
 	for u in CLICK_UPGRADES:
 		save_data.upgrades_bought[u.name] = u.is_bought
 	
+	# --- LoadPremiumShopUniqueContent ---
 	for p in PremiumShopUniqueContent:
 		save_data.premium_unique_bought[p.name] = p.bought
 	
-	# Zapisz na dysk
 	var result = ResourceSaver.save(save_data, SAVE_FILE_PATH)
 	if result == OK:
 		print("Game saved successfully.")
@@ -253,26 +238,24 @@ func save_game() -> void:
 func load_game() -> void:
 	if not FileAccess.file_exists(SAVE_FILE_PATH):
 		print("No save file found. Using defaults.")
-		last_running_time = Time.get_unix_time_from_system() # Pierwsze uruchomienie
-		return # Zostajemy przy wartościach domyślnych z góry skryptu
+		last_running_time = Time.get_unix_time_from_system()
+		return
 	
 	var save_data = ResourceLoader.load(SAVE_FILE_PATH)
-	if save_data is SaveGame: # Upewnij się, że to poprawny typ
+	if save_data is SaveGame:
 		print("Save file found. Loading...")
 		
-		# Wczytaj proste zmienne
-		coins = save_data.coins
+		# --- LoadValues ---
+		coins    = save_data.coins
 		diamonds = save_data.diamonds
-		coins_per_click = save_data.coins_per_click
-		click_level = save_data.click_level
-		last_running_time = save_data.last_running_time
-		moon_upgrade_cost = save_data.moon_upgrade_cost
-		passive_income_cost = save_data.passive_income_cost
-		money_x2_cost = save_data.money_x2_cost
-		permament_money_x2 = save_data.permament_money_x2
 		
-		# Wczytaj poziomy budynków (Inteligentne mapowanie)
-		# Iterujemy po aktualnej liście budynków w grze
+		coins_per_click   = save_data.coins_per_click
+		
+		last_running_time = save_data.last_running_time
+		
+		click_level = save_data.click_level
+		
+		# --- BUILDINGS ---
 		for i in range(BUILDINGS.size()):
 			var b_name = BUILDINGS[i].name
 			if save_data.buildings_levels.has(b_name):
@@ -283,7 +266,8 @@ func load_game() -> void:
 				BUILDINGS[i].count = save_data.buildings_counts[b_name]
 			else: 
 				BUILDINGS[i].count = 0
-		# Wczytaj ulepszenia
+				
+		# --- CLICK_UPGRADES ---
 		for i in range(CLICK_UPGRADES.size()):
 			var u_name = CLICK_UPGRADES[i].name
 			if save_data.upgrades_bought.has(u_name):
@@ -291,6 +275,7 @@ func load_game() -> void:
 			else:
 				CLICK_UPGRADES[i].is_bought = false
 				
+		# --- LoadPremiumShopUniqueContent ---
 		for i in range(PremiumShopUniqueContent.size()):
 			var p_name = PremiumShopUniqueContent[i].name
 			if save_data.premium_unique_bought.has(p_name):
@@ -298,30 +283,30 @@ func load_game() -> void:
 			else:
 				PremiumShopUniqueContent[i].bought = false
 
-func get_bought_click_upgrades_count() -> int:
-	var count: int = 0
-	for upgrade in CLICK_UPGRADES:
-		if upgrade.is_bought == true:
-			count += 1
-	return count
-
-func get_building_cost(index: int) -> float:
-	var base = BUILDINGS[index].base_cost
-	var owned = buildings_owned[index]
-	return ceil(base * pow(BUILDING_COST_MULTIPLIER, BUILDINGS[index].level))
-
-func buy_building(index: int) -> void:
-	var cost = get_building_cost(index)
-	
-	if coins < cost:
-		print("Not enough coins.")
-		return
-	
-	_subtract_coins(cost)
-	buildings_owned[index] += 1
-	_update_total_dps()
-	
-	print("Bought: ", BUILDINGS[index].name, " | Total owned: ", buildings_owned[index])
+#func get_bought_click_upgrades_count() -> int:
+	#var count: int = 0
+	#for upgrade in CLICK_UPGRADES:
+		#if upgrade.is_bought == true:
+			#count += 1
+	#return count
+#
+#func get_building_cost(index: int) -> float:
+	#var base = BUILDINGS[index].base_cost
+	#var owned = buildings_owned[index]
+	#return ceil(base * pow(BUILDING_COST_MULTIPLIER, BUILDINGS[index].level))
+#
+#func buy_building(index: int) -> void:
+	#var cost = get_building_cost(index)
+	#
+	#if coins < cost:
+		#print("Not enough coins.")
+		#return
+	#
+	#_subtract_coins(cost)
+	#buildings_owned[index] += 1
+	#_update_total_dps()
+	#
+	#print("Bought: ", BUILDINGS[index].name, " | Total owned: ", buildings_owned[index])
 
 func _update_total_dps() -> void:
 	var coins_per_second_total = 0
@@ -393,23 +378,23 @@ func _subtract_diamonds(amount: float) -> void:
 
 
 # --- Upgrade Moon Click ---
-func upgrade_moon_click() -> void:
-	if coins < moon_upgrade_cost:
-		print("No enough coins")
-		return
-	_subtract_coins(moon_upgrade_cost)
-	coins_per_click += 1
-	moon_upgrade_cost += 100
+#func upgrade_moon_click() -> void:
+	#if coins < moon_upgrade_cost:
+		#print("No enough coins")
+		#return
+	#_subtract_coins(moon_upgrade_cost)
+	#coins_per_click += 1
+	#moon_upgrade_cost += 100
 
 
 # --- Upgrade Passive Income ---
-func upgrade_passive_income() -> void:
-	if diamonds < passive_income_cost:
-		print("No enough diamonds")
-		return
-	_subtract_diamonds(passive_income_cost)
-	coins_per_second += 0.01
-	passive_income_cost += 1
+#func upgrade_passive_income() -> void:
+	#if diamonds < passive_income_cost:
+		#print("No enough diamonds")
+		#return
+	#_subtract_diamonds(passive_income_cost)
+	#coins_per_second += 0.01
+	#passive_income_cost += 1
 
 # --- Money x2 ---
 #func activate_money_x2(duration: float = 600.0) -> void:
