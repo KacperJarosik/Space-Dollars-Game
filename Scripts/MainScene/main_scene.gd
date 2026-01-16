@@ -145,7 +145,7 @@ func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
 		emit_fireworks(get_viewport().get_mouse_position(), frenzy_enabled)
 		
 		if GameManager:
-			GameManager._add_coins(GameManager.coins_per_click * (1 +0.01*GameManager.get_bought_click_upgrades_count()) * GameManager.permament_money_x2)
+			GameManager._add_coins(GameManager.coins_per_click)
 		
 		can_click = false
 		MoonTimer.start()
