@@ -1,0 +1,14 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://c8ujaqri0a6v6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ii582"]
+bg_color = Color(1, 0.9882353, 0.92941177, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+shadow_size = 4
+
+[resource]
+HBoxContainer/constants/separation = 4
+Panel/styles/panel = SubResource("StyleBoxFlat_ii582")
