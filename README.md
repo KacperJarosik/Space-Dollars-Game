@@ -1,4 +1,18 @@
 [simulation.py](https://github.com/user-attachments/files/24670563/simulation.py)# Gra mobilna by EEIA Arts
+
+## Finalny wygląd gry
+<img width="288" height="633" alt="obraz" src="https://github.com/user-attachments/assets/cb8aefd6-06bb-40f4-8b5b-414647980244" />
+<img width="288" height="633" alt="obraz" src="https://github.com/user-attachments/assets/263eac31-a7d2-4f6a-a271-3e36c3f1cfc0" />
+<img width="288" height="633" alt="obraz" src="https://github.com/user-attachments/assets/3a419214-a46a-4142-9183-ee43e29d2ea2" />
+<img width="288" height="633" alt="obraz" src="https://github.com/user-attachments/assets/1ca760d7-026d-4bad-978b-d5bf5522df00" />
+<img width="288" height="633" alt="obraz" src="https://github.com/user-attachments/assets/ef5a4c51-da80-4cdc-a130-f2c3c33617a4" />
+<img width="288" height="633" alt="obraz" src="https://github.com/user-attachments/assets/f02e49a7-1622-48e9-9f96-dcb230daaa1c" />
+<img width="288" height="633" alt="obraz" src="https://github.com/user-attachments/assets/6315a204-d615-4fc0-a836-84e62dd27bda" />
+<img width="288" height="633" alt="obraz" src="https://github.com/user-attachments/assets/baa575b6-0bac-4b01-a2b7-8fdf30fedc6f" />
+<img width="288" height="633" alt="obraz" src="https://github.com/user-attachments/assets/a40c688b-d5f3-4d30-a1aa-47046f457158" />
+
+
+
 ### Członkowie zespołu
 1) Sara Tkaczyk
 2) Kacper Jarosik
