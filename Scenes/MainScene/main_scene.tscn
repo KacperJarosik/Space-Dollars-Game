@@ -6,7 +6,7 @@
 [ext_resource type="Theme" uid="uid://cnpcpon0nlqcq" path="res://Themes/button_themes.tres" id="3_45hee"]
 [ext_resource type="Texture2D" uid="uid://cplo4103lk317" path="res://Assets/Icons/shop.png" id="4_nrq7t"]
 [ext_resource type="Texture2D" uid="uid://b0rxndtrqyn1p" path="res://Assets/Icons/menu.png" id="5_1nixv"]
-[ext_resource type="Shader" uid="uid://ntkhffax6qol" path="res://Shaders/frenzy_text.gdshader" id="5_22g7l"]
+[ext_resource type="Shader" path="res://Shaders/frenzy_text.gdshader" id="5_22g7l"]
 [ext_resource type="FontFile" uid="uid://uqtd7ojqrqxg" path="res://Assets/Font/OpenSans-Bold.ttf" id="6_o5mbl"]
 [ext_resource type="Texture2D" uid="uid://gqjfxeluai7g" path="res://Assets/moons/earth_ani.png" id="8_o5mbl"]
 [ext_resource type="Shader" uid="uid://djyupautawbqp" path="res://Shaders/ripple_moon.gdshader" id="8_wva8g"]

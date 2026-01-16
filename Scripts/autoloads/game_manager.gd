@@ -64,7 +64,7 @@ var PremiumShopContent := [
 ]
 
 var PremiumShopUniqueContent := [
-	# 10% dps
+	# 1.1x dps
 	{name = "Stellar Boost",          cost = 10,   bought = false},
 	{name = "Quantum Money Surge",    cost = 1500, bought = false},
 	# click += 2% dps  
@@ -128,6 +128,7 @@ func _ready() -> void:
 	
 	_lucky_ship_check_timer_restart()
 	
+	# --- PremiumBonus ---
 	PremiumBonusDurationTimer = Timer.new()
 	add_child(PremiumBonusDurationTimer)
 	
@@ -198,7 +199,7 @@ func save_game() -> void:
 	save_data.coins = coins
 	save_data.diamonds = diamonds
 	save_data.coins_per_click = coins_per_click
-	save_data.last_running_time = Time.get_unix_time_from_system() # Zapisz czas wyjścia
+	save_data.last_running_time = Time.get_unix_time_from_system()
 	save_data.moon_upgrade_cost = moon_upgrade_cost
 	save_data.passive_income_cost = passive_income_cost
 	save_data.money_x2_cost = money_x2_cost
@@ -255,7 +256,6 @@ func load_game() -> void:
 				CLICK_UPGRADES[i].is_bought = save_data.upgrades_bought[u_name]
 			else:
 				CLICK_UPGRADES[i].is_bought = false
-# ============================================================
 	
 func get_bought_click_upgrades_count() -> int:
 	var count: int = 0
@@ -295,6 +295,19 @@ func _update_total_dps() -> void:
 				#
 			#"click":
 				#total *= 1.1
+	
+	for i in range(PremiumShopUniqueContent.size()):
+		if PremiumShopUniqueContent[i].name == "Stellar Boost" and PremiumShopUniqueContent[i].bought == true:
+			total *= 1.1
+			
+		if PremiumShopUniqueContent[i].name == "Quantum Money Surge" and PremiumShopUniqueContent[i].bought == true:
+			total *= 1.1
+			
+		if PremiumShopUniqueContent[i].name == "Stellar Overdrive" and PremiumShopUniqueContent[i].bought == true:
+			total *= 2
+		
+		if PremiumShopUniqueContent[i].name == "Eternal Star Ascension" and PremiumShopUniqueContent[i].bought == true:
+			total *= 2
 	
 	if not LuckyShipDurationTimer.is_stopped():
 		total *= 7
