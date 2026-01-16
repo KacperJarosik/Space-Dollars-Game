@@ -20,29 +20,30 @@ const SAVE_FILE_PATH: String = "user://savegame.tres"
 # ======================================= SAVE VALUES =======================================
 # --- Passive income buildings ---
 var BUILDINGS := [
-	{name = "Satellite",	base_cost = 15,			base_dps = 0.10,		level = 0},
-	{name = "Comet",		base_cost = 100,		base_dps = 1.0,			level = 0},
-	{name = "Spaceship",	base_cost = 1100,		base_dps = 8.0,			level = 0},
-	{name = "Space Station",base_cost = 12000,		base_dps = 47.0,		level = 0},
-	{name = "Moon",			base_cost = 130000,		base_dps = 260.0,		level = 0},
-	{name = "Alien",		base_cost = 1400000,	base_dps = 1400.0,		level = 0},
-	{name = "Planet",		base_cost = 20000000,	base_dps = 7800.0,		level = 0},
-	{name = "Star",			base_cost = 330000000,	base_dps = 44000.0,		level = 0},
-	{name = "Galaxy",		base_cost = 5100000000,	base_dps = 260000.0,	level = 0},
-	{name = "Universe",		base_cost = 75000000000,base_dps = 16000000.0,	level = 0}
+	{name = "Satellite",	base_cost = 15,			base_dps = 0.10,		level = 0, count = 0, upgrade_name_1 = "Lvl 1 Basic Satellite", upgrade_name_2 = "Lvl 2 Advanced Satellite", 	upgrade_name_3 = "Lvl 3 Quantum Satellite"},
+	{name = "Comet",		base_cost = 100,		base_dps = 1.0,			level = 0, count = 0, upgrade_name_1 = "Lvl 1 Dusty Comet", 	upgrade_name_2 = "Lvl 2 Ice-Core Comet", 		upgrade_name_3 = "Lvl 3 Hyper Comet"},
+	{name = "Spaceship",	base_cost = 1100,		base_dps = 8.0,			level = 0, count = 0, upgrade_name_1 = "Lvl 1 Explorer Ship", 	upgrade_name_2 = "Lvl 2 Warp Ship", 			upgrade_name_3 = "Lvl 3 Star-Cruiser"},
+	{name = "Space Station",base_cost = 12000,		base_dps = 47.0,		level = 0, count = 0, upgrade_name_1 = "Lvl 1 Orbital Station", upgrade_name_2 = "Lvl 2 Research Station",		upgrade_name_3 = "Lvl 3 Galactic Station"},
+	{name = "Moon",			base_cost = 130000,		base_dps = 260.0,		level = 0, count = 0, upgrade_name_1 = "Lvl 1 Small Moon", 		upgrade_name_2 = "Lvl 2 Terra-Moon", 			upgrade_name_3 = "Lvl 3 Mega-Moon"},
+	{name = "Alien",		base_cost = 1400000,	base_dps = 1400.0,		level = 0, count = 0, upgrade_name_1 = "Lvl 1 Curious Alien", 	upgrade_name_2 = "Lvl 2 Advanced Alien", 		upgrade_name_3 = "Lvl 3 Overmind Alien"},
+	{name = "Planet",		base_cost = 20000000,	base_dps = 7800.0,		level = 0, count = 0, upgrade_name_1 = "Lvl 1 Rocky Planet", 	upgrade_name_2 = "Lvl 2 Lush Planet", 			upgrade_name_3 = "Lvl 3 Stellar Planet"},
+	{name = "Star",			base_cost = 330000000,	base_dps = 44000.0,		level = 0, count = 0, upgrade_name_1 = "Lvl 1 Red Dwarf", 		upgrade_name_2 = "Lvl 2 Yellow Star", 			upgrade_name_3 = "Lvl 3 Blue Giant"},
+	{name = "Galaxy",		base_cost = 5100000000,	base_dps = 260000.0,	level = 0, count = 0, upgrade_name_1 = "Lvl 1 Spiral Galaxy", 	upgrade_name_2 = "Lvl 2 Giant Galaxy", 			upgrade_name_3 = "Lvl 3 Supercluster"},
+	{name = "Universe",		base_cost = 75000000000,base_dps = 16000000.0,	level = 0, count = 0, upgrade_name_1 = "Lvl 1 Pocket Universe", upgrade_name_2 = "Lvl 2 Prime Universe", 		upgrade_name_3 = "Lvl 3 Multiverse Core"}
 ]
+
 # --- Click upgrades ---
 var CLICK_UPGRADES := [
-	{name = "Orbital Finger",      			base_cost = 5,       		is_bought = false},
-	{name = "Lunar Tap",          			base_cost = 500000,      	is_bought = false},
-	{name = "Finger of Space",      		base_cost = 5000000,     	is_bought = false},
-	{name = "Cosmic Luck Finger",  			base_cost = 50000000,    	is_bought = false},
-	{name = "Stellar Riches Finger",		base_cost = 500000000,   	is_bought = false},
-	{name = "Touch of Planetary Fortune",	base_cost = 5000000000,  	is_bought = false},
-	{name = "Touch of Alien Technology",	base_cost = 50000000000, 	is_bought = false},
-	{name = "Galactic Gold Press",			base_cost = 500000000000,   is_bought = false},
-	{name = "Touch of Universal Fortune",	base_cost = 5000000000000,  is_bought = false},
-	{name = "Finger of Time ond Space",		base_cost = 50000000000000, is_bought = false},
+	{name = "Lvl 1 Orbital Finger",      			base_cost = 50000,       	},
+	{name = "Lvl 2 Lunar Tap",          			base_cost = 500000,      	},
+	{name = "Lvl 3 Finger of Space",      			base_cost = 5000000,     	},
+	{name = "Lvl 4 Cosmic Luck Finger",  			base_cost = 50000000,    	},
+	{name = "Lvl 5 Stellar Riches Finger",			base_cost = 500000000,   	},
+	{name = "Lvl 6 Touch of Planetary Fortune",		base_cost = 5000000000,  	},
+	{name = "Lvl 7 Touch of Alien Technology",		base_cost = 50000000000, 	},
+	{name = "Lvl 8 Galactic Gold Press",			base_cost = 500000000000,   },
+	{name = "Lvl 9 Touch of Universal Fortune",		base_cost = 5000000000000,  },
+	{name = "Lvl 10 Finger of Time ond Space",		base_cost = 50000000000000, },
 ]
 
 var CreditShopContent := [
@@ -64,7 +65,7 @@ var PremiumShopContent := [
 ]
 
 var PremiumShopUniqueContent := [
-	# 10% dps
+	# 1.1x dps
 	{name = "Stellar Boost",          cost = 10,   bought = false},
 	{name = "Quantum Money Surge",    cost = 1500, bought = false},
 	# click += 2% dps  
@@ -76,15 +77,16 @@ var PremiumShopUniqueContent := [
 ]
 
 # stan gry
+@export var click_level: int = 0
 @export var coins: float = 0.0
 @export var diamonds: float = 1
 
 @export var coins_per_click: float = 1.0
-@export var coins_per_second: float = coins_per_click
-
+@export var coins_per_second: float = 0
 @export var last_running_time: int = 0
 
 const BUILDING_COST_MULTIPLIER := 1.07
+const BUILDING_UPGRADES_MULTIPLIER := [25, 100, 500]
 
 var buildings_owned: Array[int] = []
 
@@ -128,6 +130,7 @@ func _ready() -> void:
 	
 	_lucky_ship_check_timer_restart()
 	
+	# --- PremiumBonus ---
 	PremiumBonusDurationTimer = Timer.new()
 	add_child(PremiumBonusDurationTimer)
 	
@@ -198,6 +201,7 @@ func save_game() -> void:
 	save_data.coins = coins
 	save_data.diamonds = diamonds
 	save_data.coins_per_click = coins_per_click
+	save_data.click_level = click_level
 	save_data.last_running_time = Time.get_unix_time_from_system() # Zapisz czas wyjścia
 	save_data.moon_upgrade_cost = moon_upgrade_cost
 	save_data.passive_income_cost = passive_income_cost
@@ -207,7 +211,7 @@ func save_game() -> void:
 	# Zapisz poziomy budynków (mapowanie: Nazwa -> Poziom)
 	for b in BUILDINGS:
 		save_data.buildings_levels[b.name] = b.level
-		
+		save_data.buildings_counts[b.name] = b.count
 	# Zapisz stan ulepszeń (mapowanie: Nazwa -> CzyKupione)
 	for u in CLICK_UPGRADES:
 		save_data.upgrades_bought[u.name] = u.is_bought
@@ -233,6 +237,7 @@ func load_game() -> void:
 		coins = save_data.coins
 		diamonds = save_data.diamonds
 		coins_per_click = save_data.coins_per_click
+		click_level = save_data.click_level
 		last_running_time = save_data.last_running_time
 		moon_upgrade_cost = save_data.moon_upgrade_cost
 		passive_income_cost = save_data.passive_income_cost
@@ -247,7 +252,10 @@ func load_game() -> void:
 				BUILDINGS[i].level = save_data.buildings_levels[b_name]
 			else:
 				BUILDINGS[i].level = 0 # Nowy budynek, którego nie było w zapisie
-		
+			if save_data.buildings_counts.has(b_name):
+				BUILDINGS[i].count = save_data.buildings_counts[b_name]
+			else: 
+				BUILDINGS[i].count = 0
 		# Wczytaj ulepszenia
 		for i in range(CLICK_UPGRADES.size()):
 			var u_name = CLICK_UPGRADES[i].name
@@ -255,7 +263,6 @@ func load_game() -> void:
 				CLICK_UPGRADES[i].is_bought = save_data.upgrades_bought[u_name]
 			else:
 				CLICK_UPGRADES[i].is_bought = false
-# ============================================================
 	
 func get_bought_click_upgrades_count() -> int:
 	var count: int = 0
@@ -283,8 +290,22 @@ func buy_building(index: int) -> void:
 	print("Bought: ", BUILDINGS[index].name, " | Total owned: ", buildings_owned[index])
 
 func _update_total_dps() -> void:
-	var total := coins_per_click
-	
+	var total: float = (
+		(BUILDINGS[0].base_dps * BUILDINGS[0].count * 2**(BUILDINGS[0].level)) +
+		(BUILDINGS[1].base_dps * BUILDINGS[1].count * 2**(BUILDINGS[1].level)) +
+		(BUILDINGS[2].base_dps * BUILDINGS[2].count * 2**(BUILDINGS[2].level)) +
+		(BUILDINGS[3].base_dps * BUILDINGS[3].count * 2**(BUILDINGS[3].level)) +
+		(BUILDINGS[4].base_dps * BUILDINGS[4].count * 2**(BUILDINGS[4].level)) +
+		(BUILDINGS[5].base_dps * BUILDINGS[5].count * 2**(BUILDINGS[5].level)) +
+		(BUILDINGS[6].base_dps * BUILDINGS[6].count * 2**(BUILDINGS[6].level)) +
+		(BUILDINGS[7].base_dps * BUILDINGS[7].count * 2**(BUILDINGS[7].level)) +
+		(BUILDINGS[8].base_dps * BUILDINGS[8].count * 2**(BUILDINGS[8].level)) +
+		(BUILDINGS[9].base_dps * BUILDINGS[9].count * 2**(BUILDINGS[9].level)) 
+		) * permament_money_x2
+	#if is_money_x2_active:
+		#total = coins_per_second * 2.0
+	#else:
+		#total = coins_per_second * permament_money_x2
 	#for i in range(BUILDINGS.size()):
 		#total += buildings_owned[i] * BUILDINGS[i].base_dps
 	
@@ -296,6 +317,19 @@ func _update_total_dps() -> void:
 			#"click":
 				#total *= 1.1
 	
+	for i in range(PremiumShopUniqueContent.size()):
+		if PremiumShopUniqueContent[i].name == "Stellar Boost" and PremiumShopUniqueContent[i].bought == true:
+			total *= 1.1
+			
+		if PremiumShopUniqueContent[i].name == "Quantum Money Surge" and PremiumShopUniqueContent[i].bought == true:
+			total *= 1.1
+			
+		if PremiumShopUniqueContent[i].name == "Stellar Overdrive" and PremiumShopUniqueContent[i].bought == true:
+			total *= 2
+		
+		if PremiumShopUniqueContent[i].name == "Eternal Star Ascension" and PremiumShopUniqueContent[i].bought == true:
+			total *= 2
+	
 	if not LuckyShipDurationTimer.is_stopped():
 		total *= 7
 		
@@ -303,6 +337,7 @@ func _update_total_dps() -> void:
 		total *= 1.5
 	
 	coins_per_second = total
+	coins_per_click = 1 + coins_per_second * 0.01 * (1 + click_level)
 	emit_signal("coins_changed", coins)  # UI refresh hack
 
 
@@ -378,7 +413,9 @@ func _apply_offline_income() -> void:
 	var now = Time.get_unix_time_from_system()
 	var delta = now - last_running_time
 	if delta > 0:
-		coins += delta * coins_per_second/ 60
+		if delta > 4*60*60: # MAX 4h
+			delta = 4*60*60
+		coins += delta * coins_per_second
 		emit_signal("coins_changed", coins)
 
 # --- Zapis gry ---

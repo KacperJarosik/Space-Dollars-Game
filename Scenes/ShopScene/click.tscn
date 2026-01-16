@@ -1,10 +1,12 @@
-[gd_scene load_steps=25 format=3 uid="uid://dhdjdijw1f7xt"]
+[gd_scene load_steps=22 format=3 uid="uid://dhdjdijw1f7xt"]
 
 [ext_resource type="Script" uid="uid://guxnfbf8iscu" path="res://Scripts/ShopScene/click_scene.gd" id="1_73h1h"]
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_6on61"]
-[ext_resource type="FontFile" uid="uid://uqtd7ojqrqxg" path="res://Assets/Font/OpenSans-Bold.ttf" id="3_efrbb"]
+[ext_resource type="FontFile" uid="uid://uqtd7ojqrqxg" path="res://Assets/Font/OpenSans-Bold.ttf" id="3_lkj6t"]
+[ext_resource type="Theme" uid="uid://cnpcpon0nlqcq" path="res://Themes/button_themes.tres" id="3_po3rc"]
 [ext_resource type="Texture2D" uid="uid://b0rxndtrqyn1p" path="res://Assets/Icons/menu.png" id="4_2ijqx"]
 [ext_resource type="Theme" uid="uid://7eh2vwqkp35w" path="res://Themes/diamond_button.tres" id="4_ps7br"]
+[ext_resource type="FontFile" uid="uid://cesy3jtc1y2ri" path="res://Assets/Font/OpenSans-VariableFont_wdth,wght.ttf" id="4_pt68r"]
 [ext_resource type="Texture2D" uid="uid://ybx5wpm24snp" path="res://Assets/Icons/arrow_back.png" id="5_ps7br"]
 [ext_resource type="Texture2D" uid="uid://bcxj7p6ngqwnk" path="res://Assets/Icons/diamond_add.png" id="6_2s5hg"]
 [ext_resource type="Texture2D" uid="uid://b3eh687agt1ro" path="res://Assets/Icons/fingers/finger2.png" id="6_efrbb"]
@@ -18,54 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://dn3uxwfci38d7" path="res://Assets/Icons/fingers/finger10.png" id="16_2lla1"]
 [ext_resource type="Texture2D" uid="uid://bxatd8pmaspvn" path="res://Assets/Icons/fingers/finger12.png" id="17_5swwp"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ii1s"]
-bg_color = Color(0.45098, 0.45098, 0.45098, 1)
-corner_radius_top_left = 51
-corner_radius_top_right = 51
-corner_radius_bottom_right = 51
-corner_radius_bottom_left = 51
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4opnm"]
-bg_color = Color(0.627451, 0.333333, 0, 1)
-corner_radius_top_left = 51
-corner_radius_top_right = 51
-corner_radius_bottom_right = 51
-corner_radius_bottom_left = 51
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sl1hv"]
-bg_color = Color(0.901961, 0.490196, 0, 1)
-corner_radius_top_left = 51
-corner_radius_top_right = 51
-corner_radius_bottom_right = 51
-corner_radius_bottom_left = 51
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ec0m8"]
-bg_color = Color(0.901961, 0.490196, 0, 1)
-corner_radius_top_left = 51
-corner_radius_top_right = 51
-corner_radius_bottom_right = 51
-corner_radius_bottom_left = 51
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p15sd"]
-bg_color = Color(0.626048, 0.333005, 0, 1)
-corner_radius_top_left = 51
-corner_radius_top_right = 51
-corner_radius_bottom_right = 51
-corner_radius_bottom_left = 51
-
-[sub_resource type="Theme" id="Theme_bd3c1"]
-Button/colors/font_color = Color(1, 1, 1, 1)
-Button/colors/font_focus_color = Color(1, 1, 1, 1)
-Button/colors/font_hover_color = Color(1, 1, 1, 1)
-Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-Button/colors/font_pressed_color = Color(1, 1, 1, 1)
-Button/font_sizes/font_size = 75
-Button/fonts/font = ExtResource("3_efrbb")
-Button/styles/disabled = SubResource("StyleBoxFlat_5ii1s")
-Button/styles/focus = SubResource("StyleBoxFlat_4opnm")
-Button/styles/hover = SubResource("StyleBoxFlat_sl1hv")
-Button/styles/normal = SubResource("StyleBoxFlat_ec0m8")
-Button/styles/pressed = SubResource("StyleBoxFlat_p15sd")
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_po3rc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xxra"]
 size = Vector2(116.5, 105)
@@ -76,6 +31,13 @@ script = ExtResource("1_73h1h")
 [node name="Background" type="Sprite2D" parent="."]
 position = Vector2(540, 1170)
 texture = ExtResource("2_6on61")
+
+[node name="Background2" type="Sprite2D" parent="Background"]
+modulate = Color(0.305882, 0.156863, 0.305882, 0.568627)
+self_modulate = Color(0.273873, 0.273873, 0.273873, 1)
+position = Vector2(0.5, -27.4999)
+scale = Vector2(1003, 1873)
+texture = SubResource("PlaceholderTexture2D_po3rc")
 
 [node name="UserInterface" type="CanvasLayer" parent="."]
 
@@ -108,471 +70,807 @@ text = "102.5k DPS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Upgrades" type="Control" parent="UserInterface"]
+[node name="Upgrades2" type="Control" parent="UserInterface"]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -449.0
+offset_top = -94.0
+offset_right = 449.0
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
 
-[node name="Orbital Finger" type="Control" parent="UserInterface/Upgrades"]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="ScrollContainer" type="ScrollContainer" parent="UserInterface/Upgrades2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.0
+offset_top = -680.0
+offset_right = 502.0
+offset_bottom = 888.00195
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Name" type="Label" parent="UserInterface/Upgrades/Orbital Finger"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 503.0
-offset_right = 881.0
-offset_bottom = 561.0
-theme_override_font_sizes/font_size = 35
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer"]
+custom_minimum_size = Vector2(540.5, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 25
+
+[node name="Panel" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label1" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_fonts/font = ExtResource("3_lkj6t")
+theme_override_font_sizes/font_size = 60
+text = "Clicks Upgrades"
+
+[node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel/VBoxContainer/Click1"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel/VBoxContainer/Click1"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Finger_label" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel/VBoxContainer/Click1/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("3_lkj6t")
+theme_override_font_sizes/font_size = 45
 text = "Orbital Finger"
+vertical_alignment = 1
 
-[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Orbital Finger"]
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel/VBoxContainer/Click1/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_pt68r")
+theme_override_font_sizes/font_size = 32
+text = "+1% of DPS to click"
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel/VBoxContainer/Click1"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel/VBoxContainer/Click1/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Finger_button" type="Button" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel/VBoxContainer/Click1/VBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_po3rc")
+theme_override_font_sizes/font_size = 50
+text = "Buy"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel"]
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 666.0
-offset_top = 527.0
-offset_right = 966.0
-offset_bottom = 604.0
 grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
+grow_vertical = 2
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Orbital Finger/Upgrade"]
-custom_minimum_size = Vector2(300, 0)
-layout_direction = 3
+[node name="Label1" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel/VBoxContainer"]
 layout_mode = 2
-theme = SubResource("Theme_bd3c1")
-theme_override_font_sizes/font_size = 50
-text = "UPGRADES"
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_fonts/font = ExtResource("3_lkj6t")
+theme_override_font_sizes/font_size = 60
+text = "Buildings Upgrades"
+vertical_alignment = 1
 
-[node name="Description" type="Label" parent="UserInterface/Upgrades/Orbital Finger"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 569.0
-offset_right = 981.0
-offset_bottom = 643.0
-theme_override_font_sizes/font_size = 45
-text = "1 $"
+[node name="Panel1" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
 
-[node name="Lunar Tap" type="Control" parent="UserInterface/Upgrades"]
-anchors_preset = 0
-offset_top = 90.0
-offset_right = 40.0
-offset_bottom = 130.0
-
-[node name="Name" type="Label" parent="UserInterface/Upgrades/Lunar Tap"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 563.0
-offset_right = 881.0
-offset_bottom = 621.0
-theme_override_font_sizes/font_size = 35
-text = "Lunar Tap"
-
-[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Lunar Tap"]
+[node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel1"]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 666.0
-offset_top = 587.0
-offset_right = 966.0
-offset_bottom = 664.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.5
+offset_top = -75.0
+offset_right = 501.5
+offset_bottom = 75.0
 grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
+grow_vertical = 2
+alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Lunar Tap/Upgrade"]
-custom_minimum_size = Vector2(300, 0)
-layout_direction = 3
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1"]
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-theme = SubResource("Theme_bd3c1")
-theme_override_font_sizes/font_size = 50
-text = "UPGRADES"
+stretch_mode = 3
 
-[node name="Description" type="Label" parent="UserInterface/Upgrades/Lunar Tap"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 629.0
-offset_right = 981.0
-offset_bottom = 703.0
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Satellite_label" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
-text = "1 $"
+text = "Basic Satellite"
+vertical_alignment = 1
 
-[node name="Finger of Space" type="Control" parent="UserInterface/Upgrades"]
-anchors_preset = 0
-offset_top = 15.0
-offset_right = 40.0
-offset_bottom = 55.0
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_pt68r")
+theme_override_font_sizes/font_size = 32
+text = "Satelistes are twice as effective"
+vertical_alignment = 1
 
-[node name="Name" type="Label" parent="UserInterface/Upgrades/Finger of Space"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 788.0
-offset_right = 881.0
-offset_bottom = 846.0
-theme_override_font_sizes/font_size = 35
-text = "Finger of Space"
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1"]
+layout_mode = 2
 
-[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Finger of Space"]
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Satellite_button" type="Button" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1/VBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_po3rc")
+theme_override_font_sizes/font_size = 50
+text = "Buy"
+
+[node name="Panel2" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel2"]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 666.0
-offset_top = 812.0
-offset_right = 966.0
-offset_bottom = 889.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.5
+offset_top = -75.0
+offset_right = 501.5
+offset_bottom = 75.0
 grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
+grow_vertical = 2
+alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Finger of Space/Upgrade"]
-custom_minimum_size = Vector2(300, 0)
-layout_direction = 3
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel2/Click2"]
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-theme = SubResource("Theme_bd3c1")
-theme_override_font_sizes/font_size = 50
-text = "UPGRADES"
+stretch_mode = 3
 
-[node name="Description" type="Label" parent="UserInterface/Upgrades/Finger of Space"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 854.0
-offset_right = 981.0
-offset_bottom = 928.0
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel2/Click2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Comet_label" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel2/Click2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
-text = "1 $"
+text = "Dusty Comet"
+vertical_alignment = 1
 
-[node name="Cosmic Luck Finger" type="Control" parent="UserInterface/Upgrades"]
-anchors_preset = 0
-offset_top = 30.0
-offset_right = 40.0
-offset_bottom = 70.0
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel2/Click2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_pt68r")
+theme_override_font_sizes/font_size = 32
+text = "Commets are twice as effective"
+vertical_alignment = 1
 
-[node name="Name" type="Label" parent="UserInterface/Upgrades/Cosmic Luck Finger"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 932.0
-offset_right = 881.0
-offset_bottom = 990.0
-theme_override_font_sizes/font_size = 35
-text = "Cosmic Luck Finger"
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel2/Click2"]
+layout_mode = 2
 
-[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Cosmic Luck Finger"]
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel2/Click2/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Comet_button" type="Button" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel2/Click2/VBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_po3rc")
+theme_override_font_sizes/font_size = 50
+text = "Buy"
+
+[node name="Panel3" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="Click3" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel3"]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 666.0
-offset_top = 956.0
-offset_right = 966.0
-offset_bottom = 1033.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.5
+offset_top = -75.0
+offset_right = 501.5
+offset_bottom = 75.0
 grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
+grow_vertical = 2
+alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Cosmic Luck Finger/Upgrade"]
-custom_minimum_size = Vector2(300, 0)
-layout_direction = 3
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel3/Click3"]
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-theme = SubResource("Theme_bd3c1")
-theme_override_font_sizes/font_size = 50
-text = "UPGRADES"
+stretch_mode = 3
 
-[node name="Description" type="Label" parent="UserInterface/Upgrades/Cosmic Luck Finger"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 998.0
-offset_right = 981.0
-offset_bottom = 1072.0
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel3/Click3"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Ship_label" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel3/Click3/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
-text = "1 $"
+text = "Explorer Ship"
+vertical_alignment = 1
 
-[node name="Stellar Riches Finger" type="Control" parent="UserInterface/Upgrades"]
-anchors_preset = 0
-offset_top = 40.0
-offset_right = 40.0
-offset_bottom = 80.0
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel3/Click3/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_pt68r")
+theme_override_font_sizes/font_size = 32
+text = "Spaceships are twice as effective"
+vertical_alignment = 1
 
-[node name="Name" type="Label" parent="UserInterface/Upgrades/Stellar Riches Finger"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 1077.0
-offset_right = 881.0
-offset_bottom = 1135.0
-theme_override_font_sizes/font_size = 35
-text = "Stellar Riches Finger"
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel3/Click3"]
+layout_mode = 2
 
-[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Stellar Riches Finger"]
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel3/Click3/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Ship_button" type="Button" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel3/Click3/VBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_po3rc")
+theme_override_font_sizes/font_size = 50
+text = "Buy"
+
+[node name="Panel4" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="Click4" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel4"]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 666.0
-offset_top = 1101.0
-offset_right = 966.0
-offset_bottom = 1178.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.5
+offset_top = -75.0
+offset_right = 501.5
+offset_bottom = 75.0
 grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
+grow_vertical = 2
+alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Stellar Riches Finger/Upgrade"]
-custom_minimum_size = Vector2(300, 0)
-layout_direction = 3
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel4/Click4"]
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-theme = SubResource("Theme_bd3c1")
-theme_override_font_sizes/font_size = 50
-text = "UPGRADES"
+stretch_mode = 3
 
-[node name="Description" type="Label" parent="UserInterface/Upgrades/Stellar Riches Finger"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 1143.0
-offset_right = 981.0
-offset_bottom = 1217.0
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel4/Click4"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Station_label" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel4/Click4/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
-text = "1 $"
+text = "Orbital Station"
+vertical_alignment = 1
 
-[node name="Touch of Planetary Fortune" type="Control" parent="UserInterface/Upgrades"]
-anchors_preset = 0
-offset_top = 60.0
-offset_right = 40.0
-offset_bottom = 100.0
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel4/Click4/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_pt68r")
+theme_override_font_sizes/font_size = 32
+text = "Space Stations are twice as effective"
+vertical_alignment = 1
 
-[node name="Name" type="Label" parent="UserInterface/Upgrades/Touch of Planetary Fortune"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 1222.0
-offset_right = 881.0
-offset_bottom = 1280.0
-theme_override_font_sizes/font_size = 35
-text = "Touch of Planetary Fortune"
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel4/Click4"]
+layout_mode = 2
 
-[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Touch of Planetary Fortune"]
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel4/Click4/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Station_button" type="Button" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel4/Click4/VBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_po3rc")
+theme_override_font_sizes/font_size = 50
+text = "Buy"
+
+[node name="Panel5" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel5"]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 666.0
-offset_top = 1246.0
-offset_right = 966.0
-offset_bottom = 1323.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.5
+offset_top = -75.0
+offset_right = 501.5
+offset_bottom = 75.0
 grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
+grow_vertical = 2
+alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Touch of Planetary Fortune/Upgrade"]
-custom_minimum_size = Vector2(300, 0)
-layout_direction = 3
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel5/Click1"]
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-theme = SubResource("Theme_bd3c1")
-theme_override_font_sizes/font_size = 50
-text = "UPGRADES"
+stretch_mode = 3
 
-[node name="Description" type="Label" parent="UserInterface/Upgrades/Touch of Planetary Fortune"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 1288.0
-offset_right = 981.0
-offset_bottom = 1362.0
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel5/Click1"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Moon_label" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel5/Click1/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
-text = "1 $"
+text = "Small Moon"
+vertical_alignment = 1
 
-[node name="Touch of Alien Technology" type="Control" parent="UserInterface/Upgrades"]
-anchors_preset = 0
-offset_top = 70.0
-offset_right = 40.0
-offset_bottom = 110.0
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel5/Click1/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_pt68r")
+theme_override_font_sizes/font_size = 32
+text = "Moons are twice as effective"
+vertical_alignment = 1
 
-[node name="Name" type="Label" parent="UserInterface/Upgrades/Touch of Alien Technology"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 1365.0
-offset_right = 881.0
-offset_bottom = 1423.0
-theme_override_font_sizes/font_size = 35
-text = "Touch of Alien Technology"
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel5/Click1"]
+layout_mode = 2
 
-[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Touch of Alien Technology"]
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel5/Click1/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Moon_button" type="Button" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel5/Click1/VBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_po3rc")
+theme_override_font_sizes/font_size = 50
+text = "Buy"
+
+[node name="Panel6" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel6"]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 666.0
-offset_top = 1389.0
-offset_right = 966.0
-offset_bottom = 1466.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.5
+offset_top = -75.0
+offset_right = 501.5
+offset_bottom = 75.0
 grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
+grow_vertical = 2
+alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Touch of Alien Technology/Upgrade"]
-custom_minimum_size = Vector2(300, 0)
-layout_direction = 3
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel6/Click2"]
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-theme = SubResource("Theme_bd3c1")
-theme_override_font_sizes/font_size = 50
-text = "UPGRADES"
+stretch_mode = 3
 
-[node name="Description" type="Label" parent="UserInterface/Upgrades/Touch of Alien Technology"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 1431.0
-offset_right = 981.0
-offset_bottom = 1505.0
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel6/Click2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Alien_label" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel6/Click2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
-text = "1 $"
+text = "Curious Alien"
+vertical_alignment = 1
 
-[node name="Galactic Gold Press" type="Control" parent="UserInterface/Upgrades"]
-anchors_preset = 0
-offset_top = 80.0
-offset_right = 40.0
-offset_bottom = 120.0
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel6/Click2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_pt68r")
+theme_override_font_sizes/font_size = 32
+text = "Aliens are twice as effective"
+vertical_alignment = 1
 
-[node name="Name" type="Label" parent="UserInterface/Upgrades/Galactic Gold Press"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 1506.0
-offset_right = 881.0
-offset_bottom = 1564.0
-theme_override_font_sizes/font_size = 35
-text = "Galactic Gold Press"
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel6/Click2"]
+layout_mode = 2
 
-[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Galactic Gold Press"]
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel6/Click2/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Alien_button" type="Button" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel6/Click2/VBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_po3rc")
+theme_override_font_sizes/font_size = 50
+text = "Buy"
+
+[node name="Panel7" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel7"]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 666.0
-offset_top = 1530.0
-offset_right = 966.0
-offset_bottom = 1607.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.5
+offset_top = -75.0
+offset_right = 501.5
+offset_bottom = 75.0
 grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
+grow_vertical = 2
+alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Galactic Gold Press/Upgrade"]
-custom_minimum_size = Vector2(300, 0)
-layout_direction = 3
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel7/Click2"]
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-theme = SubResource("Theme_bd3c1")
-theme_override_font_sizes/font_size = 50
-text = "UPGRADES"
+stretch_mode = 3
 
-[node name="Description" type="Label" parent="UserInterface/Upgrades/Galactic Gold Press"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 1572.0
-offset_right = 981.0
-offset_bottom = 1646.0
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel7/Click2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Planet_label" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel7/Click2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
-text = "1 $"
+text = "Rocky Planet"
+vertical_alignment = 1
 
-[node name="Touch of Universal Fortune" type="Control" parent="UserInterface/Upgrades"]
-anchors_preset = 0
-offset_top = 90.0
-offset_right = 40.0
-offset_bottom = 130.0
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel7/Click2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_pt68r")
+theme_override_font_sizes/font_size = 32
+text = "Planets are twice as effective"
+vertical_alignment = 1
 
-[node name="Name" type="Label" parent="UserInterface/Upgrades/Touch of Universal Fortune"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 1646.0
-offset_right = 881.0
-offset_bottom = 1704.0
-theme_override_font_sizes/font_size = 35
-text = "Touch of Universal Fortune"
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel7/Click2"]
+layout_mode = 2
 
-[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Touch of Universal Fortune"]
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel7/Click2/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Planet_button" type="Button" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel7/Click2/VBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_po3rc")
+theme_override_font_sizes/font_size = 50
+text = "Buy"
+
+[node name="Panel8" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel8"]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 666.0
-offset_top = 1670.0
-offset_right = 966.0
-offset_bottom = 1747.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.5
+offset_top = -75.0
+offset_right = 501.5
+offset_bottom = 75.0
 grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
+grow_vertical = 2
+alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Touch of Universal Fortune/Upgrade"]
-custom_minimum_size = Vector2(300, 0)
-layout_direction = 3
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel8/Click2"]
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-theme = SubResource("Theme_bd3c1")
-theme_override_font_sizes/font_size = 50
-text = "UPGRADES"
+stretch_mode = 3
 
-[node name="Description" type="Label" parent="UserInterface/Upgrades/Touch of Universal Fortune"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 1712.0
-offset_right = 981.0
-offset_bottom = 1786.0
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel8/Click2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Star_label" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel8/Click2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
-text = "1 $"
+text = "Red Dwarf"
+vertical_alignment = 1
 
-[node name="Finger of Time ond Space" type="Control" parent="UserInterface/Upgrades"]
-anchors_preset = 0
-offset_top = 100.0
-offset_right = 40.0
-offset_bottom = 140.0
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel8/Click2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_pt68r")
+theme_override_font_sizes/font_size = 32
+text = "Stars are twice as effective"
+vertical_alignment = 1
 
-[node name="Name" type="Label" parent="UserInterface/Upgrades/Finger of Time ond Space"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 1789.0
-offset_right = 881.0
-offset_bottom = 1847.0
-theme_override_font_sizes/font_size = 35
-text = "Finger of Time ond Space"
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel8/Click2"]
+layout_mode = 2
 
-[node name="Upgrade" type="HBoxContainer" parent="UserInterface/Upgrades/Finger of Time ond Space"]
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel8/Click2/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Star_button" type="Button" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel8/Click2/VBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_po3rc")
+theme_override_font_sizes/font_size = 50
+text = "Buy"
+
+[node name="Panel9" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel9"]
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 666.0
-offset_top = 1813.0
-offset_right = 966.0
-offset_bottom = 1890.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.5
+offset_top = -75.0
+offset_right = 501.5
+offset_bottom = 75.0
 grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
+grow_vertical = 2
+alignment = 1
 
-[node name="Button" type="Button" parent="UserInterface/Upgrades/Finger of Time ond Space/Upgrade"]
-custom_minimum_size = Vector2(300, 0)
-layout_direction = 3
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel9/Click2"]
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-theme = SubResource("Theme_bd3c1")
-theme_override_font_sizes/font_size = 50
-text = "UPGRADES"
+stretch_mode = 3
 
-[node name="Description" type="Label" parent="UserInterface/Upgrades/Finger of Time ond Space"]
-layout_mode = 0
-offset_left = 181.0
-offset_top = 1855.0
-offset_right = 981.0
-offset_bottom = 1929.0
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel9/Click2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Galaxy_label" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel9/Click2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
-text = "1 $"
-metadata/_edit_use_anchors_ = true
+text = "Spiral Galaxy"
+vertical_alignment = 1
+
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel9/Click2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_pt68r")
+theme_override_font_sizes/font_size = 32
+text = "Galaxies are twice as effective"
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel9/Click2"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel9/Click2/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Galaxy_button" type="Button" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel9/Click2/VBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_po3rc")
+theme_override_font_sizes/font_size = 50
+text = "Buy"
+
+[node name="Panel10" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel10"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -501.5
+offset_top = -75.0
+offset_right = 501.5
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel10/Click2"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel10/Click2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Universe_label" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel10/Click2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("3_lkj6t")
+theme_override_font_sizes/font_size = 45
+text = "Pocket Universe"
+vertical_alignment = 1
+
+[node name="Click Price2" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel10/Click2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.6
+theme_override_fonts/font = ExtResource("4_pt68r")
+theme_override_font_sizes/font_size = 32
+text = "Universes are twice as effective"
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel10/Click2"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel10/Click2/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Universe_ button" type="Button" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel10/Click2/VBoxContainer2/MarginContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.4
+theme = ExtResource("3_po3rc")
+theme_override_font_sizes/font_size = 50
+text = "Buy"
 
 [node name="Click Upgrade" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 12
@@ -590,7 +888,7 @@ alignment = 2
 [node name="Button" type="Button" parent="UserInterface/Click Upgrade"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-theme = SubResource("Theme_bd3c1")
+theme = ExtResource("3_po3rc")
 theme_override_font_sizes/font_size = 50
 text = "CLICK 
 UPGRADES"
@@ -611,7 +909,7 @@ alignment = 2
 [node name="Button" type="Button" parent="UserInterface/Passive Upgrade"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-theme = SubResource("Theme_bd3c1")
+theme = ExtResource("3_po3rc")
 theme_override_font_sizes/font_size = 50
 text = "COMMON
 UPGRADES"
@@ -646,7 +944,7 @@ offset_right = 1028.0
 offset_bottom = -50.0
 grow_vertical = 0
 size_flags_horizontal = 3
-theme = SubResource("Theme_bd3c1")
+theme = ExtResource("3_po3rc")
 theme_override_constants/separation = 40
 alignment = 2
 
@@ -655,14 +953,14 @@ custom_minimum_size = Vector2(150, 117)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
-theme = SubResource("Theme_bd3c1")
+theme = ExtResource("3_po3rc")
 
 [node name="Menu" type="Sprite2D" parent="UserInterface/BottomBox/MainMenuButton"]
 position = Vector2(81, 96)
 texture = ExtResource("4_2ijqx")
 
 [node name="Finger2" type="Sprite2D" parent="UserInterface/BottomBox/MainMenuButton"]
-position = Vector2(55, -1524)
+position = Vector2(53, -1471)
 texture = ExtResource("6_efrbb")
 
 [node name="BackButton" type="Button" parent="UserInterface/BottomBox"]
@@ -670,7 +968,7 @@ custom_minimum_size = Vector2(400, 117)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
-theme = SubResource("Theme_bd3c1")
+theme = ExtResource("3_po3rc")
 theme_override_font_sizes/font_size = 60
 text = "BACK   "
 alignment = 2
@@ -725,38 +1023,47 @@ offset_right = -231.5
 offset_bottom = -237.0
 
 [node name="Finger3" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(104, 722)
 texture = ExtResource("9_5iomx")
 
 [node name="Finger4" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(103, 871)
 texture = ExtResource("10_lkj6t")
 
 [node name="Finger7" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(103, 1025)
 texture = ExtResource("11_pt68r")
 
 [node name="Finger5" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(103, 1172)
 texture = ExtResource("12_iv0i5")
 
 [node name="Finger11" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(105, 1340)
 texture = ExtResource("13_6wp7c")
 
 [node name="Finger13" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(103, 1498)
 texture = ExtResource("14_4mayh")
 
 [node name="Finger9" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(103, 1655)
 texture = ExtResource("15_j1xqy")
 
 [node name="Finger10" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(105, 1799)
 texture = ExtResource("16_2lla1")
 
 [node name="Finger12" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(103, 1945)
 texture = ExtResource("17_5swwp")
 

@@ -39,10 +39,6 @@ extends Node2D
 @onready var PremiumBonusLabelsContainer : VBoxContainer = $UserInterface/VBoxContainer2
 @onready var PremiumBonusDurationLabel   : Label         = $UserInterface/VBoxContainer2/PremiumBonusDurationLabel
 
-# ---  ---
-@onready var click_timer : Timer = $UserInterface/ClickTimer
-@onready var  game_timer : Timer = $UserInterface/GameTimer
-
 @onready var BackgroundSprite : Sprite2D = $Background
 
 @onready var Cloud1 : Sprite2D = $UserInterface/Chmura1
@@ -204,7 +200,7 @@ func _on_moon_cooldown_timeout() -> void:
 			MoonSprite.play(default_animation)
 
 func _on_menu_button_pressed() -> void:
-	GameManager._save()
+	GameManager.save_game()
 	
 	AudioManager.play_menu_open()
 	var next_scene = load(MainMenu)
@@ -257,7 +253,6 @@ func _update_user_interface() -> void:
 		AdSprite.show()
 	
 	# --- LuckyShip ---
-	
 	LuckyShipLabelsContainer.hide()
 	
 	if not GameManager.LuckyShipDurationTimer.is_stopped():
@@ -266,14 +261,15 @@ func _update_user_interface() -> void:
 		LuckyShipDurationLabel.text = Utils.format_secounds(GameManager.LuckyShipDurationTimer.time_left)
 	
 	# --- PremiumBonus ---
-	
 	PremiumBonusLabelsContainer.hide()
 	
 	if not GameManager.PremiumBonusDurationTimer.is_stopped():
 		PremiumBonusLabelsContainer.show()
 		
 		PremiumBonusDurationLabel.text = Utils.format_secounds(GameManager.PremiumBonusDurationTimer.time_left)
-
+	
+	# --- Frenzy --- 
+	
 func enable_shaders_frenzy():
 	frenzy_enabled = true
 	var new_bg = load("res://Assets/frenzy_bg.png") as Texture2D
