@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://dhmpch85a6ond"]
+[gd_scene load_steps=26 format=3 uid="uid://dhmpch85a6ond"]
 
 [ext_resource type="Script" uid="uid://syaga8sroa02" path="res://Scripts/ShopScene/credits.gd" id="1_2mi5g"]
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_afuqf"]
@@ -8,10 +8,14 @@
 [ext_resource type="FontFile" uid="uid://uqtd7ojqrqxg" path="res://Assets/Font/OpenSans-Bold.ttf" id="4_w7stn"]
 [ext_resource type="FontFile" uid="uid://cesy3jtc1y2ri" path="res://Assets/Font/OpenSans-VariableFont_wdth,wght.ttf" id="5_1xcyv"]
 [ext_resource type="Texture2D" uid="uid://b0rxndtrqyn1p" path="res://Assets/Icons/menu.png" id="5_b1nck"]
+[ext_resource type="Texture2D" uid="uid://c83uvgpqrrxlh" path="res://Assets/Icons/exclamation.png" id="5_fyl4k"]
 [ext_resource type="Theme" uid="uid://cb0hwhr1pgpxt" path="res://Themes/white_buttons.tres" id="5_w7stn"]
 [ext_resource type="Texture2D" uid="uid://ybx5wpm24snp" path="res://Assets/Icons/arrow_back.png" id="6_8p83a"]
 [ext_resource type="Theme" uid="uid://dpiuivjqltmnh" path="res://Themes/text.tres" id="7_1xcyv"]
 [ext_resource type="Texture2D" uid="uid://bcxj7p6ngqwnk" path="res://Assets/Icons/diamond_add.png" id="7_153a0"]
+[ext_resource type="Texture2D" uid="uid://dc77w10mjliap" path="res://Assets/Icons/boosts/diamond3.png" id="10_ifs6v"]
+[ext_resource type="Texture2D" uid="uid://nquk38xq1nxa" path="res://Assets/Icons/boosts/diamond2.png" id="11_y5wwv"]
+[ext_resource type="Texture2D" uid="uid://d6n08eugxse0" path="res://Assets/Icons/diamonds/diamond-luxury-svgrepo-com.png" id="12_qme8g"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w7stn"]
 
@@ -176,6 +180,9 @@ size_flags_stretch_ratio = 0.5
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.05
+texture = ExtResource("5_fyl4k")
+expand_mode = 4
+stretch_mode = 5
 
 [node name="Label2" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel/VBoxContainer/HBoxContainer"]
 layout_mode = 2
@@ -200,17 +207,18 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -501.5
+offset_left = -481.5
 offset_top = -75.0
-offset_right = 501.5
+offset_right = 483.5
 offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel1/Click1"]
-custom_minimum_size = Vector2(150, 150)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
+size_flags_vertical = 4
 texture = ExtResource("3_8gxky")
 stretch_mode = 3
 
@@ -274,18 +282,19 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -501.5
+offset_left = -481.5
 offset_top = -75.0
-offset_right = 501.5
+offset_right = 483.5
 offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel2/Click2"]
-custom_minimum_size = Vector2(150, 150)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
-texture = ExtResource("3_8gxky")
+size_flags_vertical = 4
+texture = ExtResource("10_ifs6v")
 stretch_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel2/Click2"]
@@ -348,18 +357,19 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -501.5
+offset_left = -481.5
 offset_top = -75.0
-offset_right = 501.5
+offset_right = 483.5
 offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel3/Click3"]
-custom_minimum_size = Vector2(150, 150)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
-texture = ExtResource("3_8gxky")
+size_flags_vertical = 4
+texture = ExtResource("11_y5wwv")
 stretch_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel3/Click3"]
@@ -422,19 +432,21 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -501.5
+offset_left = -481.5
 offset_top = -75.0
-offset_right = 501.5
+offset_right = 483.5
 offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel4/Click4"]
-custom_minimum_size = Vector2(150, 150)
+custom_minimum_size = Vector2(130, 130)
 layout_mode = 2
-texture = ExtResource("3_8gxky")
-stretch_mode = 3
+size_flags_vertical = 4
+texture = ExtResource("12_qme8g")
+expand_mode = 3
+stretch_mode = 6
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel4/Click4"]
 layout_mode = 2

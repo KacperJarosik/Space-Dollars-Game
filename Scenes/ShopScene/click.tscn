@@ -1,26 +1,37 @@
-[gd_scene load_steps=22 format=3 uid="uid://dhdjdijw1f7xt"]
+[gd_scene load_steps=34 format=3 uid="uid://dhdjdijw1f7xt"]
 
 [ext_resource type="Script" uid="uid://guxnfbf8iscu" path="res://Scripts/ShopScene/click_scene.gd" id="1_73h1h"]
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_6on61"]
+[ext_resource type="Theme" uid="uid://c76777dnthsgi" path="res://Themes/hbox.tres" id="3_6wp7c"]
 [ext_resource type="FontFile" uid="uid://uqtd7ojqrqxg" path="res://Assets/Font/OpenSans-Bold.ttf" id="3_lkj6t"]
 [ext_resource type="Theme" uid="uid://cnpcpon0nlqcq" path="res://Themes/button_themes.tres" id="3_po3rc"]
 [ext_resource type="Texture2D" uid="uid://b0rxndtrqyn1p" path="res://Assets/Icons/menu.png" id="4_2ijqx"]
 [ext_resource type="Theme" uid="uid://7eh2vwqkp35w" path="res://Themes/diamond_button.tres" id="4_ps7br"]
 [ext_resource type="FontFile" uid="uid://cesy3jtc1y2ri" path="res://Assets/Font/OpenSans-VariableFont_wdth,wght.ttf" id="4_pt68r"]
+[ext_resource type="Theme" uid="uid://cb0hwhr1pgpxt" path="res://Themes/white_buttons.tres" id="5_4mayh"]
 [ext_resource type="Texture2D" uid="uid://ybx5wpm24snp" path="res://Assets/Icons/arrow_back.png" id="5_ps7br"]
 [ext_resource type="Texture2D" uid="uid://bcxj7p6ngqwnk" path="res://Assets/Icons/diamond_add.png" id="6_2s5hg"]
 [ext_resource type="Texture2D" uid="uid://b3eh687agt1ro" path="res://Assets/Icons/fingers/finger2.png" id="6_efrbb"]
+[ext_resource type="Texture2D" uid="uid://b2k30nru3ebnn" path="res://Assets/Icons/building_upgrade_icons/satellite.png" id="8_bibr5"]
+[ext_resource type="Theme" uid="uid://dpiuivjqltmnh" path="res://Themes/text.tres" id="8_j1xqy"]
 [ext_resource type="Texture2D" uid="uid://efegttkvbtfh" path="res://Assets/Icons/fingers/finger3.png" id="9_5iomx"]
 [ext_resource type="Texture2D" uid="uid://tfld2w0m71lb" path="res://Assets/Icons/fingers/finger4.png" id="10_lkj6t"]
+[ext_resource type="Texture2D" uid="uid://bec47cpkwh4ks" path="res://Assets/Icons/building_upgrade_icons/comet_.png" id="10_wt7be"]
 [ext_resource type="Texture2D" uid="uid://bj65b3731rk3e" path="res://Assets/Icons/fingers/finger7.png" id="11_pt68r"]
+[ext_resource type="Texture2D" uid="uid://dmd87raqv1852" path="res://Assets/Icons/building_upgrade_icons/ufo.png" id="11_ytcyl"]
 [ext_resource type="Texture2D" uid="uid://c7nu744knr8yd" path="res://Assets/Icons/fingers/finger5.png" id="12_iv0i5"]
+[ext_resource type="Texture2D" uid="uid://jsxigwxuf2rf" path="res://Assets/Icons/building_upgrade_icons/spaceship.png" id="12_xi3gx"]
 [ext_resource type="Texture2D" uid="uid://dtx2dl672pl0a" path="res://Assets/Icons/fingers/finger11.png" id="13_6wp7c"]
+[ext_resource type="Texture2D" uid="uid://bf6plo82hvnaj" path="res://Assets/Icons/building_upgrade_icons/moon_.png" id="13_yyf0c"]
 [ext_resource type="Texture2D" uid="uid://citfkaalrb580" path="res://Assets/Icons/fingers/finger13.png" id="14_4mayh"]
+[ext_resource type="Texture2D" uid="uid://uvhe5teiw3x5" path="res://Assets/Icons/building_upgrade_icons/alien.png" id="14_mxfjq"]
+[ext_resource type="Texture2D" uid="uid://ka2u0l8h618n" path="res://Assets/Icons/building_upgrade_icons/planet.png" id="15_52221"]
 [ext_resource type="Texture2D" uid="uid://ju6len1ukrix" path="res://Assets/Icons/fingers/finger9.png" id="15_j1xqy"]
 [ext_resource type="Texture2D" uid="uid://dn3uxwfci38d7" path="res://Assets/Icons/fingers/finger10.png" id="16_2lla1"]
+[ext_resource type="Texture2D" uid="uid://6hnedfaebhcp" path="res://Assets/Icons/building_upgrade_icons/space.png" id="16_j2ytn"]
 [ext_resource type="Texture2D" uid="uid://bxatd8pmaspvn" path="res://Assets/Icons/fingers/finger12.png" id="17_5swwp"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_po3rc"]
+[ext_resource type="Texture2D" uid="uid://cftg456lugjce" path="res://Assets/Icons/building_upgrade_icons/galaxy.png" id="17_8pq72"]
+[ext_resource type="Texture2D" uid="uid://l7biow53tywb" path="res://Assets/Icons/building_upgrade_icons/infinity.png" id="18_3jp7l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xxra"]
 size = Vector2(116.5, 105)
@@ -31,13 +42,6 @@ script = ExtResource("1_73h1h")
 [node name="Background" type="Sprite2D" parent="."]
 position = Vector2(540, 1170)
 texture = ExtResource("2_6on61")
-
-[node name="Background2" type="Sprite2D" parent="Background"]
-modulate = Color(0.305882, 0.156863, 0.305882, 0.568627)
-self_modulate = Color(0.273873, 0.273873, 0.273873, 1)
-position = Vector2(0.5, -27.4999)
-scale = Vector2(1003, 1873)
-texture = SubResource("PlaceholderTexture2D_po3rc")
 
 [node name="UserInterface" type="CanvasLayer" parent="."]
 
@@ -109,6 +113,7 @@ theme_override_constants/separation = 25
 [node name="Panel" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
+theme = ExtResource("3_6wp7c")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel"]
 layout_mode = 1
@@ -117,6 +122,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_6wp7c")
 
 [node name="Label1" type="Label" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel/VBoxContainer"]
 layout_mode = 2
@@ -129,11 +135,13 @@ text = "Clicks Upgrades"
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("5_4mayh")
 alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel/VBoxContainer/Click1"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
+texture = ExtResource("6_efrbb")
 stretch_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel/VBoxContainer/Click1"]
@@ -180,6 +188,8 @@ text = "Buy"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("3_6wp7c")
+theme_override_constants/separation = 30
 
 [node name="Panel" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 100)
@@ -205,6 +215,7 @@ vertical_alignment = 1
 [node name="Panel1" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("5_4mayh")
 
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel1"]
 custom_minimum_size = Vector2(0, 150)
@@ -214,9 +225,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -501.5
+offset_left = -487.5
 offset_top = -75.0
-offset_right = 501.5
+offset_right = 482.5
 offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -225,6 +236,7 @@ alignment = 1
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
+texture = ExtResource("8_bibr5")
 stretch_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1"]
@@ -235,6 +247,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
 text = "Basic Satellite"
@@ -245,6 +258,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("4_pt68r")
 theme_override_font_sizes/font_size = 32
 text = "Satelistes are twice as effective"
@@ -272,6 +286,7 @@ text = "Buy"
 [node name="Panel2" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("5_4mayh")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel2"]
 custom_minimum_size = Vector2(0, 150)
@@ -281,9 +296,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -501.5
+offset_left = -487.5
 offset_top = -75.0
-offset_right = 501.5
+offset_right = 482.5
 offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -292,6 +307,7 @@ alignment = 1
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel2/Click2"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
+texture = ExtResource("10_wt7be")
 stretch_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel2/Click2"]
@@ -302,6 +318,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
 text = "Dusty Comet"
@@ -312,6 +329,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("4_pt68r")
 theme_override_font_sizes/font_size = 32
 text = "Commets are twice as effective"
@@ -339,6 +357,7 @@ text = "Buy"
 [node name="Panel3" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("5_4mayh")
 
 [node name="Click3" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel3"]
 custom_minimum_size = Vector2(0, 150)
@@ -348,9 +367,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -501.5
+offset_left = -487.5
 offset_top = -75.0
-offset_right = 501.5
+offset_right = 482.5
 offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -359,6 +378,7 @@ alignment = 1
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel3/Click3"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
+texture = ExtResource("11_ytcyl")
 stretch_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel3/Click3"]
@@ -369,6 +389,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
 text = "Explorer Ship"
@@ -379,6 +400,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("4_pt68r")
 theme_override_font_sizes/font_size = 32
 text = "Spaceships are twice as effective"
@@ -406,6 +428,7 @@ text = "Buy"
 [node name="Panel4" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("5_4mayh")
 
 [node name="Click4" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel4"]
 custom_minimum_size = Vector2(0, 150)
@@ -415,9 +438,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -501.5
+offset_left = -487.5
 offset_top = -75.0
-offset_right = 501.5
+offset_right = 482.5
 offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -426,6 +449,7 @@ alignment = 1
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel4/Click4"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
+texture = ExtResource("12_xi3gx")
 stretch_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel4/Click4"]
@@ -436,6 +460,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
 text = "Orbital Station"
@@ -446,9 +471,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("4_pt68r")
 theme_override_font_sizes/font_size = 32
-text = "Space Stations are twice as effective"
+text = "Stations are twice as effective"
 vertical_alignment = 1
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel4/Click4"]
@@ -473,6 +499,7 @@ text = "Buy"
 [node name="Panel5" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("5_4mayh")
 
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel5"]
 custom_minimum_size = Vector2(0, 150)
@@ -482,9 +509,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -501.5
+offset_left = -487.5
 offset_top = -75.0
-offset_right = 501.5
+offset_right = 482.5
 offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -493,6 +520,7 @@ alignment = 1
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel5/Click1"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
+texture = ExtResource("13_yyf0c")
 stretch_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel5/Click1"]
@@ -503,6 +531,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
 text = "Small Moon"
@@ -513,6 +542,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("4_pt68r")
 theme_override_font_sizes/font_size = 32
 text = "Moons are twice as effective"
@@ -540,6 +570,7 @@ text = "Buy"
 [node name="Panel6" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("5_4mayh")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel6"]
 custom_minimum_size = Vector2(0, 150)
@@ -549,9 +580,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -501.5
+offset_left = -487.5
 offset_top = -75.0
-offset_right = 501.5
+offset_right = 482.5
 offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -560,6 +591,7 @@ alignment = 1
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel6/Click2"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
+texture = ExtResource("14_mxfjq")
 stretch_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel6/Click2"]
@@ -570,6 +602,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
 text = "Curious Alien"
@@ -580,6 +613,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("4_pt68r")
 theme_override_font_sizes/font_size = 32
 text = "Aliens are twice as effective"
@@ -607,6 +641,7 @@ text = "Buy"
 [node name="Panel7" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("5_4mayh")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel7"]
 custom_minimum_size = Vector2(0, 150)
@@ -616,9 +651,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -501.5
+offset_left = -487.5
 offset_top = -75.0
-offset_right = 501.5
+offset_right = 482.5
 offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -627,6 +662,7 @@ alignment = 1
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel7/Click2"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
+texture = ExtResource("15_52221")
 stretch_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel7/Click2"]
@@ -637,6 +673,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
 text = "Rocky Planet"
@@ -647,6 +684,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("4_pt68r")
 theme_override_font_sizes/font_size = 32
 text = "Planets are twice as effective"
@@ -674,6 +712,7 @@ text = "Buy"
 [node name="Panel8" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("5_4mayh")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel8"]
 custom_minimum_size = Vector2(0, 150)
@@ -683,9 +722,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -501.5
+offset_left = -487.5
 offset_top = -75.0
-offset_right = 501.5
+offset_right = 482.5
 offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -694,6 +733,7 @@ alignment = 1
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel8/Click2"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
+texture = ExtResource("16_j2ytn")
 stretch_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel8/Click2"]
@@ -704,6 +744,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
 text = "Red Dwarf"
@@ -714,6 +755,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("4_pt68r")
 theme_override_font_sizes/font_size = 32
 text = "Stars are twice as effective"
@@ -741,6 +783,7 @@ text = "Buy"
 [node name="Panel9" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("5_4mayh")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel9"]
 custom_minimum_size = Vector2(0, 150)
@@ -750,9 +793,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -501.5
+offset_left = -487.5
 offset_top = -75.0
-offset_right = 501.5
+offset_right = 482.5
 offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -761,6 +804,7 @@ alignment = 1
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel9/Click2"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
+texture = ExtResource("17_8pq72")
 stretch_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel9/Click2"]
@@ -771,6 +815,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
 text = "Spiral Galaxy"
@@ -781,6 +826,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("4_pt68r")
 theme_override_font_sizes/font_size = 32
 text = "Galaxies are twice as effective"
@@ -808,6 +854,7 @@ text = "Buy"
 [node name="Panel10" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("5_4mayh")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel10"]
 custom_minimum_size = Vector2(0, 150)
@@ -817,9 +864,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -501.5
+offset_left = -487.5
 offset_top = -75.0
-offset_right = 501.5
+offset_right = 482.5
 offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -828,6 +875,7 @@ alignment = 1
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel10/Click2"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
+texture = ExtResource("18_3jp7l")
 stretch_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel10/Click2"]
@@ -838,6 +886,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("3_lkj6t")
 theme_override_font_sizes/font_size = 45
 text = "Pocket Universe"
@@ -848,6 +897,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("8_j1xqy")
 theme_override_fonts/font = ExtResource("4_pt68r")
 theme_override_font_sizes/font_size = 32
 text = "Universes are twice as effective"
@@ -958,10 +1008,6 @@ theme = ExtResource("3_po3rc")
 [node name="Menu" type="Sprite2D" parent="UserInterface/BottomBox/MainMenuButton"]
 position = Vector2(81, 96)
 texture = ExtResource("4_2ijqx")
-
-[node name="Finger2" type="Sprite2D" parent="UserInterface/BottomBox/MainMenuButton"]
-position = Vector2(53, -1471)
-texture = ExtResource("6_efrbb")
 
 [node name="BackButton" type="Button" parent="UserInterface/BottomBox"]
 custom_minimum_size = Vector2(400, 117)
