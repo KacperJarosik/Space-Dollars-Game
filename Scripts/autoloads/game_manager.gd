@@ -16,6 +16,8 @@ const SPACE_DOLARS_OST___MAIN_THEME = preload("res://Assets/Space Dolars OST - M
 
 @onready var PremiumBonusDurationTimer
 
+@onready var DoubleDPSDurationTimer
+
 const SAVE_FILE_PATH: String = "user://savegame.tres"
 # ======================================= SAVE VALUES =======================================
 # --- Passive income buildings ---
@@ -54,8 +56,8 @@ var CreditShopContent := [
 ]
 
 var PremiumShopContent := [
-	{name = "Instant Star Profit", cost = 10,   multiplier = 100,  type = 'click'},
-	{name = "Cosmic Mega Payout",  cost = 100,  multiplier = 1000, type = 'click'},
+	{name = "Instant Star Profit", cost = 10,   multiplier = 100,  type = 'sec'},
+	{name = "Cosmic Mega Payout",  cost = 100,  multiplier = 1000, type = 'sec'},
 	
 	{name = "Nebula Time Vault",   cost = 120,  multiplier = 20,   type = 'min'},
 	{name = "Galactic Time Hoard", cost = 310,  multiplier = 60,   type = 'min'},
@@ -134,9 +136,21 @@ func _ready() -> void:
 	PremiumBonusDurationTimer = Timer.new()
 	add_child(PremiumBonusDurationTimer)
 	
-	PremiumBonusDurationTimer.timeout.connect(_update_total_dps)
-	
 	PremiumBonusDurationTimer.one_shot = true
+	
+	PremiumBonusDurationTimer.timeout.connect(_update_total_dps)
+		
+	# --- DoubleDPS ---
+	DoubleDPSDurationTimer = Timer.new()
+	add_child(DoubleDPSDurationTimer)
+	
+	DoubleDPSDurationTimer.one_shot = true
+	
+	DoubleDPSDurationTimer.timeout.connect(_double_dps_duration_timer_timeout)
+	
+	DoubleDPSDurationTimer.timeout.connect(_update_total_dps)
+	
+	_double_dps_duration_timer_timeout()
 	
 	# --- Muzyka ---
 	music_player = AudioStreamPlayer.new()
@@ -174,7 +188,7 @@ func _ready() -> void:
 
 func _lucky_ship_check_timer_restart() -> void:
 	print("LuckyShipCheckTimer")
-	LuckyShipCheckTimer.wait_time = randi_range(900, 1200)
+	LuckyShipCheckTimer.wait_time = randf_range(900, 1200)
 	LuckyShipCheckTimer.start()
 
 func _lucky_ship_click_timer_restart() -> void:
@@ -190,9 +204,19 @@ func _lucky_ship_duration_timer_restart() -> void:
 
 func _premium_bonus_duration_timer_restart() -> void:
 	print("PremiumBonusDurationTimer")
-	PremiumBonusDurationTimer.wait_time = 15
+	PremiumBonusDurationTimer.wait_time = randf_range(30, 300)
 	PremiumBonusDurationTimer.start()
 	_update_total_dps()
+	
+func _double_dps_duration_timer_restart() -> void:
+	print("DoubleDPSDurationTimer")
+	DoubleDPSDurationTimer.wait_time = 600
+	DoubleDPSDurationTimer.start()
+	pass
+	
+func _double_dps_duration_timer_timeout() -> void:
+	PremiumShopUniqueContent[4].bought = false
+	pass
 
 func save_game() -> void:
 	var save_data = SaveGame.new()
@@ -215,6 +239,9 @@ func save_game() -> void:
 	# Zapisz stan ulepszeń (mapowanie: Nazwa -> CzyKupione)
 	for u in CLICK_UPGRADES:
 		save_data.upgrades_bought[u.name] = u.is_bought
+	
+	for p in PremiumShopUniqueContent:
+		save_data.premium_unique_bought[p.name] = p.bought
 	
 	# Zapisz na dysk
 	var result = ResourceSaver.save(save_data, SAVE_FILE_PATH)
@@ -263,7 +290,14 @@ func load_game() -> void:
 				CLICK_UPGRADES[i].is_bought = save_data.upgrades_bought[u_name]
 			else:
 				CLICK_UPGRADES[i].is_bought = false
-	
+				
+		for i in range(PremiumShopUniqueContent.size()):
+			var p_name = PremiumShopUniqueContent[i].name
+			if save_data.premium_unique_bought.has(p_name):
+				PremiumShopUniqueContent[i].bought = save_data.premium_unique_bought[p_name]
+			else:
+				PremiumShopUniqueContent[i].bought = false
+
 func get_bought_click_upgrades_count() -> int:
 	var count: int = 0
 	for upgrade in CLICK_UPGRADES:
@@ -290,54 +324,42 @@ func buy_building(index: int) -> void:
 	print("Bought: ", BUILDINGS[index].name, " | Total owned: ", buildings_owned[index])
 
 func _update_total_dps() -> void:
-	var total: float = (
-		(BUILDINGS[0].base_dps * BUILDINGS[0].count * 2**(BUILDINGS[0].level)) +
-		(BUILDINGS[1].base_dps * BUILDINGS[1].count * 2**(BUILDINGS[1].level)) +
-		(BUILDINGS[2].base_dps * BUILDINGS[2].count * 2**(BUILDINGS[2].level)) +
-		(BUILDINGS[3].base_dps * BUILDINGS[3].count * 2**(BUILDINGS[3].level)) +
-		(BUILDINGS[4].base_dps * BUILDINGS[4].count * 2**(BUILDINGS[4].level)) +
-		(BUILDINGS[5].base_dps * BUILDINGS[5].count * 2**(BUILDINGS[5].level)) +
-		(BUILDINGS[6].base_dps * BUILDINGS[6].count * 2**(BUILDINGS[6].level)) +
-		(BUILDINGS[7].base_dps * BUILDINGS[7].count * 2**(BUILDINGS[7].level)) +
-		(BUILDINGS[8].base_dps * BUILDINGS[8].count * 2**(BUILDINGS[8].level)) +
-		(BUILDINGS[9].base_dps * BUILDINGS[9].count * 2**(BUILDINGS[9].level)) 
-		) * permament_money_x2
-	#if is_money_x2_active:
-		#total = coins_per_second * 2.0
-	#else:
-		#total = coins_per_second * permament_money_x2
-	#for i in range(BUILDINGS.size()):
-		#total += buildings_owned[i] * BUILDINGS[i].base_dps
+	var coins_per_second_total = 0
 	
-	#for i in range(PremiumShopUniqueContent.size()):
-		#match PremiumShopUniqueContent[i].name:
-			#"Stellar Boost":
-				#total *= 1.1
-				#
-			#"click":
-				#total *= 1.1
+	for b in BUILDINGS:
+		coins_per_second_total += b.base_dps * b.count * pow(2, b.level)
 	
 	for i in range(PremiumShopUniqueContent.size()):
 		if PremiumShopUniqueContent[i].name == "Stellar Boost" and PremiumShopUniqueContent[i].bought == true:
-			total *= 1.1
+			coins_per_second_total *= 1.1
 			
 		if PremiumShopUniqueContent[i].name == "Quantum Money Surge" and PremiumShopUniqueContent[i].bought == true:
-			total *= 1.1
+			coins_per_second_total *= 1.1
 			
 		if PremiumShopUniqueContent[i].name == "Stellar Overdrive" and PremiumShopUniqueContent[i].bought == true:
-			total *= 2
+			coins_per_second_total *= 2
 		
 		if PremiumShopUniqueContent[i].name == "Eternal Star Ascension" and PremiumShopUniqueContent[i].bought == true:
-			total *= 2
+			coins_per_second_total *= 2
 	
 	if not LuckyShipDurationTimer.is_stopped():
-		total *= 7
+		coins_per_second_total *= 7
 		
 	if not PremiumBonusDurationTimer.is_stopped():
-		total *= 1.5
+		coins_per_second_total *= 1.5
 	
-	coins_per_second = total
-	coins_per_click = 1 + coins_per_second * 0.01 * (1 + click_level)
+	coins_per_second = coins_per_second_total
+	
+	var coins_per_click_total =  1 + coins_per_second * 0.01 * (1 + click_level)
+	
+	for i in range(PremiumShopUniqueContent.size()):
+		if PremiumShopUniqueContent[i].name == "Comet Clicker" and PremiumShopUniqueContent[i].bought == true:
+			coins_per_click_total += coins_per_second * 0.2
+			
+		if PremiumShopUniqueContent[i].name == "Meteor Click Amplifier" and PremiumShopUniqueContent[i].bought == true:
+			coins_per_click_total += coins_per_second * 0.2
+	
+	coins_per_click = coins_per_click_total
 	emit_signal("coins_changed", coins)  # UI refresh hack
 
 

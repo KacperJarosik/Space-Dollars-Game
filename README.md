@@ -1,4 +1,4 @@
-# Gra mobilna by EEIA Arts
+[simulation.py](https://github.com/user-attachments/files/24670563/simulation.py)# Gra mobilna by EEIA Arts
 ### Członkowie zespołu
 1) Sara Tkaczyk
 2) Kacper Jarosik
@@ -81,12 +81,16 @@ Własne:
 
 Przygotowane i dostosowanie:
 - ikony obiektów w sklepie
+- planety i chmury
 - background i background_frenzy
 - wszystkie inne ikonki oprócz logo gry
 
-Stworzone motywy przycisków:
+Stworzone motywy:
 - button_themes.tres
 - diamond_button.tres
+- hbox.tres
+- text.tres
+- white_buttons.tres
 
 ### 3. Współtworzenie symulacji stanu gry.
 
@@ -97,7 +101,9 @@ https://tulodz-my.sharepoint.com/:x:/g/personal/244481_edu_p_lodz_pl/IQC416VDQv2
 ### 4. Współtworzenie koncepcji gry. 
 ### 5. Współtworzenie dokumentu opisującego mechaniki/system monetyzacji do zaimplementowania w grze.
 
-### 5. Stworzenie shadera wykonywanego przy klikaniu.
+### 5. Stworzenie shaderów i efektów.
+
+- Shader ripple effect na kliknięciu w planetę
 
 ```
 shader_type canvas_item;
@@ -126,18 +132,142 @@ void fragment() {
 }
 ```
 
-### 6. Zaimplementownie wyglądu scen.
+- Gradient na tekstury podczas frenzy
+
+```
+shader_type canvas_item;
+
+uniform bool enabled = true;
+
+uniform vec4 top_color : source_color = vec4(1.0, 0.87, 0.35, 1.0);    // yellow
+uniform vec4 bottom_color : source_color = vec4(1.0, 0.57, 0.30, 1.0); // orange
+uniform float gradient_height = 0.8; // fraction of sprite height for gradient
+
+
+void fragment() {
+	if(enabled){
+		vec4 tex = texture(TEXTURE, UV);
+		float g = clamp((1.0 - UV.y) / gradient_height, 0.0, 1.0);
+		vec3 blended = tex.rgb * mix(bottom_color.rgb, top_color.rgb, g);
+		COLOR = vec4(blended, tex.a);
+	}
+}
+```
+
+- Animacja tekstu
+
+```
+shader_type canvas_item;
+
+uniform bool enabled = true;
+uniform float jump_height = 10.0;
+uniform float jump_speed = 3.0;
+
+uniform float gradient_speed = 0.2;
+
+uniform vec4 yellow : source_color = vec4(1.0, 0.87, 0.35, 1.0); // #FFDE59
+uniform vec4 orange : source_color = vec4(1.0, 0.57, 0.30, 1.0); // #FF914D
+
+void vertex() {
+	if (enabled){
+		VERTEX.y += sin(TIME * jump_speed) * jump_height;
+	}
+}
+
+void fragment() {
+	if (enabled){
+		vec4 tex = texture(TEXTURE, UV);
+		float t = fract(UV.x + TIME * gradient_speed);
+		float segment = t * 2.0;
+		vec4 gradient_color;
+		if (segment < 1.0) {
+			gradient_color = mix(yellow, orange, segment);
+		} else {
+			gradient_color = mix(orange, yellow, segment - 1.0);
+		}
+		COLOR = vec4(gradient_color.rgb, tex.a * COLOR.a);
+	}
+}
+
+```
+
+- Animacja $ background
+
+```
+shader_type canvas_item;
+
+uniform float speed = 0.1;       
+uniform vec2 screen_size = vec2(10.0, 10.0);
+
+uniform float seed = 0.0;
+uniform float alpha_factor = 0.15;   // 0 = fully transparent, 1 = fully opaque
+
+void fragment() {
+	vec2 uv = UV;
+
+	float offset = (TIME * speed + seed * screen_size.y);
+	uv.y = mod(uv.y * screen_size.y + offset, screen_size.y) / screen_size.y;
+
+	vec4 tex = texture(TEXTURE, uv);
+	tex.a *= alpha_factor;
+	COLOR = tex;
+}
+
+```
+
+- Animacja money_bag
+
+```
+shader_type canvas_item;
+
+uniform bool enabled = true;
+
+uniform float jump_height = 20.0;
+uniform float jump_speed  = 5.0;
+
+uniform float wiggle_x = 3.0;
+uniform float wiggle_speed = 5.0;
+
+uniform float rotate_amount = 0.05;
+uniform float rotate_speed  = 2.0;
+
+uniform float seed = 0.0;
+
+void vertex() {
+    if (enabled){
+		float t = TIME + seed;
+    float jump = sin(t * jump_speed) * jump_height;
+    float wiggle = sin(t * wiggle_speed) * wiggle_x;
+    VERTEX.y += jump;
+    VERTEX.x += wiggle;
+    float rot = sin(t * rotate_speed) * rotate_amount;
+    mat2 r = mat2(
+        vec2(cos(rot), sin(rot)),
+        vec2(-sin(rot), cos(rot))
+    );
+    VERTEX = r * VERTEX;
+	}
+}
+
+```
+
+- Particle effect (fajerwerki podczas przyciskania planety frenzy)
+- Animacje: cloud, kot_kosmita
+
+### 6. Zaimplementowanie scenty credits_authors.tscn
+
+### 7. Zaimplementownie wyglądu scen.
 
 Main_Menu
 Main_Scene
 
-### 7. Poprawa wyglądu zamplementowanych scen.
+### 8. Poprawa wyglądu zamplementowanych scen.
 
 common.tscn
 boosts_scene.tscn
 click.tscn
 
-### 8. Testowanie aplikacji i poprawa błędów.
+### 9. Testowanie aplikacji i poprawa błędów.
 m.in.
 Poprawa wyświetlania się przycisków w sklpie (disabled, kiedy nie można kupić)
 
@@ -238,10 +368,547 @@ Projekt wizualny przejęła ode mnie Sara Tkaczyk, która następnie dokonała z
 #### [1. Space Dolars OST - Main Theme](https://soundcloud.com/jakub-wi-licki/space-dolars-ost-main-theme)
 Jest to prosty utwór wykonany przy pomocy DAW'a [Bandlab](https://www.bandlab.com). Sam utwór dostępny jest na serwisie Soundcloud.
 
-### 5. Opracowanie, przygotowanie oraz przeprowadzenie symulacji stanu gry.
+### 5. Przygotowanie efektów dźwiękowych do gry.
+- [ad_time](https://pixabay.com/sound-effects/christmas-whoosh-1-458065/) - pojawienie sie ikonki reklamy
+- [after_ad_diamond](https://pixabay.com/sound-effects/film-special-effects-glitter-sparkle-423283/) - po obejrzeniu reklamy
+- [alien_ship_arrival](https://pixabay.com/sound-effects/film-special-effects-cinematic-designed-sci-fi-whoosh-transition-nexawave-228295/) - pojawienie sie kotka aliena
+- [normal_button](https://pixabay.com/sound-effects/film-special-effects-click-buttons-ui-menu-sounds-effects-button-13-205396/) - przyciski do kupowania
+- [premium_button](https://pixabay.com/sound-effects/film-special-effects-click-buttons-ui-menu-sounds-effects-button-7-203601/) - zakupy premium 
+- [button_click](https://pixabay.com/sound-effects/click-sound-432501/) - wciśnięcie przycisku 
+- [planet_click](https://pixabay.com/sound-effects/film-special-effects-impacts-01-73737/) - naciśnięcie planety (element klikania w clickerze) 
+- [popup](https://pixabay.com/sound-effects/film-special-effects-interface-menu-sound-pack-190286/) - dla wyskakujących okienek
+- [window_open](https://pixabay.com/sound-effects/film-special-effects-interface-menu-sound-pack-190286/) - dla otwieranego okna UI
+- [window_close](https://pixabay.com/sound-effects/film-special-effects-interface-menu-sound-pack-190286/) - dla zamykanego okna UI
+  
+
+### 6. Opracowanie, przygotowanie oraz przeprowadzenie symulacji stanu gry.
 Symulacja gry pozwoliła na oszacowanie czasu gry, tempa przyrostu oraz czasu oczekiwania na optymalne ulepszenie. W celu osiągnięcia rozgrywki początkowo dynamicznej, a w późniejszych etapach wolniejszej (co miało pozytywnie wpłynąć na zakup w sklepie) początkowo dane w symulacji zostały zapożyczone z bliźniaczej gry Cookie Clicker, a wraz z kolejnymi wynikami zostały przekształcone w celu osiągnięcia zadowalających zespół efektów.
 
+```
+import pandas as pd
+import random
+
+class Building:
+    def __init__(self, name, base_cost, base_dps, upgrade_cost_multipliers):
+        self.name = name 
+        self.base_cost = base_cost 
+        self.base_dps = base_dps 
+        self.level = 0
+        self.multiplier_level = 0
+        self.upgrade_cost_multipliers = upgrade_cost_multipliers
+
+    def calculate_buy_cost(self, building_cost_multiplier):
+        return self.base_cost * ((self.level + 1) ** 1.2) * (building_cost_multiplier ** self.level)
+
+    def upgrade_level(self):
+        self.level += 1
+            
+    def calculate_multiplier_cost(self):
+        return self.base_cost * self.upgrade_cost_multipliers[self.multiplier_level]
+
+    def multiplier_upgrade(self):
+        self.multiplier_level += 1
+
+    def calculate_profit(self):
+        return self.base_dps * self.level * 2 ** self.multiplier_level
+
+class Clicking:
+    def __init__(self, clicking_per_second, upgrade_cost):
+        self.clicking_per_second = clicking_per_second
+        self.dps_bonus = 0.01
+        self.level = 0
+        self.upgrade_cost = upgrade_cost
+
+    def calculate_clicking_profit(self, dps):
+        return self.clicking_per_second * (self.dps_bonus * dps + 1)
+    
+    def upgrade_clicking(self):
+        self.dps_bonus += 0.01
+        self.level += 1
+
+    def calculate_upgrade_cost(self):
+        return self.upgrade_cost[self.level]
+
+class Game:
+    def __init__(self, excel_path, spending_diamonds, watching_adds, buying_premium, number_of_buildings=None, clicks_per_second=7):
+        self.current_time = 0
+        self.buildings = []
+        self.spending_diamonds = spending_diamonds
+        self.watching_adds = watching_adds
+        self.buying_premium = buying_premium
+        self.total_spent_real_money = 0
+
+        dfm = pd.read_excel(
+            excel_path, 
+            sheet_name="Arkusz1",
+            usecols="P",  
+            nrows=3
+        )
+
+        dfm.columns = ["cost_multiplier"]
+
+        upgrade_multipliers = []
+
+        dfm = dfm.dropna()
+        for _, row in dfm.iterrows():
+            upgrade_multipliers.append(row["cost_multiplier"])
+
+        df = pd.read_excel(
+            excel_path, 
+            sheet_name="Arkusz1",
+            usecols="B:D",  
+            nrows=number_of_buildings
+        )
+        
+        df.columns = ["name", "base_cost", "base_dps"]
+        
+        df = df.dropna()
+
+        for _, row in df.iterrows():
+            building = Building(row["name"], row["base_cost"], row["base_dps"], upgrade_multipliers)
+            self.buildings.append(building)
+
+        cost_multiplier_df = pd.read_excel(
+            excel_path, 
+            sheet_name="Arkusz1",
+            usecols="G", 
+            nrows=5       
+        )
+        
+        self.cost_multiplier = cost_multiplier_df.iloc[0, 0]
+
+        upgrade_cost = []
+        clicking_upgrade_cost_df = pd.read_excel(
+            excel_path, 
+            sheet_name="Arkusz1",
+            usecols="Z", 
+            nrows=10       
+        )
+
+        clicking_upgrade_cost_df.columns = ["cost"]
+
+        for _, row in clicking_upgrade_cost_df.iterrows():
+            cost = row["cost"]
+            upgrade_cost.append(cost)
+
+        self.clicking = Clicking(clicks_per_second, upgrade_cost)
+
+    def simulate_ads(self, seconds_elapsed, diamonds):
+        if not hasattr(self, "_next_ad_time"):
+            self._next_ad_time = seconds_elapsed + random.randint(240, 360)
+
+        if self.watching_adds and seconds_elapsed >= self._next_ad_time:
+            gained = random.randint(2, 5)
+            diamonds += gained
+            self._next_ad_time = seconds_elapsed + random.randint(240, 360)
+        return diamonds
+        
+    def print_buildings(self):
+        for b in self.buildings:
+            print(f"{b.name} | cost={b.base_cost} | dps={b.base_dps} | upgrade_cost_multipliers = {b.upgrade_cost_multipliers}")
+
+    def calculate_dps(self):
+        dps = 0
+        for building in self.buildings:
+            dps += building.calculate_profit()
+
+        if hasattr(self, "_temporary_dps_multiplier"):
+            for mult, end_time in self._temporary_dps_multiplier:
+                if mult > 0:
+                    dps *= mult 
+        return dps
+
+    
+    def calculate_profit_per_second(self):
+        dps = self.calculate_dps()
+        return dps + self.clicking.calculate_clicking_profit(dps)
+    
+    def dps_gain_building_level(self, building):
+        old = building.calculate_profit()
+        new = building.base_dps * (building.level + 1) * 2 ** building.multiplier_level
+        return new - old
+
+    def dps_gain_building_upgrade(self, building):
+        if building.multiplier_level >= len(building.upgrade_cost_multipliers):
+            return 0 
+        old = building.calculate_profit()
+        new = building.base_dps * building.level * 2 ** (building.multiplier_level + 1)
+        return new - old
+
+    def dps_gain_click_upgrade(self):
+        if self.clicking.level >= len(self.clicking.upgrade_cost):
+            return 0
+
+        dps = self.calculate_dps()
+        old = self.clicking.calculate_clicking_profit(dps)
+        new = self.clicking.clicking_per_second * (self.clicking.dps_bonus + 0.01) * dps + 1
+        return new - old
+
+    def calculate_best_investment(self):
+        current_dps = self.calculate_dps()
+        current_pps = self.calculate_profit_per_second()
+        options = []
+        for b in self.buildings:
+            cost = b.calculate_buy_cost(self.cost_multiplier)
+            gain = self.dps_gain_building_level(b)
+            
+            if gain > 0:
+                time_to_afford = max(0, (cost - 1)) / current_pps  
+                payback_time = cost / gain if gain > 0 else float('inf')
+                efficiency = gain / cost if cost > 0 else float('inf')
+                
+                options.append({
+                    'type': 'building',
+                    'object': b,
+                    'cost': cost,
+                    'gain': gain,
+                    'time_to_afford': time_to_afford,
+                    'payback_time': payback_time,
+                    'efficiency': efficiency,
+                    'weighted_score': gain / (cost + 1) * min(1, 100 / (time_to_afford + 1))
+                })
+        
+        for b in self.buildings:
+            if b.multiplier_level < len(b.upgrade_cost_multipliers):
+                cost = b.calculate_multiplier_cost()
+                gain = self.dps_gain_building_upgrade(b)
+                
+                if gain > 0 and b.level > 0: 
+                    time_to_afford = max(0, (cost - 1)) / current_pps
+                    payback_time = cost / gain if gain > 0 else float('inf')
+                    efficiency = gain / cost if cost > 0 else float('inf')
+                    
+                    options.append({
+                        'type': 'upgrade',
+                        'object': b,
+                        'cost': cost,
+                        'gain': gain,
+                        'time_to_afford': time_to_afford,
+                        'payback_time': payback_time,
+                        'efficiency': efficiency,
+                        'weighted_score': gain / (cost + 1) * min(1, 100 / (time_to_afford + 1))
+                    })
+        
+        if self.clicking.level < len(self.clicking.upgrade_cost):
+            cost = self.clicking.calculate_upgrade_cost()
+            gain = self.dps_gain_click_upgrade()
+            
+            if gain > 0:
+                time_to_afford = max(0, (cost - 1)) / current_pps
+                payback_time = cost / gain if gain > 0 else float('inf')
+                efficiency = gain / cost if cost > 0 else float('inf')
+                
+                options.append({
+                    'type': 'click_upgrade',
+                    'object': None,
+                    'cost': cost,
+                    'gain': gain,
+                    'time_to_afford': time_to_afford,
+                    'payback_time': payback_time,
+                    'efficiency': efficiency,
+                    'weighted_score': gain / (cost + 1) * min(1, 100 / (time_to_afford + 1))
+                })
+        
+        if not options:
+            return ("none", None, 0, 0)
+        
+        affordable = [opt for opt in options if opt['cost'] <= current_pps * 5]
+        very_affordable = [opt for opt in options if opt['cost'] <= current_pps * 2]
+        
+        if very_affordable:
+            best_quick = max(very_affordable, key=lambda x: x['efficiency'])
+            return (best_quick['type'], best_quick['object'], best_quick['cost'], best_quick['gain'])
+        
+        if affordable:
+            good_payback = [opt for opt in affordable if opt['payback_time'] < 60]
+            if good_payback:
+                best_payback = min(good_payback, key=lambda x: x['payback_time'])
+                return (best_payback['type'], best_payback['object'], best_payback['cost'], best_payback['gain'])
+        
+        reachable = [opt for opt in options if opt['time_to_afford'] < 300] 
+        
+        if reachable:
+            best_overall = max(reachable, key=lambda x: x['weighted_score'])
+            return (best_overall['type'], best_overall['object'], best_overall['cost'], best_overall['gain'])
+        
+        if options:
+            cheapest = min(options, key=lambda x: x['cost'])
+            return (cheapest['type'], cheapest['object'], cheapest['cost'], cheapest['gain'])
+        
+        return ("none", None, 0, 0)
+
+
+    def is_game_completed(self):
+        last = self.buildings[-1]
+
+        if last.level == 1:
+            return True
+
+        for b in self.buildings:
+            if b.level < 100:
+                return False
+
+            if b.multiplier_level < len(b.upgrade_cost_multipliers):
+                return False
+
+        if self.clicking.level < len(self.clicking.upgrade_cost):
+            return False
+
+        return True
+    
+    def simulate_premium_upgrades(self, seconds_elapsed, diamonds, money):
+        if not self.spending_diamonds:
+            return diamonds, money
+        
+        if not hasattr(self, "_premium_once"):
+            self._premium_once = [
+                {"name": "Stellar Boost", "effect": "dps_multiplier", "value": 0.10, "cost": 10, "bought": False},
+                {"name": "Quantum Money Surge", "effect": "dps_multiplier", "value": 0.10, "cost": 1500, "bought": False},
+                {"name": "Meteor Click Amplifier", "effect": "click_dps_bonus", "value": 0.02, "cost": 2000, "bought": False},
+                {"name": "Comet Clicker", "effect": "click_dps_bonus", "value": 0.02, "cost": 50, "bought": False},
+                {"name": "Eternal Star Ascension", "effect": "dps_multiplier", "value": 2.0, "cost": 5000, "bought": False},
+            ]
+
+        for upgrade in self._premium_once:
+            if not upgrade["bought"] and diamonds >= upgrade["cost"]:
+                diamonds -= upgrade["cost"]
+                upgrade["bought"] = True
+                if upgrade["effect"] == "dps_multiplier":
+                    for b in self.buildings:
+                        b.base_dps *= (1 + upgrade["value"])
+                elif upgrade["effect"] == "click_dps_bonus":
+                    self.clicking.dps_bonus += upgrade["value"]
+
+        if not hasattr(self, "_premium_boosts"):
+            self._premium_boosts = [
+                {"name": "Instant Star Profit", "effect": "instant_money", "multiplier": 100, "cost": 10, "interval": 300},
+                {"name": "Cosmic Mega Payout", "effect": "instant_money", "multiplier": 1000, "cost": 100, "interval": 600},
+                {"name": "Nebula Time Vault", "effect": "instant_money", "multiplier": 20*60, "cost": 120, "interval": 900},
+                {"name": "Galactic Time Hoard", "effect": "instant_money", "multiplier": 60*60, "cost": 310, "interval": 1200},
+                {"name": "Quantum Prosperity", "effect": "instant_money", "multiplier": 5*3600, "cost": 1500, "interval": 3600},
+                {"name": "Black Hole Wealth", "effect": "instant_money", "multiplier": 10*3600, "cost": 2900, "interval": 7200},
+                {"name": "Stellar Overdrive", "effect": "temporary_dps", "multiplier": 2, "cost": 100, "duration": 600, "interval": 600},
+            ]
+            self._boost_timers = [0] * len(self._premium_boosts) 
+
+        for i, boost in enumerate(self._premium_boosts):
+            if seconds_elapsed >= self._boost_timers[i] and diamonds >= boost["cost"]:
+                diamonds -= boost["cost"]
+                if boost["effect"] == "instant_money":
+                    money += self.calculate_profit_per_second() * boost["multiplier"]
+                elif boost["effect"] == "temporary_dps":
+                    if not hasattr(self, "_temporary_dps_multiplier"):
+                        self._temporary_dps_multiplier = []
+                    self._temporary_dps_multiplier.append((boost["multiplier"], seconds_elapsed + boost["duration"]))
+
+                self._boost_timers[i] = seconds_elapsed + boost.get("interval", 600)
+
+        if hasattr(self, "_temporary_dps_multiplier"):
+            active_multipliers = []
+            for mult, end_time in self._temporary_dps_multiplier:
+                if seconds_elapsed < end_time:
+                    active_multipliers.append(mult)
+            self._temporary_dps_multiplier = [(m, e) for m, e in self._temporary_dps_multiplier if seconds_elapsed < e]
+
+        return diamonds, money
+
+
+    def simulate_buying_diamonds(self, seconds_elapsed, diamonds):
+        if not self.buying_premium:
+            return diamonds
+
+        if not hasattr(self, "_next_diamond_purchase"):
+            self._next_diamond_purchase = seconds_elapsed + random.randint(5*3600, 10*3600)
+
+        if seconds_elapsed >= self._next_diamond_purchase:
+            diamond_packages = [
+                {"name": "Quantum Spark", "diamonds": 100, "price": 5},
+                {"name": "Photon Surge",  "diamonds": 500, "price": 20},
+                {"name": "Graviton Flux", "diamonds": 2000, "price": 70},
+                {"name": "Singularity",   "diamonds": 10000, "price": 250},
+            ]
+            diamond_packages.sort(key=lambda x: x["diamonds"])
+
+            needed = 0
+            for upgrade in self._premium_once:
+                if not upgrade["bought"] and diamonds < upgrade["cost"]:
+                    needed += upgrade["cost"] - diamonds
+                    diamonds = upgrade["cost"] 
+
+            if needed > 0:
+                purchased = 0
+                while needed > 0:
+                    suitable = None
+                    for pkg in reversed(diamond_packages):
+                        if pkg["diamonds"] <= needed:
+                            suitable = pkg
+                            break
+                    if suitable is None:
+                        suitable = diamond_packages[0]  
+                    diamonds += suitable["diamonds"]
+                    self.total_spent_real_money += suitable["price"]
+                    needed -= suitable["diamonds"]
+                    purchased += suitable["diamonds"]
+                    print(f"Gracz kupił {suitable['diamonds']} diamentów ({suitable['name']})")
+
+                self._next_diamond_purchase = seconds_elapsed + random.randint(5*3600, 10*3600)
+
+        return diamonds
+
+
+
+    def simulate(self):
+        diamonds = 0
+        money = 0
+        seconds = 0
+        last_purchase_time = 0
+        checks_per_second = 5  
+
+        logs = []
+        
+        def format_time(total_seconds):
+            hours = int(total_seconds // 3600)
+            minutes = int((total_seconds % 3600) // 60)
+            seconds = int(total_seconds % 60)
+            return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+        
+        while not self.is_game_completed():
+            profit_per_check = self.calculate_profit_per_second() / checks_per_second
+            
+            purchased_this_second = False
+
+            diamonds = self.simulate_ads(seconds, diamonds)
+            diamonds = self.simulate_buying_diamonds(seconds, diamonds)
+            diamonds, money = self.simulate_premium_upgrades(seconds, diamonds, money)
+
+            
+            for check in range(checks_per_second):
+                money += profit_per_check
+                if not purchased_this_second:
+                    typ, obj, cost, gain = self.calculate_best_investment()
+                    
+                    if typ != "none" and money >= cost:
+                        current_pps = self.calculate_profit_per_second()
+                        if money - cost > current_pps * 2 or cost < money * 0.9:
+                            if typ == "building":
+                                obj.upgrade_level()
+                            elif typ == "upgrade":
+                                obj.multiplier_upgrade()
+                            elif typ == "click_upgrade":
+                                self.clicking.upgrade_clicking()
+                            
+                            money -= cost
+                            purchased_this_second = True
+                            last_purchase_time = seconds
+            
+            seconds += 1
+            
+            if seconds % (60 * 15) == 0:
+                current_dps = self.calculate_dps()
+                current_pps = self.calculate_profit_per_second()
+
+                typ, obj, cost, gain = self.calculate_best_investment()
+                time_to_upgrade = max(0, (cost - money) / current_pps) if current_pps > 0 else None
+
+                logs.append({
+                    "time": seconds,
+                    "money": money,
+                    "diamonds": diamonds,
+                    "dps": current_dps,
+                    "pps": current_pps,
+                    "time_to_upgrade": time_to_upgrade,
+                    "next_cost": cost,
+                    "next_type": typ,
+                })
+            
+            
+            if seconds % (60 * 15) == 0:
+                current_pps = self.calculate_profit_per_second()
+                typ, obj, cost, gain = self.calculate_best_investment()
+                current_time_str = format_time(seconds)
+                print(f"Time {current_time_str} | Idle for {seconds - last_purchase_time}s | Money: {money:.0f} | PPS: {current_pps:.1f}")
+                print(f"  Next: {typ} costing {cost:.0f} (gain: {gain:.1f} dps)")
+
+            if seconds % (60 * 60 * 4) == 0:
+                current_time_str = format_time(seconds)
+                print("\n" + "="*70)
+                print(f"BUILDING STATUS at {current_time_str} ({seconds} seconds):")
+                print("="*70)
+                total_dps = 0
+                for i, building in enumerate(self.buildings):
+                    building_dps = building.calculate_profit()
+                    total_dps += building_dps
+                    next_level_cost = building.calculate_buy_cost(self.cost_multiplier)
+                    upgrade_available = building.multiplier_level < len(building.upgrade_cost_multipliers)
+                    next_upgrade_cost = building.calculate_multiplier_cost() if upgrade_available else "MAX"
+                    
+                    if isinstance(next_upgrade_cost, str):
+                        upgrade_cost_str = f"{next_upgrade_cost:>8}"
+                    else:
+                        upgrade_cost_str = f"{next_upgrade_cost:8.0f}"
+                    
+                    print(f"{building.name:15} | Level: {building.level:3d} | "
+                        f"Multiplier: {building.multiplier_level:1d} | "
+                        f"DPS: {building_dps:8.1f} | "
+                        f"Next Level: {next_level_cost:8.0f} | "
+                        f"Next Upgrade: {upgrade_cost_str}")
+                
+                clicking_upgrade_available = self.clicking.level < len(self.clicking.upgrade_cost)
+                clicking_next_cost = self.clicking.calculate_upgrade_cost() if clicking_upgrade_available else "MAX"
+                if isinstance(clicking_next_cost, str):
+                    clicking_cost_str = f"{clicking_next_cost:>8}"
+                else:
+                    clicking_cost_str = f"{clicking_next_cost:8.0f}"
+                    
+                clicking_dps = self.clicking.clicking_per_second * self.clicking.dps_bonus * total_dps
+                
+                print(f"{'CLICKING':15} | Level: {self.clicking.level:3d} | "
+                    f"Bonus: {self.clicking.dps_bonus:.2f} | "
+                    f"DPS: {clicking_dps:8.1f} | "
+                    f"Next Upgrade: {clicking_cost_str}")
+                
+                total_pps = self.calculate_profit_per_second()
+                print(f"Building DPS: {total_dps:.1f}")
+                print(f"Clicking DPS: {clicking_dps:.1f}")
+                print(f"Total PPS: {total_pps:.1f}")
+                print(f"Current Money: {money:.0f}")
+                print("="*70 + "\n")
+        
+        final_time_str = format_time(seconds)
+        print(f"\nGame completed in {final_time_str} ({seconds} seconds)!")
+        print(f"Łącznie wydano na diamenty: {self.total_spent_real_money:.2f} PLN")
+
+        df = pd.DataFrame(logs)
+        df.to_excel("simulation_progress.xlsx", index=False)
+        print("Zapisano plik simulation_progress.xlsx!")
+        
+        return seconds
+
+def main():
+    clicks_per_second = 7
+    number_of_buildings = 10
+
+    SPENDING_DIAMONDS = True
+    WATCHING_ADDS = True
+    BUYING_PREMIUM = True
+
+    game = Game("data.xlsx", SPENDING_DIAMONDS, WATCHING_ADDS, BUYING_PREMIUM, number_of_buildings, clicks_per_second)
+
+    total_time = game.simulate()
+
+    print(f"Gra została ukończona w {total_time} sekund.")
+
+if __name__ == "__main__":
+    main()
+```
+
 Wypracowane "nastawy":
-https://tulodz-my.sharepoint.com/:x:/g/personal/244481_edu_p_lodz_pl/IQC416VDQv2jQ58TenMyN7PRAZIZPU1M7I-fMjKxK7f8nv8?e=d83LLK
+- https://tulodz-my.sharepoint.com/:x:/g/personal/244481_edu_p_lodz_pl/IQC416VDQv2jQ58TenMyN7PRAZIZPU1M7I-fMjKxK7f8nv8?e=d83LLK
+
+Wyniki symulacji: 
+- [noAdds_noBuying_noClicking.xlsx](https://github.com/user-attachments/files/24670638/noAdds_noBuying_noClicking.xlsx)
+- [noAdds_noBuying_Clicking.xlsx](https://github.com/user-attachments/files/24670605/noAdds_noBuying_Clicking.xlsx)
+- [Adds_noBying_Clicking.xlsx](https://github.com/user-attachments/files/24670614/Adds_noBying_Clicking.xlsx)
+- [Adds_Buying_Clicking.xlsx](https://github.com/user-attachments/files/24670615/Adds_Buying_Clicking.xlsx)
 
 ### 6. Współtworzenie dokumentu opisującego mechaniki/system monetyzacji do zaimplementowania w grze.

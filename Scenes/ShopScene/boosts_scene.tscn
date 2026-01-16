@@ -275,7 +275,7 @@ size_flags_stretch_ratio = 0.6
 theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("4_sluus")
 theme_override_font_sizes/font_size = 32
-text = "Get 100x DPS value instantly"
+text = "Get 100 sec worth of DPS instantly"
 vertical_alignment = 1
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1"]
@@ -295,7 +295,46 @@ size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
 theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
-text = "Buy"
+text = " "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1/VBoxContainer2/MarginContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.8
+theme_override_fonts/font = ExtResource("3_ftwnk")
+theme_override_font_sizes/font_size = 42
+text = "10 "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+texture = ExtResource("6_sluus")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Panel2" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
@@ -349,7 +388,7 @@ size_flags_stretch_ratio = 0.6
 theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("4_sluus")
 theme_override_font_sizes/font_size = 32
-text = "Get 1000x DPS value instantly"
+text = "Get 1000 sec worth of DPS instantly"
 vertical_alignment = 1
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel2/Click2"]
@@ -369,7 +408,46 @@ size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
 theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
-text = "Buy"
+text = " "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel2/Click2/VBoxContainer2/MarginContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel2/Click2/VBoxContainer2/MarginContainer/Button/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel2/Click2/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel2/Click2/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.8
+theme_override_fonts/font = ExtResource("3_ftwnk")
+theme_override_font_sizes/font_size = 42
+text = "100 "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel2/Click2/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+texture = ExtResource("6_sluus")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Panel3" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
@@ -442,7 +520,46 @@ size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
 theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
-text = "Buy"
+text = " "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel3/Click3/VBoxContainer2/MarginContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel3/Click3/VBoxContainer2/MarginContainer/Button/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel3/Click3/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel3/Click3/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.8
+theme_override_fonts/font = ExtResource("3_ftwnk")
+theme_override_font_sizes/font_size = 42
+text = "120 "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel3/Click3/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+texture = ExtResource("6_sluus")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Panel4" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
@@ -514,7 +631,46 @@ size_flags_vertical = 6
 size_flags_stretch_ratio = 0.4
 theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
-text = "Buy"
+text = " "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel4/Click4/VBoxContainer2/MarginContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel4/Click4/VBoxContainer2/MarginContainer/Button/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel4/Click4/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel4/Click4/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.8
+theme_override_fonts/font = ExtResource("3_ftwnk")
+theme_override_font_sizes/font_size = 42
+text = "310 "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel4/Click4/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+texture = ExtResource("6_sluus")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Panel5" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
@@ -587,7 +743,46 @@ size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
 theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
-text = "Buy"
+text = " "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel5/Click1/VBoxContainer2/MarginContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel5/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel5/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel5/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.8
+theme_override_fonts/font = ExtResource("3_ftwnk")
+theme_override_font_sizes/font_size = 42
+text = "1500 "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel5/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+texture = ExtResource("6_sluus")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Panel6" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
@@ -660,7 +855,46 @@ size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
 theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
-text = "Buy"
+text = " "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel6/Click2/VBoxContainer2/MarginContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel6/Click2/VBoxContainer2/MarginContainer/Button/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel6/Click2/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel6/Click2/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.8
+theme_override_fonts/font = ExtResource("3_ftwnk")
+theme_override_font_sizes/font_size = 42
+text = "2900 "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel6/Click2/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+texture = ExtResource("6_sluus")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer"]
 layout_mode = 2
@@ -759,7 +993,46 @@ size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
 theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
-text = "Buy"
+text = " "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel1/Click1/VBoxContainer2/MarginContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel1/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel1/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel1/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.8
+theme_override_fonts/font = ExtResource("3_ftwnk")
+theme_override_font_sizes/font_size = 42
+text = "10 "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel1/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+texture = ExtResource("6_sluus")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Panel2" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
@@ -832,7 +1105,46 @@ size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
 theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
-text = "Buy"
+text = " "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel2/Click2/VBoxContainer2/MarginContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel2/Click2/VBoxContainer2/MarginContainer/Button/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel2/Click2/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel2/Click2/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.8
+theme_override_fonts/font = ExtResource("3_ftwnk")
+theme_override_font_sizes/font_size = 42
+text = "1500 "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel2/Click2/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+texture = ExtResource("6_sluus")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Panel3" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
@@ -905,7 +1217,46 @@ size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
 theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
-text = "Buy"
+text = " "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel3/Click3/VBoxContainer2/MarginContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel3/Click3/VBoxContainer2/MarginContainer/Button/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel3/Click3/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel3/Click3/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.8
+theme_override_fonts/font = ExtResource("3_ftwnk")
+theme_override_font_sizes/font_size = 42
+text = "50 "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel3/Click3/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+texture = ExtResource("6_sluus")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Panel4" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
@@ -978,7 +1329,46 @@ size_flags_vertical = 6
 size_flags_stretch_ratio = 0.4
 theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
-text = "Buy"
+text = " "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel4/Click4/VBoxContainer2/MarginContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel4/Click4/VBoxContainer2/MarginContainer/Button/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel4/Click4/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel4/Click4/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.8
+theme_override_fonts/font = ExtResource("3_ftwnk")
+theme_override_font_sizes/font_size = 42
+text = "2000 "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel4/Click4/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+texture = ExtResource("6_sluus")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Panel5" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
@@ -1051,7 +1441,46 @@ size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
 theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
-text = "Buy"
+text = " "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel5/Click1/VBoxContainer2/MarginContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel5/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel5/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel5/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.8
+theme_override_fonts/font = ExtResource("3_ftwnk")
+theme_override_font_sizes/font_size = 42
+text = "100 "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel5/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+texture = ExtResource("6_sluus")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Panel6" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
@@ -1124,7 +1553,46 @@ size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
 theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
-text = "Buy"
+text = " "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel6/Click1/VBoxContainer2/MarginContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel6/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel6/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel6/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.8
+theme_override_fonts/font = ExtResource("3_ftwnk")
+theme_override_font_sizes/font_size = 42
+text = "5000 "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel6/Click1/VBoxContainer2/MarginContainer/Button/HBoxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+texture = ExtResource("6_sluus")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Click Upgrade" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 12

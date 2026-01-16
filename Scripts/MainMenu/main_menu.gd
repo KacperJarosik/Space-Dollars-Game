@@ -2,7 +2,7 @@ extends Node2D
 
 @export var MainScene: String = "res://Scenes/MainScene/main_scene.tscn"
 @export var SettingsScene: String = "res://Scenes/SettingsScene/settings_scene.tscn"
-@export var CreditsScene: String = "res://Scenes/ShopScene/credits.tscn"
+@export var CreditsScene: String = "res://Scenes/credits_authors.tscn"
 @onready var GameManager = get_node("/root/GameManager")
 
 func _ready() -> void:
@@ -74,9 +74,12 @@ func reset_to_defaults() -> void:
 	for u in GameManager.CLICK_UPGRADES:
 		u.is_bought = false
 		
+	for p in GameManager.PremiumShopUniqueContent:
+		p.bought = false
+		
 	# 3. Reset głównych zmiennych (wartości wzięte z góry Twojego skryptu)
-	GameManager.coins = 1000
-	GameManager.diamonds = 100
+	GameManager.coins = 0.0
+	GameManager.diamonds = 0
 	GameManager.coins_per_click = 1.0
 	# coins_per_second przeliczy się samo w _update_total_dps()
 	
