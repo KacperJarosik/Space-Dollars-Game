@@ -573,11 +573,6 @@ offset_bottom = 1859.0
 theme_override_font_sizes/font_size = 45
 text = "1 $"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="UserInterface/Upgrades"]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
 [node name="Click Upgrade" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 12
 anchor_top = 1.0

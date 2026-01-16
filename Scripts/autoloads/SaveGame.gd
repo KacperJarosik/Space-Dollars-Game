@@ -17,3 +17,4 @@ extends Resource
 @export var buildings_levels: Dictionary = {}
 @export var buildings_counts: Dictionary = {}
 @export var upgrades_bought: Dictionary = {}
+@export var premium_unique_bought: Dictionary = {}
