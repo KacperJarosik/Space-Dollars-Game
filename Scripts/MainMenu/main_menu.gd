@@ -64,10 +64,11 @@ func _on_quit_button_pressed() -> void:
 
 func reset_to_defaults() -> void:
 	print("--- PERFORMING HARD RESET ---")
-	
+	GameManager.click_level = 0
 	# 1. Reset listy budynków (zerowanie leveli)
 	for b in GameManager.BUILDINGS:
 		b.level = 0
+		b.count = 0
 		
 	# 2. Reset listy ulepszeń (wszystkie na niekupione)
 	for u in GameManager.CLICK_UPGRADES:
