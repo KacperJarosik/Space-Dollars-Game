@@ -4,7 +4,8 @@ uniform bool enabled = true;
 
 uniform vec4 top_color : source_color = vec4(1.0, 0.87, 0.35, 1.0);    // yellow
 uniform vec4 bottom_color : source_color = vec4(1.0, 0.57, 0.30, 1.0); // orange
-uniform float gradient_height = 0.2; // fraction of sprite height for gradient
+uniform float gradient_height = 0.8; // fraction of sprite height for gradient
+
 
 void fragment() {
 	if(enabled){

@@ -45,6 +45,13 @@ extends Node2D
 
 @onready var BackgroundSprite : Sprite2D = $Background
 
+@onready var Cloud1 : Sprite2D = $UserInterface/Chmura1
+@onready var Cloud2 : Sprite2D = $UserInterface/Chmura2
+@onready var Cloud3 : Sprite2D = $UserInterface/Chmura3
+
+@onready var AlienCat : Sprite2D = $CreaturaCropped
+@onready var MoneyBag : Sprite2D = $"Money-bag"
+
 @export var FireworkScene: PackedScene
 const MAX_FIREWORKS := 15
 var firework_pool: Array[GPUParticles2D] = []
@@ -80,7 +87,12 @@ func _ready() -> void:
 	if ShopButton: 
 		ShopButton.pressed.connect(_on_shop_button_pressed)
 	
+
 	enable_shaders_frenzy()
+	start_pulse_tween(Cloud1)
+	start_pulse_tween(Cloud2)
+	start_pulse_tween(Cloud3)
+	start_pulse_tween(AlienCat, 1.3,1.0)
 	_update_user_interface()
 	_init_firework_pool()
 
@@ -187,8 +199,9 @@ func _hide_click_circle():
 
 func _on_moon_cooldown_timeout() -> void:
 	can_click = true
-	if MoonSprite.animation != default_animation:
-		MoonSprite.play(default_animation)
+	if not frenzy_enabled:
+		if MoonSprite.animation != default_animation:
+			MoonSprite.play(default_animation)
 
 func _on_menu_button_pressed() -> void:
 	GameManager._save()
@@ -265,6 +278,12 @@ func enable_shaders_frenzy():
 	frenzy_enabled = true
 	var new_bg = load("res://Assets/frenzy_bg.png") as Texture2D
 	BackgroundSprite.texture = new_bg
+	MoonSprite.animation = "frenzy"
+	MoonSprite.play()
+	MoneyBag.material.set_shader_parameter("enabled",true)
+	Cloud1.material.set_shader_parameter("enabled", true)
+	Cloud2.material.set_shader_parameter("enabled", true)
+	Cloud3.material.set_shader_parameter("enabled", true)
 	CurrentCurrencyLabel.material.set_shader_parameter("enabled", true)
 	PerSecoundCurrencyLabel.material.set_shader_parameter("enabled", true)
 
@@ -272,5 +291,23 @@ func disable_shaders_frenzy():
 	frenzy_enabled = false
 	var old_bg = load("res://Assets/background.png") as Texture2D
 	BackgroundSprite.texture = old_bg
+	MoonSprite.animation = "default"
+	MoonSprite.play()
+	MoneyBag.material.set_shader_parameter("enabled",false)
+	Cloud1.material.set_shader_parameter("enabled", false)
+	Cloud2.material.set_shader_parameter("enabled", false)
+	Cloud3.material.set_shader_parameter("enabled", false)
 	CurrentCurrencyLabel.material.set_shader_parameter("enabled", false)
 	PerSecoundCurrencyLabel.material.set_shader_parameter("enabled", false)
+
+func start_pulse_tween(sprite: Node2D, scale_factor: float = 1.05, duration: float = 1.5):
+	var tween = create_tween()
+	var original_scale = sprite.scale
+	duration = duration + randf() * 0.4
+	tween.set_loops()
+	tween.tween_property(sprite, "scale", original_scale * scale_factor, duration) \
+		.set_trans(Tween.TRANS_SINE) \
+		.set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(sprite, "scale", original_scale, duration) \
+		.set_trans(Tween.TRANS_SINE) \
+		.set_ease(Tween.EASE_IN_OUT)

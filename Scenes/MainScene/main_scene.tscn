@@ -1,21 +1,34 @@
-[gd_scene load_steps=26 format=3 uid="uid://mby6og8vfgch"]
+[gd_scene load_steps=38 format=3 uid="uid://mby6og8vfgch"]
 
 [ext_resource type="Script" uid="uid://dgmdw80sbwrve" path="res://Scripts/MainScene/main_scene.gd" id="1_5uucd"]
 [ext_resource type="PackedScene" uid="uid://bkoea4qjfji4g" path="res://Scenes/MainScene/fireworks.tscn" id="2_22g7l"]
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_cl5dl"]
 [ext_resource type="Theme" uid="uid://cnpcpon0nlqcq" path="res://Themes/button_themes.tres" id="3_45hee"]
+[ext_resource type="Texture2D" uid="uid://cjm0l0x85755d" path="res://Assets/bg_money.png" id="4_cl1ar"]
+[ext_resource type="Shader" uid="uid://k730tre6d0ls" path="res://Shaders/money.gdshader" id="4_njlgu"]
 [ext_resource type="Texture2D" uid="uid://cplo4103lk317" path="res://Assets/Icons/shop.png" id="4_nrq7t"]
 [ext_resource type="Texture2D" uid="uid://b0rxndtrqyn1p" path="res://Assets/Icons/menu.png" id="5_1nixv"]
 [ext_resource type="Shader" uid="uid://ntkhffax6qol" path="res://Shaders/frenzy_text.gdshader" id="5_22g7l"]
 [ext_resource type="FontFile" uid="uid://uqtd7ojqrqxg" path="res://Assets/Font/OpenSans-Bold.ttf" id="6_o5mbl"]
 [ext_resource type="Texture2D" uid="uid://gqjfxeluai7g" path="res://Assets/moons/earth_ani.png" id="8_o5mbl"]
 [ext_resource type="Shader" uid="uid://djyupautawbqp" path="res://Shaders/ripple_moon.gdshader" id="8_wva8g"]
+[ext_resource type="Texture2D" uid="uid://cfafm106sjj4c" path="res://Assets/moons/earth_ani_frenzy.png" id="9_41wp4"]
 [ext_resource type="Texture2D" uid="uid://bcxj7p6ngqwnk" path="res://Assets/Icons/diamond_add.png" id="10_ur5xe"]
 [ext_resource type="Texture2D" uid="uid://bjo8i6v4kbuwj" path="res://Assets/event/money-bag.png" id="11_g0qex"]
 [ext_resource type="Texture2D" uid="uid://dtqyf3rsj6xl5" path="res://Assets/event/creatura_cropped.png" id="12_ffvks"]
-[ext_resource type="Texture2D" uid="uid://bum0mw6r74n14" path="res://Assets/clouds/chmura1.png" id="13_wva8g"]
-[ext_resource type="Texture2D" uid="uid://c7d2r5j4j1cjj" path="res://Assets/clouds/chmura3.png" id="14_wiaoj"]
+[ext_resource type="Shader" uid="uid://c272cb7a5g8ss" path="res://Shaders/frenzy_moon.gdshader" id="13_wiaoj"]
+[ext_resource type="Texture2D" uid="uid://c63rrck8k4ldl" path="res://Assets/clouds/cloud3.png" id="15_41wp4"]
+[ext_resource type="Texture2D" uid="uid://bcj2ikf320b2p" path="res://Assets/clouds/cloud4.png" id="16_cl1ar"]
+[ext_resource type="Texture2D" uid="uid://fnos8ftwrf8o" path="res://Assets/clouds/cloud2.png" id="16_ud1kt"]
 [ext_resource type="Texture2D" uid="uid://dv08d5da3wwa4" path="res://Assets/Icons/watch_ad.png" id="16_wva8g"]
+[ext_resource type="Shader" uid="uid://2fbmmd7cngds" path="res://Shaders/money_bag.gdshader" id="20_l3evv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l3evv"]
+shader = ExtResource("4_njlgu")
+shader_parameter/speed = 0.1
+shader_parameter/screen_size = Vector2(10, 10)
+shader_parameter/seed = 0.0
+shader_parameter/alpha_factor = 0.15
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wva8g"]
 size = Vector2(226, 168)
@@ -47,6 +60,10 @@ shader_parameter/ripple_center = Vector2(0.5, 0.5)
 shader_parameter/ripple_time = -1.0
 shader_parameter/duration = 0.1
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ud1kt"]
+atlas = ExtResource("9_41wp4")
+region = Rect2(0, 0, 1020, 1020)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_wva8g"]
 animations = [{
 "frames": [{
@@ -55,6 +72,14 @@ animations = [{
 }],
 "loop": true,
 "name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ud1kt")
+}],
+"loop": true,
+"name": &"frenzy",
 "speed": 5.0
 }]
 
@@ -73,6 +98,38 @@ shader_parameter/orange = Color(1, 0.57, 0.3, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lfe86"]
 size = Vector2(116.5, 105)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_41wp4"]
+shader = ExtResource("13_wiaoj")
+shader_parameter/enabled = true
+shader_parameter/top_color = Color(1, 0.87, 0.35, 1)
+shader_parameter/bottom_color = Color(1, 0.57, 0.3, 1)
+shader_parameter/gradient_height = 0.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_njlgu"]
+shader = ExtResource("13_wiaoj")
+shader_parameter/enabled = true
+shader_parameter/top_color = Color(1, 0.87, 0.35, 1)
+shader_parameter/bottom_color = Color(1, 0.57, 0.3, 1)
+shader_parameter/gradient_height = 0.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ud1kt"]
+shader = ExtResource("13_wiaoj")
+shader_parameter/enabled = true
+shader_parameter/top_color = Color(1, 0.87, 0.35, 1)
+shader_parameter/bottom_color = Color(1, 0.57, 0.3, 1)
+shader_parameter/gradient_height = 0.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2y6r2"]
+shader = ExtResource("20_l3evv")
+shader_parameter/enabled = true
+shader_parameter/jump_height = 20.0
+shader_parameter/jump_speed = 5.0
+shader_parameter/wiggle_x = 3.0
+shader_parameter/wiggle_speed = 5.0
+shader_parameter/rotate_amount = 0.05
+shader_parameter/rotate_speed = 2.0
+shader_parameter/seed = 0.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f7pon"]
 size = Vector2(767, 684)
 
@@ -84,6 +141,12 @@ metadata/_edit_vertical_guides_ = [-860.0]
 [node name="Background" type="Sprite2D" parent="."]
 position = Vector2(540, 1170)
 texture = ExtResource("2_cl5dl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Background"]
+material = SubResource("ShaderMaterial_l3evv")
+position = Vector2(1, -84)
+rotation = 0.23911011
+texture = ExtResource("4_cl1ar")
 
 [node name="UserInterface" type="CanvasLayer" parent="."]
 
@@ -146,6 +209,7 @@ scale = Vector2(1.2, 1.2)
 material = SubResource("ShaderMaterial_nrq7t")
 scale = Vector2(0.8, 0.8)
 sprite_frames = SubResource("SpriteFrames_wva8g")
+animation = &"frenzy"
 
 [node name="Area2D" type="Area2D" parent="UserInterface/Moon/Padding/AnimatedSprite2D"]
 
@@ -262,16 +326,25 @@ position = Vector2(-2.25, 1.5)
 shape = SubResource("RectangleShape2D_lfe86")
 
 [node name="Chmura1" type="Sprite2D" parent="UserInterface"]
-position = Vector2(754, 1866)
-scale = Vector2(3.614406, 3.614407)
-texture = ExtResource("13_wva8g")
+material = SubResource("ShaderMaterial_41wp4")
+position = Vector2(930.99994, 1043.9999)
+scale = Vector2(1.8278072, 1.7675085)
+texture = ExtResource("15_41wp4")
+
+[node name="Chmura2" type="Sprite2D" parent="UserInterface"]
+material = SubResource("ShaderMaterial_njlgu")
+position = Vector2(954, 1805)
+scale = Vector2(1.4649123, 1.4649123)
+texture = ExtResource("16_cl1ar")
 
 [node name="Chmura3" type="Sprite2D" parent="UserInterface"]
-position = Vector2(274, 1232)
-scale = Vector2(6.8559766, 6.8559766)
-texture = ExtResource("14_wiaoj")
+material = SubResource("ShaderMaterial_ud1kt")
+position = Vector2(323, 1893)
+scale = Vector2(1.2688808, 1.3033838)
+texture = ExtResource("16_ud1kt")
 
 [node name="Money-bag" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_2y6r2")
 position = Vector2(553, 292)
 scale = Vector2(0.312583, 0.321756)
 texture = ExtResource("11_g0qex")

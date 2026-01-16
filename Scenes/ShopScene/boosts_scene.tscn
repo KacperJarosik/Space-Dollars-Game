@@ -1,18 +1,67 @@
-[gd_scene load_steps=14 format=3 uid="uid://dfso1xdvr2rpa"]
+[gd_scene load_steps=21 format=3 uid="uid://dfso1xdvr2rpa"]
 
 [ext_resource type="Script" uid="uid://bl883d2sui5no" path="res://Scripts/ShopScene/boosts_scene.gd" id="1_a61t2"]
 [ext_resource type="Texture2D" uid="uid://yq8sobwi752d" path="res://Assets/background.png" id="2_m2g55"]
+[ext_resource type="Theme" uid="uid://c76777dnthsgi" path="res://Themes/hbox.tres" id="3_bd3c1"]
 [ext_resource type="FontFile" uid="uid://uqtd7ojqrqxg" path="res://Assets/Font/OpenSans-Bold.ttf" id="3_ftwnk"]
-[ext_resource type="Theme" uid="uid://cnpcpon0nlqcq" path="res://Themes/button_themes.tres" id="3_jhr26"]
 [ext_resource type="Theme" uid="uid://7eh2vwqkp35w" path="res://Themes/diamond_button.tres" id="3_s6upd"]
+[ext_resource type="Theme" uid="uid://cb0hwhr1pgpxt" path="res://Themes/white_buttons.tres" id="3_sluus"]
 [ext_resource type="Texture2D" uid="uid://b0rxndtrqyn1p" path="res://Assets/Icons/menu.png" id="4_s6upd"]
 [ext_resource type="FontFile" uid="uid://cesy3jtc1y2ri" path="res://Assets/Font/OpenSans-VariableFont_wdth,wght.ttf" id="4_sluus"]
 [ext_resource type="Texture2D" uid="uid://ybx5wpm24snp" path="res://Assets/Icons/arrow_back.png" id="5_o3ggl"]
 [ext_resource type="Texture2D" uid="uid://bcxj7p6ngqwnk" path="res://Assets/Icons/diamond_add.png" id="6_3oixw"]
+[ext_resource type="Theme" uid="uid://dpiuivjqltmnh" path="res://Themes/text.tres" id="6_fr2vp"]
 [ext_resource type="Texture2D" uid="uid://c1ox2mtl11ech" path="res://Assets/Icons/diamond.png" id="6_sluus"]
 [ext_resource type="Texture2D" uid="uid://gi0m1lgn6q84" path="res://Assets/Icons/star-svgrepo-com.svg" id="9_3oixw"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cwbm6"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ii1s"]
+bg_color = Color(0.45098, 0.45098, 0.45098, 1)
+corner_radius_top_left = 51
+corner_radius_top_right = 51
+corner_radius_bottom_right = 51
+corner_radius_bottom_left = 51
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4opnm"]
+bg_color = Color(0.627451, 0.333333, 0, 1)
+corner_radius_top_left = 51
+corner_radius_top_right = 51
+corner_radius_bottom_right = 51
+corner_radius_bottom_left = 51
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sl1hv"]
+bg_color = Color(0.901961, 0.490196, 0, 1)
+corner_radius_top_left = 51
+corner_radius_top_right = 51
+corner_radius_bottom_right = 51
+corner_radius_bottom_left = 51
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ec0m8"]
+bg_color = Color(0.901961, 0.490196, 0, 1)
+corner_radius_top_left = 51
+corner_radius_top_right = 51
+corner_radius_bottom_right = 51
+corner_radius_bottom_left = 51
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p15sd"]
+bg_color = Color(0.626048, 0.333005, 0, 1)
+corner_radius_top_left = 51
+corner_radius_top_right = 51
+corner_radius_bottom_right = 51
+corner_radius_bottom_left = 51
+
+[sub_resource type="Theme" id="Theme_bd3c1"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/font_sizes/font_size = 75
+Button/fonts/font = ExtResource("3_ftwnk")
+Button/styles/disabled = SubResource("StyleBoxFlat_5ii1s")
+Button/styles/focus = SubResource("StyleBoxFlat_4opnm")
+Button/styles/hover = SubResource("StyleBoxFlat_sl1hv")
+Button/styles/normal = SubResource("StyleBoxFlat_ec0m8")
+Button/styles/pressed = SubResource("StyleBoxFlat_p15sd")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ftwnk"]
 size = Vector2(116.5, 105)
@@ -23,13 +72,6 @@ script = ExtResource("1_a61t2")
 [node name="Background" type="Sprite2D" parent="."]
 position = Vector2(540, 1170)
 texture = ExtResource("2_m2g55")
-
-[node name="Background2" type="Sprite2D" parent="."]
-modulate = Color(0.305882, 0.156863, 0.305882, 0.568627)
-self_modulate = Color(0.273873, 0.273873, 0.273873, 1)
-position = Vector2(540.5, 1134)
-scale = Vector2(1003, 1856)
-texture = SubResource("PlaceholderTexture2D_cwbm6")
 
 [node name="UserInterface" type="CanvasLayer" parent="."]
 
@@ -101,6 +143,7 @@ theme_override_constants/separation = 25
 [node name="Panel" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
+theme = ExtResource("3_bd3c1")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel"]
 layout_mode = 1
@@ -114,6 +157,7 @@ grow_vertical = 2
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
+theme = ExtResource("3_sluus")
 theme_override_fonts/font = ExtResource("3_ftwnk")
 theme_override_font_sizes/font_size = 60
 text = "Premium Offers"
@@ -140,6 +184,8 @@ autowrap_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("3_bd3c1")
+theme_override_constants/separation = 30
 
 [node name="Panel" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 100)
@@ -165,6 +211,7 @@ vertical_alignment = 1
 [node name="Panel1" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("3_sluus")
 
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel1"]
 custom_minimum_size = Vector2(0, 150)
@@ -180,6 +227,7 @@ offset_right = 501.5
 offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_sluus")
 alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel1/Click1"]
@@ -195,6 +243,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("3_ftwnk")
 theme_override_font_sizes/font_size = 45
 text = "Instant Star Profit"
@@ -205,6 +254,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("4_sluus")
 theme_override_font_sizes/font_size = 32
 text = "Get 100x DPS value instantly"
@@ -225,13 +275,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
 text = "Buy"
 
 [node name="Panel2" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("3_sluus")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel2"]
 custom_minimum_size = Vector2(0, 150)
@@ -262,6 +313,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("3_ftwnk")
 theme_override_font_sizes/font_size = 45
 text = "Cosmic Mega Payout"
@@ -272,6 +324,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("4_sluus")
 theme_override_font_sizes/font_size = 32
 text = "Get 1000x DPS value instantly"
@@ -292,13 +345,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
 text = "Buy"
 
 [node name="Panel3" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("3_sluus")
 
 [node name="Click3" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel3"]
 custom_minimum_size = Vector2(0, 150)
@@ -329,6 +383,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("3_ftwnk")
 theme_override_font_sizes/font_size = 45
 text = "Nebula Time Vault"
@@ -339,6 +394,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("4_sluus")
 theme_override_font_sizes/font_size = 32
 text = "Get 20 min worth of DPS instantly"
@@ -359,13 +415,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
 text = "Buy"
 
 [node name="Panel4" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("3_sluus")
 
 [node name="Click4" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel4"]
 custom_minimum_size = Vector2(0, 150)
@@ -396,6 +453,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("3_ftwnk")
 theme_override_font_sizes/font_size = 45
 text = "Galactic Time Hoard"
@@ -406,6 +464,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("4_sluus")
 theme_override_font_sizes/font_size = 32
 text = "Get 60 min worth of DPS instantly"
@@ -426,13 +485,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.4
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
 text = "Buy"
 
 [node name="Panel5" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("3_sluus")
 
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel5"]
 custom_minimum_size = Vector2(0, 150)
@@ -463,6 +523,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("3_ftwnk")
 theme_override_font_sizes/font_size = 45
 text = "Quantum Prosperity"
@@ -473,6 +534,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("4_sluus")
 theme_override_font_sizes/font_size = 32
 text = "Get 5 hours of DPS instantly"
@@ -493,13 +555,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
 text = "Buy"
 
 [node name="Panel6" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("3_sluus")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel6"]
 custom_minimum_size = Vector2(0, 150)
@@ -530,6 +593,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("3_ftwnk")
 theme_override_font_sizes/font_size = 45
 text = "Black Hole Wealth"
@@ -540,6 +604,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("4_sluus")
 theme_override_font_sizes/font_size = 32
 text = "Get 10 hours of DPS instantly"
@@ -560,12 +625,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
 text = "Buy"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("3_bd3c1")
+theme_override_constants/separation = 30
 
 [node name="Panel" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 100)
@@ -591,6 +658,7 @@ vertical_alignment = 1
 [node name="Panel1" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("3_sluus")
 
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel1"]
 custom_minimum_size = Vector2(0, 150)
@@ -621,6 +689,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("3_ftwnk")
 theme_override_font_sizes/font_size = 45
 text = "Stellar Boost"
@@ -631,6 +700,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("4_sluus")
 theme_override_font_sizes/font_size = 32
 text = "Get 10% increase DPS"
@@ -651,13 +721,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
 text = "Buy"
 
 [node name="Panel2" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("3_sluus")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel2"]
 custom_minimum_size = Vector2(0, 150)
@@ -688,6 +759,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("3_ftwnk")
 theme_override_font_sizes/font_size = 45
 text = "Quantum Money Surge"
@@ -698,6 +770,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("4_sluus")
 theme_override_font_sizes/font_size = 32
 text = "Get 10% increase DPS"
@@ -718,13 +791,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
 text = "Buy"
 
 [node name="Panel3" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("3_sluus")
 
 [node name="Click3" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel3"]
 custom_minimum_size = Vector2(0, 150)
@@ -755,6 +829,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("3_ftwnk")
 theme_override_font_sizes/font_size = 45
 text = "Comet Clicker"
@@ -765,6 +840,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("4_sluus")
 theme_override_font_sizes/font_size = 32
 text = "Get +2% of DPS to click"
@@ -785,13 +861,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
 text = "Buy"
 
 [node name="Panel4" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("3_sluus")
 
 [node name="Click4" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel4"]
 custom_minimum_size = Vector2(0, 150)
@@ -822,6 +899,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("3_ftwnk")
 theme_override_font_sizes/font_size = 45
 text = "Meteor Click Amplifier"
@@ -832,6 +910,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("4_sluus")
 theme_override_font_sizes/font_size = 32
 text = "Get +2% of DPS to click"
@@ -852,13 +931,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.4
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
 text = "Buy"
 
 [node name="Panel5" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("3_sluus")
 
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel5"]
 custom_minimum_size = Vector2(0, 150)
@@ -889,6 +969,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("3_ftwnk")
 theme_override_font_sizes/font_size = 45
 text = "Stellar Overdrive"
@@ -899,6 +980,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("4_sluus")
 theme_override_font_sizes/font_size = 32
 text = "Get 10 min of 2x DPS "
@@ -919,13 +1001,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
 text = "Buy"
 
 [node name="Panel6" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+theme = ExtResource("3_sluus")
 
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel6"]
 custom_minimum_size = Vector2(0, 150)
@@ -956,6 +1039,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("3_ftwnk")
 theme_override_font_sizes/font_size = 45
 text = "Eternal Star Ascension"
@@ -966,6 +1050,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.6
+theme = ExtResource("6_fr2vp")
 theme_override_fonts/font = ExtResource("4_sluus")
 theme_override_font_sizes/font_size = 32
 text = "Get Permanent 2x DPS"
@@ -986,7 +1071,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
 text = "Buy"
 
@@ -1006,7 +1091,7 @@ alignment = 2
 [node name="Button" type="Button" parent="UserInterface/Click Upgrade"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
 text = "CLICK 
 UPGRADES"
@@ -1027,7 +1112,7 @@ alignment = 2
 [node name="Button" type="Button" parent="UserInterface/Passive Upgrade"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
 text = "COMMON
 UPGRADES"
@@ -1062,7 +1147,7 @@ offset_right = 1028.0
 offset_bottom = -50.0
 grow_vertical = 0
 size_flags_horizontal = 3
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_constants/separation = 40
 alignment = 2
 
@@ -1071,7 +1156,7 @@ custom_minimum_size = Vector2(150, 117)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 
 [node name="Menu" type="Sprite2D" parent="UserInterface/BottomBox/MainMenuButton"]
 position = Vector2(81, 96)
@@ -1082,7 +1167,7 @@ custom_minimum_size = Vector2(400, 117)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
-theme = ExtResource("3_jhr26")
+theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 60
 text = "BACK   "
 alignment = 2
