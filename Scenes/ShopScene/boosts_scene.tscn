@@ -130,6 +130,7 @@ offset_bottom = 94.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
+mouse_filter = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="UserInterface/Upgrades"]
 layout_mode = 1
@@ -155,6 +156,7 @@ theme_override_constants/separation = 25
 [node name="Panel" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("3_bd3c1")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/Panel"]
@@ -205,6 +207,7 @@ theme_override_constants/separation = 30
 [node name="Panel" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
+mouse_filter = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel"]
 layout_mode = 1
@@ -226,6 +229,7 @@ vertical_alignment = 1
 [node name="Panel1" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("3_sluus")
 
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel1"]
@@ -293,6 +297,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.4
+mouse_filter = 1
 theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
 text = " "
@@ -339,6 +344,7 @@ stretch_mode = 5
 [node name="Panel2" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("3_sluus")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel2"]
@@ -452,6 +458,7 @@ stretch_mode = 5
 [node name="Panel3" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("3_sluus")
 
 [node name="Click3" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel3"]
@@ -564,6 +571,7 @@ stretch_mode = 5
 [node name="Panel4" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("3_sluus")
 
 [node name="Click4" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel4"]
@@ -675,6 +683,7 @@ stretch_mode = 5
 [node name="Panel5" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("3_sluus")
 
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel5"]
@@ -787,6 +796,7 @@ stretch_mode = 5
 [node name="Panel6" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("3_sluus")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer/Panel6"]
@@ -904,6 +914,7 @@ theme_override_constants/separation = 30
 [node name="Panel" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
+mouse_filter = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel"]
 layout_mode = 1
@@ -925,6 +936,7 @@ vertical_alignment = 1
 [node name="Panel1" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("3_sluus")
 
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel1"]
@@ -1037,6 +1049,7 @@ stretch_mode = 5
 [node name="Panel2" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("3_sluus")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel2"]
@@ -1149,6 +1162,7 @@ stretch_mode = 5
 [node name="Panel3" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("3_sluus")
 
 [node name="Click3" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel3"]
@@ -1261,6 +1275,7 @@ stretch_mode = 5
 [node name="Panel4" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("3_sluus")
 
 [node name="Click4" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel4"]
@@ -1373,6 +1388,7 @@ stretch_mode = 5
 [node name="Panel5" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("3_sluus")
 
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel5"]
@@ -1485,6 +1501,7 @@ stretch_mode = 5
 [node name="Panel6" type="Panel" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("3_sluus")
 
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades/ScrollContainer/VBoxContainer/VBoxContainer2/Panel6"]

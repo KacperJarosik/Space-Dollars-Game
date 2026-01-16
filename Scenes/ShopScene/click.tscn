@@ -113,6 +113,7 @@ theme_override_constants/separation = 25
 [node name="Panel" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("3_6wp7c")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/Panel"]
@@ -195,6 +196,7 @@ theme_override_constants/separation = 30
 [node name="Panel" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
+mouse_filter = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel"]
 layout_mode = 1
@@ -216,6 +218,7 @@ vertical_alignment = 1
 [node name="Panel1" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("5_4mayh")
 
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel1"]
@@ -287,6 +290,7 @@ text = "Buy"
 [node name="Panel2" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("5_4mayh")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel2"]
@@ -358,6 +362,7 @@ text = "Buy"
 [node name="Panel3" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("5_4mayh")
 
 [node name="Click3" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel3"]
@@ -429,6 +434,7 @@ text = "Buy"
 [node name="Panel4" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("5_4mayh")
 
 [node name="Click4" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel4"]
@@ -500,6 +506,7 @@ text = "Buy"
 [node name="Panel5" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("5_4mayh")
 
 [node name="Click1" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel5"]
@@ -571,6 +578,7 @@ text = "Buy"
 [node name="Panel6" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("5_4mayh")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel6"]
@@ -642,6 +650,7 @@ text = "Buy"
 [node name="Panel7" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("5_4mayh")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel7"]
@@ -713,6 +722,7 @@ text = "Buy"
 [node name="Panel8" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("5_4mayh")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel8"]
@@ -784,6 +794,7 @@ text = "Buy"
 [node name="Panel9" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("5_4mayh")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel9"]
@@ -855,6 +866,7 @@ text = "Buy"
 [node name="Panel10" type="Panel" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+mouse_filter = 1
 theme = ExtResource("5_4mayh")
 
 [node name="Click2" type="HBoxContainer" parent="UserInterface/Upgrades2/ScrollContainer/VBoxContainer/VBoxContainer/Panel10"]
