@@ -75,7 +75,7 @@ func reset_to_defaults() -> void:
 		u.is_bought = false
 		
 	# 3. Reset głównych zmiennych (wartości wzięte z góry Twojego skryptu)
-	GameManager.coins = 0.0
+	GameManager.coins = 1000
 	GameManager.diamonds = 100
 	GameManager.coins_per_click = 1.0
 	# coins_per_second przeliczy się samo w _update_total_dps()
