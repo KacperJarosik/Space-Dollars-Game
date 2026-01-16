@@ -29,9 +29,9 @@ func _on_start_button_pressed() -> void:
 
 
 func _on_continue_button_pressed() -> void:
-	if GameManager:
-		GameManager._load()
-		GameManager._apply_offline_income()
+	#if GameManager:
+		#GameManager._load()
+		#GameManager._apply_offline_income()
 	
 	AudioManager.play_button_click()
 	var next_scene = load(MainScene)
@@ -76,14 +76,14 @@ func reset_to_defaults() -> void:
 		
 	# 3. Reset głównych zmiennych (wartości wzięte z góry Twojego skryptu)
 	GameManager.coins = 0.0
-	GameManager.diamonds = 1
+	GameManager.diamonds = 100
 	GameManager.coins_per_click = 1.0
 	# coins_per_second przeliczy się samo w _update_total_dps()
 	
 	# 5. Wyłączenie aktywnych bonusów (jeśli trwają)
-	GameManager.is_money_x2_active = false
-	if GameManager.money_x2_timer:
-		GameManager.money_x2_timer.stop()
+	#GameManager.is_money_x2_active = false
+	#if GameManager.money_x2_timer:
+		#GameManager.money_x2_timer.stop()
 		
 	# 6. Aktualizacja logiki i UI
 	GameManager._update_total_dps()

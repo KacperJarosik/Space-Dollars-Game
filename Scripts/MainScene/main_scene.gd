@@ -31,14 +31,26 @@ extends Node2D
 @onready var DiamondSprite               : TextureRect = $UserInterface/BottomBox/PremiumCurrencyBox/TextureRect
 @onready var CurrentPremiumCurrencyLabel : Label       = $UserInterface/BottomBox/PremiumCurrencyBox/CurrentPremiumCurrencyLabel
 
+# --- LuckyShip ---
+@onready var LuckyShipLabelsContainer   : VBoxContainer = $UserInterface/VBoxContainer1
+@onready var LuckyShipDurationLabel     : Label         = $UserInterface/VBoxContainer1/LuckyShipDurationLabel
+
+# --- PremiumBonus ---
+@onready var PremiumBonusLabelsContainer : VBoxContainer = $UserInterface/VBoxContainer2
+@onready var PremiumBonusDurationLabel   : Label         = $UserInterface/VBoxContainer2/PremiumBonusDurationLabel
+
 # ---  ---
 @onready var click_timer : Timer = $UserInterface/ClickTimer
 @onready var  game_timer : Timer = $UserInterface/GameTimer
+
+@onready var BackgroundSprite : Sprite2D = $Background
 
 @export var FireworkScene: PackedScene
 const MAX_FIREWORKS := 15
 var firework_pool: Array[GPUParticles2D] = []
 var firework_index := 0
+
+var frenzy_enabled: bool = false
 
 var can_click: bool = true
 var default_animation: String = "default"
@@ -53,7 +65,7 @@ func _ready() -> void:
 	
 	# AdArea2D
 	AdArea2D.input_event.connect(_on_ad_input_event)
-
+	
 	# MoonArea2D
 	MoonArea2D.input_event.connect(_on_moon_input_event)
 	MoonTimer.one_shot = true
@@ -67,7 +79,8 @@ func _ready() -> void:
 	# ShopButton
 	if ShopButton: 
 		ShopButton.pressed.connect(_on_shop_button_pressed)
-
+	
+	enable_shaders_frenzy()
 	_update_user_interface()
 	_init_firework_pool()
 
@@ -100,14 +113,22 @@ func _on_ad_input_event(_viewport, event, _shape_idx):
 		
 		AdManager.show_rewarded()
 
+func _on_lucky_ship_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			
+			if not GameManager.LuckyShipClickTimer.is_stopped():
+				GameManager.LuckyShipClickTimer.stop()
+				
+				GameManager._lucky_ship_duration_timer_restart()
+
 func _on_moon_input_event(_viewport, event, _shape_idx) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		print("moon clicked")
-
 		AudioManager.play_planet_clicked()
 		
 		trigger_ripple(get_viewport().get_mouse_position())
-		emit_fireworks(get_viewport().get_mouse_position())
+		emit_fireworks(get_viewport().get_mouse_position(), frenzy_enabled)
 		
 		if GameManager:
 			GameManager._add_coins(GameManager.coins_per_click * (1 +0.01*GameManager.get_bought_click_upgrades_count()) * GameManager.permament_money_x2)
@@ -142,7 +163,9 @@ func trigger_ripple(screen_pos: Vector2) -> void:
 	mat.set_shader_parameter("ripple_center", uv)
 	mat.set_shader_parameter("ripple_time", Time.get_ticks_msec() / 1000.0)
 	
-func emit_fireworks(screen_pos: Vector2) -> void:
+func emit_fireworks(screen_pos: Vector2, run: bool = true) -> void:
+	if not run:
+		return
 	if not FireworkScene:
 		return
 	var fw = FireworkScene.instantiate() as Node2D
@@ -219,4 +242,35 @@ func _update_user_interface() -> void:
 
 	if AdManager.AdMobNode.is_rewarded_ad_loaded() and AdManager.AdTimer.is_stopped():
 		AdSprite.show()
+	
+	# --- LuckyShip ---
+	
+	LuckyShipLabelsContainer.hide()
+	
+	if not GameManager.LuckyShipDurationTimer.is_stopped():
+		LuckyShipLabelsContainer.show()
 		
+		LuckyShipDurationLabel.text = Utils.format_secounds(GameManager.LuckyShipDurationTimer.time_left)
+	
+	# --- PremiumBonus ---
+	
+	PremiumBonusLabelsContainer.hide()
+	
+	if not GameManager.PremiumBonusDurationTimer.is_stopped():
+		PremiumBonusLabelsContainer.show()
+		
+		PremiumBonusDurationLabel.text = Utils.format_secounds(GameManager.PremiumBonusDurationTimer.time_left)
+
+func enable_shaders_frenzy():
+	frenzy_enabled = true
+	var new_bg = load("res://Assets/frenzy_bg.png") as Texture2D
+	BackgroundSprite.texture = new_bg
+	CurrentCurrencyLabel.material.set_shader_parameter("enabled", true)
+	PerSecoundCurrencyLabel.material.set_shader_parameter("enabled", true)
+
+func disable_shaders_frenzy():
+	frenzy_enabled = false
+	var old_bg = load("res://Assets/background.png") as Texture2D
+	BackgroundSprite.texture = old_bg
+	CurrentCurrencyLabel.material.set_shader_parameter("enabled", false)
+	PerSecoundCurrencyLabel.material.set_shader_parameter("enabled", false)

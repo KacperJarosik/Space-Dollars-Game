@@ -111,12 +111,13 @@ func _on_admob_rewarded_ad_failed_to_load(ad_id: String, error_data: LoadAdError
 
 func _on_ad_mob_node_rewarded_ad_user_earned_reward(ad_id: String, reward_data: RewardItem) -> void:
 	print('user_earned_reward')	
-	GameManager._add_diamonds(float(reward_data.get_amount()))
+	
+	GameManager._add_diamonds(randi_range(2, 5))
 	
 	_ad_timer_restart()
 	pass
 	
 # timer 
 func _ad_timer_restart() -> void:
-	AdTimer.wait_time = randf_range(20.0, 30.0) + 30.0
+	AdTimer.wait_time = randi_range(240, 360) + 30
 	AdTimer.start()
