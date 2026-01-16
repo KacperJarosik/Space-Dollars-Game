@@ -1144,8 +1144,7 @@ custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
-text = "CLICK 
-UPGRADES"
+text = "UPGRADES"
 
 [node name="Passive Upgrade" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 12
@@ -1165,8 +1164,8 @@ custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 theme = SubResource("Theme_bd3c1")
 theme_override_font_sizes/font_size = 50
-text = "COMMON
-UPGRADES"
+text = "BUY
+BUILDINGS"
 
 [node name="Boosts" type="HBoxContainer" parent="UserInterface"]
 anchors_preset = 12

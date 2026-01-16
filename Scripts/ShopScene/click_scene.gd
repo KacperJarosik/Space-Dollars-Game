@@ -146,6 +146,7 @@ func _process(_delta: float) -> void:
 	_update_user_interface()
 
 func _click_upgrade() -> void:
+	AudioManager.play_button_click()
 	var cost = GameManager.CLICK_UPGRADES[GameManager.click_level].base_cost
 	if cost < GameManager.coins and GameManager.click_level < 10:
 		GameManager.coins -= cost
@@ -155,6 +156,7 @@ func _click_upgrade() -> void:
 
 
 func _upgrade_building(value: int) -> void:
+	AudioManager.play_button_click()
 	var cost = GameManager.BUILDINGS[value].base_cost * GameManager.BUILDING_UPGRADES_MULTIPLIER[GameManager.BUILDINGS[value].level]
 	if cost < GameManager.coins and GameManager.BUILDINGS[value].level < 3:
 		GameManager.coins -= cost
