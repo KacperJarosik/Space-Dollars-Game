@@ -81,12 +81,16 @@ Własne:
 
 Przygotowane i dostosowanie:
 - ikony obiektów w sklepie
+- planety i chmury
 - background i background_frenzy
 - wszystkie inne ikonki oprócz logo gry
 
-Stworzone motywy przycisków:
+Stworzone motywy:
 - button_themes.tres
 - diamond_button.tres
+- hbox.tres
+- text.tres
+- white_buttons.tres
 
 ### 3. Współtworzenie symulacji stanu gry.
 
@@ -97,7 +101,9 @@ https://tulodz-my.sharepoint.com/:x:/g/personal/244481_edu_p_lodz_pl/IQC416VDQv2
 ### 4. Współtworzenie koncepcji gry. 
 ### 5. Współtworzenie dokumentu opisującego mechaniki/system monetyzacji do zaimplementowania w grze.
 
-### 5. Stworzenie shadera wykonywanego przy klikaniu.
+### 5. Stworzenie shaderów i efektów.
+
+- Shader ripple effect na kliknięciu w planetę
 
 ```
 shader_type canvas_item;
@@ -126,18 +132,142 @@ void fragment() {
 }
 ```
 
-### 6. Zaimplementownie wyglądu scen.
+- Gradient na tekstury podczas frenzy
+
+```
+shader_type canvas_item;
+
+uniform bool enabled = true;
+
+uniform vec4 top_color : source_color = vec4(1.0, 0.87, 0.35, 1.0);    // yellow
+uniform vec4 bottom_color : source_color = vec4(1.0, 0.57, 0.30, 1.0); // orange
+uniform float gradient_height = 0.8; // fraction of sprite height for gradient
+
+
+void fragment() {
+	if(enabled){
+		vec4 tex = texture(TEXTURE, UV);
+		float g = clamp((1.0 - UV.y) / gradient_height, 0.0, 1.0);
+		vec3 blended = tex.rgb * mix(bottom_color.rgb, top_color.rgb, g);
+		COLOR = vec4(blended, tex.a);
+	}
+}
+```
+
+- Animacja tekstu
+
+```
+shader_type canvas_item;
+
+uniform bool enabled = true;
+uniform float jump_height = 10.0;
+uniform float jump_speed = 3.0;
+
+uniform float gradient_speed = 0.2;
+
+uniform vec4 yellow : source_color = vec4(1.0, 0.87, 0.35, 1.0); // #FFDE59
+uniform vec4 orange : source_color = vec4(1.0, 0.57, 0.30, 1.0); // #FF914D
+
+void vertex() {
+	if (enabled){
+		VERTEX.y += sin(TIME * jump_speed) * jump_height;
+	}
+}
+
+void fragment() {
+	if (enabled){
+		vec4 tex = texture(TEXTURE, UV);
+		float t = fract(UV.x + TIME * gradient_speed);
+		float segment = t * 2.0;
+		vec4 gradient_color;
+		if (segment < 1.0) {
+			gradient_color = mix(yellow, orange, segment);
+		} else {
+			gradient_color = mix(orange, yellow, segment - 1.0);
+		}
+		COLOR = vec4(gradient_color.rgb, tex.a * COLOR.a);
+	}
+}
+
+```
+
+- Animacja $ background
+
+```
+shader_type canvas_item;
+
+uniform float speed = 0.1;       
+uniform vec2 screen_size = vec2(10.0, 10.0);
+
+uniform float seed = 0.0;
+uniform float alpha_factor = 0.15;   // 0 = fully transparent, 1 = fully opaque
+
+void fragment() {
+	vec2 uv = UV;
+
+	float offset = (TIME * speed + seed * screen_size.y);
+	uv.y = mod(uv.y * screen_size.y + offset, screen_size.y) / screen_size.y;
+
+	vec4 tex = texture(TEXTURE, uv);
+	tex.a *= alpha_factor;
+	COLOR = tex;
+}
+
+```
+
+- Animacja money_bag
+
+```
+shader_type canvas_item;
+
+uniform bool enabled = true;
+
+uniform float jump_height = 20.0;
+uniform float jump_speed  = 5.0;
+
+uniform float wiggle_x = 3.0;
+uniform float wiggle_speed = 5.0;
+
+uniform float rotate_amount = 0.05;
+uniform float rotate_speed  = 2.0;
+
+uniform float seed = 0.0;
+
+void vertex() {
+    if (enabled){
+		float t = TIME + seed;
+    float jump = sin(t * jump_speed) * jump_height;
+    float wiggle = sin(t * wiggle_speed) * wiggle_x;
+    VERTEX.y += jump;
+    VERTEX.x += wiggle;
+    float rot = sin(t * rotate_speed) * rotate_amount;
+    mat2 r = mat2(
+        vec2(cos(rot), sin(rot)),
+        vec2(-sin(rot), cos(rot))
+    );
+    VERTEX = r * VERTEX;
+	}
+}
+
+```
+
+- Particle effect (fajerwerki podczas przyciskania planety frenzy)
+- Animacje: cloud, kot_kosmita
+
+### 6. Zaimplementowanie scenty credits_authors.tscn
+
+### 7. Zaimplementownie wyglądu scen.
 
 Main_Menu
 Main_Scene
 
-### 7. Poprawa wyglądu zamplementowanych scen.
+### 8. Poprawa wyglądu zamplementowanych scen.
 
 common.tscn
 boosts_scene.tscn
 click.tscn
 
-### 8. Testowanie aplikacji i poprawa błędów.
+### 9. Testowanie aplikacji i poprawa błędów.
 m.in.
 Poprawa wyświetlania się przycisków w sklpie (disabled, kiedy nie można kupić)
 
