@@ -107,18 +107,18 @@ func _process(_delta: float) -> void:
 	_update_user_interface()
 	
 func _upgrade(value: int) -> void:
-	var cost = GameManager.BUILDINGS[value].base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, GameManager.BUILDINGS[value].level)
+	var cost = GameManager.BUILDINGS[value].base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, GameManager.BUILDINGS[value].count)
 	if cost < GameManager.coins:
 		GameManager.coins -= cost
-		GameManager.BUILDINGS[value].level += 1
-		GameManager.coins_per_click += GameManager.BUILDINGS[value].base_dps
+		GameManager.BUILDINGS[value].count += 1
+		#GameManager.coins_per_click += GameManager.BUILDINGS[value].base_dps
 		GameManager._update_total_dps()
 		_update_user_interface()
 
 func _update_buildings_upgrades_buttons():
 	for i in range(GameManager.BUILDINGS.size()):
 		var b = GameManager.BUILDINGS[i]
-		var cost = b.base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, b.level)
+		var cost = b.base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, b.count)
 		var should_disable = GameManager.coins < cost
 		CommonButtons[i].disabled = should_disable
 		CommonButtons[i].focus_mode = Control.FOCUS_NONE if should_disable else Control.FOCUS_ALL
@@ -130,11 +130,11 @@ func _update_buildings_upgrades_ui():
 		var b = GameManager.BUILDINGS[i]
 		var owned = GameManager.buildings_owned[i]
 		
-		var cost = b.base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, b.level)
+		var cost = b.base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, b.count)
 		var total_dps = b.base_dps * owned
 
 		CommonButtons[i].text = Utils.format_number(cost) + " $"
-		CommonDescriptions[i].text = "Lvl " + str(b.level) + "  " + Utils.format_number(b.base_dps) + " $/sec"
+		CommonDescriptions[i].text = "N: " + str(b.count) + "  " + Utils.format_number(b.base_dps * 2 ** b.level) + " $/sec"
 
 func _update_user_interface() -> void:
 	if not GameManager:

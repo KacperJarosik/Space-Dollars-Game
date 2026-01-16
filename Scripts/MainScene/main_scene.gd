@@ -187,7 +187,7 @@ func _on_moon_cooldown_timeout() -> void:
 		MoonSprite.play(default_animation)
 
 func _on_menu_button_pressed() -> void:
-	GameManager._save()
+	GameManager.save_game()
 	
 	AudioManager.play_menu_open()
 	var next_scene = load(MainMenu)
