@@ -150,6 +150,8 @@ func _ready() -> void:
 	
 	DoubleDPSDurationTimer.timeout.connect(_update_total_dps)
 	
+	_double_dps_duration_timer_timeout()
+	
 	# --- Muzyka ---
 	music_player = AudioStreamPlayer.new()
 	add_child(music_player)
