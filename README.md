@@ -315,7 +315,8 @@ poprawienie kodu
 dodanie możliwości odtwarzania reklam
 
 - Sklep - Boosts          `boosts_scene.tscn` `boosts_scene.gd`
-zaimplementowanie zawartości skepu
+zaimplementowanie całości
+zaimplementowanie zawartości skepu oraz wyglądu sceny
 sklep umożliwiający zakupy z wykorzystaniem waluty premium
 
 - Sklep - Common Upgrades `common.tscn` `passive_scene.gd`
@@ -331,7 +332,14 @@ skelp umożliwiający zakup waluty wirtualnej, zawieraja podstawowe funkcjonalno
 ### 4) Implamentacja Wizualna Scen
 - Sklep - Credits `credits.tscn`
 
+storzenie swegorodzaju poprawionej struktury dla scen skelpu
+która potem była wykorzystywana do poprawienia jakości wizulnej sklepu
+bowiem wspiera automatyczne układanie się elementów i łatiwejszą zmianę ich zawartości
+
 - Sklep - Boosts `boosts_scene.tscn`
+
+<img width="288" height="633" alt="obraz" src="https://github.com/user-attachments/assets/6315a204-d615-4fc0-a836-84e62dd27bda" />
+<img width="288" height="633" alt="obraz" src="https://github.com/user-attachments/assets/baa575b6-0bac-4b01-a2b7-8fdf30fedc6f" />
 
 ### 5) Stworzenie Skryptów Globalnych
 - game manager `game_manager.gd`
