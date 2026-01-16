@@ -91,6 +91,7 @@ func _process(_delta: float) -> void:
 	_update_user_interface()
 
 func _buy_content(value: int) -> void:
+	AudioManager.play_button_click()
 	var cost = GameManager.PremiumShopContent[value].cost
 	if cost <=  GameManager.diamonds:
 		GameManager.diamonds -= cost
@@ -115,6 +116,7 @@ func _buy_content(value: int) -> void:
 		GameManager._premium_bonus_duration_timer_restart()
 
 func _buy_unique_content(value: int) -> void:
+	AudioManager.play_button_click()
 	var cost = GameManager.PremiumShopUniqueContent[value].cost
 	if cost <=  GameManager.diamonds:
 		GameManager.diamonds -= cost

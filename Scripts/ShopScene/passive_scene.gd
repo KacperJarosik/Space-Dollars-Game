@@ -107,6 +107,7 @@ func _process(_delta: float) -> void:
 	_update_user_interface()
 	
 func _upgrade(value: int) -> void:
+	AudioManager.play_button_click()
 	var cost = GameManager.BUILDINGS[value].base_cost * pow(GameManager.BUILDING_COST_MULTIPLIER, GameManager.BUILDINGS[value].count)
 	if cost < GameManager.coins:
 		GameManager.coins -= cost
