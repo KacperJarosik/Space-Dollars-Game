@@ -100,8 +100,8 @@ func _buy_content(value: int) -> void:
 
 		var income_per_type
 		match GameManager.PremiumShopContent[value].type:
-			"click":
-				income_per_type = 1 * GameManager.coins_per_click
+			"sec":
+				income_per_type = 1 * GameManager.coins_per_second
 			
 			"min":
 				income_per_type = 60 * GameManager.coins_per_second
@@ -124,6 +124,9 @@ func _buy_unique_content(value: int) -> void:
 		GameManager.PremiumShopUniqueContent[value].bought = true
 		
 		GameManager._premium_bonus_duration_timer_restart()
+		
+		if GameManager.PremiumShopUniqueContent[value].name == "Stellar Overdrive":
+			GameManager._double_dps_duration_timer_restart()
 
 #func _permament_money_x2() -> void:
 	#if GameManager.diamonds >= 1000:
@@ -137,9 +140,11 @@ func _update_premium_content_buttons():
 		
 		var button = PremiumShopContentButtons[i]
 		
+		
 		var should_disable = GameManager.diamonds < content.cost
 		button.disabled = should_disable
 		button.focus_mode = Control.FOCUS_NONE if should_disable else Control.FOCUS_ALL
+		
 		if should_disable and button.has_focus():
 			button.release_focus()
 			
@@ -149,9 +154,19 @@ func _update_premium_unique_content_buttons():
 		
 		var button = PremiumShopUniqueContentButtons[i]
 		
-		var should_disable = GameManager.diamonds < content.cost
+		var hbox   = button.get_node("HBoxContainer")
+		
+		if GameManager.PremiumShopUniqueContent[i].bought:
+			button.text = "Active"
+			hbox.hide()
+		else:
+			button.text = " "
+			hbox.show()
+		
+		var should_disable = GameManager.PremiumShopUniqueContent[i].bought or (GameManager.diamonds < content.cost)
 		button.disabled = should_disable
 		button.focus_mode = Control.FOCUS_NONE if should_disable else Control.FOCUS_ALL
+		
 		if should_disable and button.has_focus():
 			button.release_focus()
 

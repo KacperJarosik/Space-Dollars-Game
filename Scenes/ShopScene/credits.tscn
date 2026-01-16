@@ -256,7 +256,7 @@ size_flags_stretch_ratio = 0.6
 theme = ExtResource("7_1xcyv")
 theme_override_fonts/font = ExtResource("4_w7stn")
 theme_override_font_sizes/font_size = 45
-text = "4.99 pln"
+text = "6.09 pln"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -331,7 +331,7 @@ size_flags_stretch_ratio = 0.6
 theme = ExtResource("7_1xcyv")
 theme_override_fonts/font = ExtResource("4_w7stn")
 theme_override_font_sizes/font_size = 45
-text = "19.99 pln"
+text = "24.99 pln"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -406,7 +406,7 @@ size_flags_stretch_ratio = 0.6
 theme = ExtResource("7_1xcyv")
 theme_override_fonts/font = ExtResource("4_w7stn")
 theme_override_font_sizes/font_size = 45
-text = "69.99 pln"
+text = "85.99 pln"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -482,7 +482,7 @@ size_flags_stretch_ratio = 0.6
 theme = ExtResource("7_1xcyv")
 theme_override_fonts/font = ExtResource("4_w7stn")
 theme_override_font_sizes/font_size = 45
-text = "249.99 pln"
+text = "309.99 pln"
 horizontal_alignment = 1
 vertical_alignment = 1
 

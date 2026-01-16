@@ -32,12 +32,18 @@ extends Node2D
 @onready var CurrentPremiumCurrencyLabel : Label       = $UserInterface/BottomBox/PremiumCurrencyBox/CurrentPremiumCurrencyLabel
 
 # --- LuckyShip ---
-@onready var LuckyShipLabelsContainer   : VBoxContainer = $UserInterface/VBoxContainer1
-@onready var LuckyShipDurationLabel     : Label         = $UserInterface/VBoxContainer1/LuckyShipDurationLabel
+@onready var LuckyShipLabelsContainer   : VBoxContainer = $UserInterface/VBoxContainer/VBoxContainer1
+@onready var LuckyShipDurationLabel     : Label         = $UserInterface/VBoxContainer/VBoxContainer1/LuckyShipDurationLabel
+
+@onready var LuckyShip                  : Sprite2D      = $CreaturaCropped
 
 # --- PremiumBonus ---
-@onready var PremiumBonusLabelsContainer : VBoxContainer = $UserInterface/VBoxContainer2
-@onready var PremiumBonusDurationLabel   : Label         = $UserInterface/VBoxContainer2/PremiumBonusDurationLabel
+@onready var PremiumBonusLabelsContainer : VBoxContainer = $UserInterface/VBoxContainer/VBoxContainer2
+@onready var PremiumBonusDurationLabel   : Label         = $UserInterface/VBoxContainer/VBoxContainer2/PremiumBonusDurationLabel
+
+# --- DoubleDPS ---
+@onready var DoubleDPSLabelsContainer : VBoxContainer = $UserInterface/VBoxContainer/VBoxContainer3
+@onready var DoubleDPSDurationLabel   : Label         = $UserInterface/VBoxContainer/VBoxContainer3/PremiumBonusDurationLabel
 
 @onready var BackgroundSprite : Sprite2D = $Background
 
@@ -252,14 +258,24 @@ func _update_user_interface() -> void:
 	if AdManager.AdMobNode.is_rewarded_ad_loaded() and AdManager.AdTimer.is_stopped():
 		AdSprite.show()
 	
+	disable_shaders_frenzy()
+	
 	# --- LuckyShip ---
+	
+	LuckyShip.hide()
+	
+	if not GameManager.LuckyShipClickTimer.is_stopped():
+		LuckyShip.show()
+	
 	LuckyShipLabelsContainer.hide()
 	
 	if not GameManager.LuckyShipDurationTimer.is_stopped():
 		LuckyShipLabelsContainer.show()
 		
 		LuckyShipDurationLabel.text = Utils.format_secounds(GameManager.LuckyShipDurationTimer.time_left)
-	
+		
+		enable_shaders_frenzy()
+		
 	# --- PremiumBonus ---
 	PremiumBonusLabelsContainer.hide()
 	
@@ -267,8 +283,21 @@ func _update_user_interface() -> void:
 		PremiumBonusLabelsContainer.show()
 		
 		PremiumBonusDurationLabel.text = Utils.format_secounds(GameManager.PremiumBonusDurationTimer.time_left)
+		
+		enable_shaders_frenzy()
+		
+	# --- DoubleDPS ---
 	
-	# --- Frenzy --- 
+	DoubleDPSLabelsContainer.hide()
+	
+	if not GameManager.DoubleDPSDurationTimer.is_stopped():
+		DoubleDPSLabelsContainer.show()
+		
+		DoubleDPSDurationLabel.text = Utils.format_secounds(GameManager.DoubleDPSDurationTimer.time_left)
+		
+		enable_shaders_frenzy()
+	
+
 	
 func enable_shaders_frenzy():
 	frenzy_enabled = true

@@ -74,6 +74,9 @@ func reset_to_defaults() -> void:
 	for u in GameManager.CLICK_UPGRADES:
 		u.is_bought = false
 		
+	for p in GameManager.PremiumShopUniqueContent:
+		p.bought = false
+		
 	# 3. Reset głównych zmiennych (wartości wzięte z góry Twojego skryptu)
 	GameManager.coins = 0.0
 	GameManager.diamonds = 100

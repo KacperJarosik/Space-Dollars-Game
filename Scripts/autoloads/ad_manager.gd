@@ -119,5 +119,5 @@ func _on_ad_mob_node_rewarded_ad_user_earned_reward(ad_id: String, reward_data: 
 	
 # timer 
 func _ad_timer_restart() -> void:
-	AdTimer.wait_time = randi_range(240, 360) + 30
+	AdTimer.wait_time = randf_range(240, 360) + 30
 	AdTimer.start()
