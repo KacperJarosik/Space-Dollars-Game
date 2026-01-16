@@ -115,7 +115,7 @@ https://tulodz-my.sharepoint.com/:x:/g/personal/244481_edu_p_lodz_pl/IQC416VDQv2
 ### 4. Współtworzenie koncepcji gry. 
 ### 5. Współtworzenie dokumentu opisującego mechaniki/system monetyzacji do zaimplementowania w grze.
 
-### 5. Stworzenie shaderów i efektów.
+### 5. Stworzenie i implementacja shaderów i efektów.
 
 - Shader ripple effect na kliknięciu w planetę
 
