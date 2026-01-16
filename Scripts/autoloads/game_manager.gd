@@ -168,8 +168,9 @@ func _ready() -> void:
 	for i in range(buildings_owned.size()):
 		buildings_owned[i] = 0
 	
-	_apply_offline_income()
 	_update_total_dps()
+	
+	_apply_offline_income()
 
 func _lucky_ship_check_timer_restart() -> void:
 	print("LuckyShipCheckTimer")
@@ -282,6 +283,8 @@ func load_game() -> void:
 				PremiumShopUniqueContent[i].bought = save_data.premium_unique_bought[p_name]
 			else:
 				PremiumShopUniqueContent[i].bought = false
+		
+		_apply_offline_income()
 
 #func get_bought_click_upgrades_count() -> int:
 	#var count: int = 0
